@@ -3717,6 +3717,41 @@
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
       "apple_url": "https://podcasts.apple.com/us/podcast/fgs-research-radio-why-populism-wins-on-facebook-but/id1866587707?i=1000804551113",
       "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Nascimento2026-se",
+      "title": "FG's Research Radio: Inside the Far-Right WhatsApp Machine: Election, Coordination, and Consolidation",
+      "description": "AI-generated podcast discussion.\n\nReference:\nFernanda, N., Maria, M. J., & Javam, M. (2026). Coordinated behavior on far-right WhatsApp groups. https://scholar.google.com/scholar?q=Coordinated%20behavior%20on%20far-right%20WhatsApp%20groups",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Nascimento2026-se.mp3",
+      "audio_size": 7065166,
+      "duration": 621,
+      "pub_date": "2026-12-01T11:31:40.975948+00:00",
+      "authors": [
+        "Nascimento, Fernanda",
+        "Monteiro, Jose Maria",
+        "Machado, Javam"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Chauchard2026-mq",
+      "title": "FG's Research Radio: The AI Election Apocalypse That Never Happened",
+      "description": "AI-generated podcast discussion.\n\nReference:\nChauchard, S., & Garimella, K. (2026). The hype versus the reality of generative AI in elections: The case of the 2024 Indian elections. https://doi.org/10.1177/19401612261494396",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Chauchard2026-mq.mp3",
+      "audio_size": 7103412,
+      "duration": 612,
+      "pub_date": "2026-12-02T11:31:40.975948+00:00",
+      "authors": [
+        "Simon Chauchard",
+        "Kiran Garimella"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
     }
   ]
 }
