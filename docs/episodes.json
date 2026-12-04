@@ -3752,6 +3752,41 @@
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
       "apple_url": "",
       "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Ventura2025-sw",
+      "title": "FG's Research Radio: WhatsApp's Misinformation Problem: Why Cutting Exposure Changes Nothing",
+      "description": "AI-generated podcast discussion.\n\nReference:\nVentura, T., Majumdar, R., Nagler, J., & Tucker, J. A. (2025). Misinformation beyond traditional feeds: Evidence from a WhatsApp deactivation experiment in Brazil. https://doi.org/10.1086/737172",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Ventura2025-sw.mp3",
+      "audio_size": 6387645,
+      "duration": 563,
+      "pub_date": "2026-12-04T08:16:59.853831+00:00",
+      "authors": [
+        "Tiago Ventura",
+        "Rajeshwari Majumdar",
+        "Jonathan Nagler",
+        "Joshua A. Tucker"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Bastos2026-qs",
+      "title": "FG's Research Radio: How Twitter's API Shaped a Decade of Social Science",
+      "description": "AI-generated podcast discussion.\n\nReference:\nBastos, M. (2026). So Long Twitter, and Thanks for All the Tweets. https://doi.org/10.4324/9781003359524-28",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Bastos2026-qs.mp3",
+      "audio_size": 6518299,
+      "duration": 563,
+      "pub_date": "2026-12-05T08:16:59.853831+00:00",
+      "authors": [
+        "Marco Bastos"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
     }
   ]
 }
