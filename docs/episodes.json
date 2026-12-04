@@ -3750,7 +3750,7 @@
       ],
       "own": false,
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
-      "apple_url": "",
+      "apple_url": "https://podcasts.apple.com/us/podcast/fgs-research-radio-the-ai-election-apocalypse-that/id1866587707?i=1000805432584",
       "audio_mismatch": false
     },
     {
@@ -3769,7 +3769,7 @@
       ],
       "own": false,
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
-      "apple_url": "",
+      "apple_url": "https://podcasts.apple.com/us/podcast/fgs-research-radio-whatsapps-misinformation-problem/id1866587707?i=1000805647649",
       "audio_mismatch": false
     },
     {
@@ -3782,6 +3782,24 @@
       "pub_date": "2026-12-05T08:16:59.853831+00:00",
       "authors": [
         "Marco Bastos"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Gagrcin2026-zf",
+      "title": "FG's Research Radio: The Opacity Problem: Why Algorithm Literacy Isn't Enough",
+      "description": "AI-generated podcast discussion.\n\nReference:\nGagr\u010din, E., Naab, T. K., & Grub, M. F. (2026). Algorithmic media use and algorithm literacy: An integrative literature review. https://doi.org/10.1177/14614448241291137",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Gagrcin2026-zf.mp3",
+      "audio_size": 6924011,
+      "duration": 622,
+      "pub_date": "2026-12-06T08:16:59.853831+00:00",
+      "authors": [
+        "Emilija Gagr\u010din",
+        "Teresa K. Naab",
+        "Maria F. Grub"
       ],
       "own": false,
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
