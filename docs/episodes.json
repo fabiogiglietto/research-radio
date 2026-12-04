@@ -3805,6 +3805,40 @@
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
       "apple_url": "",
       "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Oser2026-tr",
+      "title": "FG's Research Radio: What Counts as an Influencer? Depends Who You Ask",
+      "description": "AI-generated podcast discussion.\n\nReference:\nOser, J., Wagner, J., & Grinberg, N. (2026). How definitions shape our understanding of political influencers on social media. https://doi.org/10.1177/20563051261475920",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Oser2026-tr.mp3",
+      "audio_size": 7267964,
+      "duration": 654,
+      "pub_date": "2026-12-07T08:16:59.853831+00:00",
+      "authors": [
+        "Jennifer Oser",
+        "John Wagner",
+        "Nir Grinberg"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Bastos2025-ol",
+      "title": "FG's Research Radio: The Face of the Fake: Why Troll Farms Look the Way They Do",
+      "description": "AI-generated podcast discussion.\n\nReference:\nBastos, M. (2025). Visual Identities in Troll Farms: The Twitter Moderation Research Consortium. https://doi.org/10.1177/20563051251323652",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Bastos2025-ol.mp3",
+      "audio_size": 6503896,
+      "duration": 552,
+      "pub_date": "2026-12-08T08:16:59.853831+00:00",
+      "authors": [
+        "Marco Bastos"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
     }
   ]
 }
