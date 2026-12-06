@@ -3785,7 +3785,7 @@
       ],
       "own": false,
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
-      "apple_url": "",
+      "apple_url": "https://podcasts.apple.com/us/podcast/fgs-research-radio-how-twitters-api-shaped-a-decade/id1866587707?i=1000805887188",
       "audio_mismatch": false
     },
     {
@@ -3871,6 +3871,59 @@
         "Cristian L\u00f3pez-Dom\u00ednguez",
         "Sandra M\u00e9ndez-Muros",
         "Andrea Mila-Maldonado"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Sbaraini-Fontes2026-cw",
+      "title": "FG's Research Radio: When Italians Trust Algorithms More Than Journalists",
+      "description": "AI-generated podcast discussion.\n\nReference:\nFontes, G. S., & Splendore, S. (2026). Trust beyond algorithms: What drives Italian audiences\u2019 perceptions of search results and news produced with AI. https://doi.org/10.1177/02673231261473432",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Sbaraini-Fontes2026-cw.mp3",
+      "audio_size": 6285556,
+      "duration": 535,
+      "pub_date": "2026-12-11T08:16:59.853831+00:00",
+      "authors": [
+        "Giulia Sbaraini Fontes",
+        "Sergio Splendore"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Falkenberg2026-ka",
+      "title": "FG's Research Radio: Why American Polarization Research is Broken for the Rest of the World",
+      "description": "AI-generated podcast discussion.\n\nReference:\nFalkenberg, M., Cinelli, M., Galeazzi, A., Bail, C. A., Benito, R. M., Bruns, A., Gruzd, A., Lazer, D., Lee, J. K., McCoy, J., Nagayoshi, K., Rand, D. G., Scala, A., Siegel, A. A., Linden, S. V. D., Varol, O., Weber, I., Wojcieszak, M., Zollo, F., Baronchelli, A., & Quattrociocchi, W. (2026). Toward an integrated and globally equitable understanding of political polarization. https://doi.org/10.1038/s41467-026-76110-5",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Falkenberg2026-ka.mp3",
+      "audio_size": 7312269,
+      "duration": 655,
+      "pub_date": "2026-12-12T08:16:59.853831+00:00",
+      "authors": [
+        "Max Falkenberg",
+        "Matteo Cinelli",
+        "Alessandro Galeazzi",
+        "Christopher A. Bail",
+        "Rosa M. Benito",
+        "Axel Bruns",
+        "Anatoliy Gruzd",
+        "David Lazer",
+        "Jae Kook Lee",
+        "Jennifer McCoy",
+        "Kikuko Nagayoshi",
+        "David G. Rand",
+        "Antonio Scala",
+        "Alexandra A. Siegel",
+        "Sander van der Linden",
+        "Onur Varol",
+        "Ingmar Weber",
+        "Magdalena Wojcieszak",
+        "Fabiana Zollo",
+        "Andrea Baronchelli",
+        "Walter Quattrociocchi"
       ],
       "own": false,
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
