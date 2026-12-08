@@ -3821,7 +3821,7 @@
       ],
       "own": false,
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
-      "apple_url": "",
+      "apple_url": "https://podcasts.apple.com/us/podcast/fgs-research-radio-what-counts-as-an-influencer/id1866587707?i=1000806240990",
       "audio_mismatch": false
     },
     {
@@ -3941,6 +3941,41 @@
       "authors": [
         "Jaume Suau Mart\u00ednez",
         "Clara Juarez Miro"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Beacken2026-zb",
+      "title": "FG's Research Radio: When Cheap Fakes Beat AI: How Elites Really Spread Propaganda",
+      "description": "AI-generated podcast discussion.\n\nReference:\nBeacken, G. D., Trauthig, I. K., & Woolley, S. C. (2026). Generative AI, propaganda, and digital authoritarianism: Comparative insights from six democratically weakened countries. https://doi.org/10.1177/20539517251410064",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Beacken2026-zb.mp3",
+      "audio_size": 7305916,
+      "duration": 640,
+      "pub_date": "2026-12-14T08:16:59.853831+00:00",
+      "authors": [
+        "Gabrielle D Beacken",
+        "Inga K Trauthig",
+        "Samuel C Woolley"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Wang2025-zy",
+      "title": "FG's Research Radio: How Four Countries Imagine AI Very Differently",
+      "description": "AI-generated podcast discussion.\n\nReference:\nWang, W., & Downey, J. (2025). Mapping the sociotechnical imaginaries of generative AI in UK, US, Chinese and Indian newspapers. https://doi.org/10.1177/09636625251328518",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Wang2025-zy.mp3",
+      "audio_size": 6940123,
+      "duration": 606,
+      "pub_date": "2026-12-15T08:16:59.853831+00:00",
+      "authors": [
+        "Weili Wang",
+        "John Downey"
       ],
       "own": false,
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
