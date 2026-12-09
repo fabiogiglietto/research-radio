@@ -3981,6 +3981,44 @@
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
       "apple_url": "",
       "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Heft2026-xm",
+      "title": "FG's Research Radio: When Fringe Theories Go Mainstream: How News Coverage Normalizes Conspiracy",
+      "description": "AI-generated podcast discussion.\n\nReference:\nHeft, A., Schindler, J., Buehling, K., & Kn\u00fcpfer, C. (2026). Conspiracy convergence? Tracing characteristics and dynamics of conspiracy-related reporting in US far-right hyperpartisan and legacy media. https://doi.org/10.1177/19401612261505959",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Heft2026-xm.mp3",
+      "audio_size": 6085539,
+      "duration": 544,
+      "pub_date": "2026-12-16T08:16:59.853831+00:00",
+      "authors": [
+        "Annett Heft",
+        "Juni Schindler",
+        "Kilian Buehling",
+        "Curd Kn\u00fcpfer"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Colombo2026-hw",
+      "title": "FG's Research Radio: Who Actually Dominates Social Media? Let Engagement Decide",
+      "description": "AI-generated podcast discussion.\n\nReference:\nArianna, C., Margherita, B., Guido, L., & Lorenzo, D. S. (2026). Mapping Italy\u2019s most engaged-with actors on social media. An ecosystem perspective and its relevance for political communication. https://scholar.google.com/scholar?q=Mapping%20Italy%E2%80%99s%20most%20engaged-with%20actors%20on%20social%20media.%20An%20ecosystem%20perspective%20and%20its%20relevance%20for%20political%20communication",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Colombo2026-hw.mp3",
+      "audio_size": 6716221,
+      "duration": 581,
+      "pub_date": "2026-12-17T08:16:59.853831+00:00",
+      "authors": [
+        "Colombo, Arianna",
+        "Bordignon, Margherita",
+        "Legnante, Guido",
+        "De Sio, Lorenzo"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
     }
   ]
 }
