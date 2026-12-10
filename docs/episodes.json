@@ -4053,6 +4053,42 @@
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
       "apple_url": "",
       "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Bravo2026-ue",
+      "title": "FG's Research Radio: Climate Visuals: Why Research Stops at the Newspaper",
+      "description": "AI-generated podcast discussion.\n\nReference:\nBravo, I., Walter, S., Prasse, K., & Keuper, M. (2026). Visualizing climate change in the media: a systematic literature review, challenges, and future research. https://doi.org/10.1093/anncom/wlag011",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Bravo2026-ue.mp3",
+      "audio_size": 6740997,
+      "duration": 581,
+      "pub_date": "2026-12-20T08:16:59.853831+00:00",
+      "authors": [
+        "Isaac Bravo",
+        "Stefanie Walter",
+        "Katharina Prasse",
+        "Margret Keuper"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Nangle2026-yo",
+      "title": "FG's Research Radio: How Far-Right Content Gets Pretty: Softening Extremism Through Aesthetics",
+      "description": "AI-generated podcast discussion.\n\nReference:\nNangle, B. M., & d\u2019Haenens, L. (2026). Affective\u2013discursive ecologies of the far right: Multimodal softening, mobilisation and algorithmic proximity on Instagram. https://doi.org/10.1177/14614448261428632",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Nangle2026-yo.mp3",
+      "audio_size": 7473979,
+      "duration": 655,
+      "pub_date": "2026-12-21T08:16:59.853831+00:00",
+      "authors": [
+        "Benjamin Megarry Nangle",
+        "Leen d\u2019Haenens"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
     }
   ]
 }
