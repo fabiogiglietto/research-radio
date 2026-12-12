@@ -3874,7 +3874,7 @@
       ],
       "own": false,
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
-      "apple_url": "",
+      "apple_url": "https://podcasts.apple.com/us/podcast/fgs-research-radio-the-ai-election-that-wasnt-how-far/id1866587707?i=1000806866708",
       "audio_mismatch": false
     },
     {
@@ -4084,6 +4084,42 @@
       "authors": [
         "Benjamin Megarry Nangle",
         "Leen d\u2019Haenens"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Kulichkina2026-zk",
+      "title": "FG's Research Radio: When Protesters and Censors Both Weaponize Twitter",
+      "description": "AI-generated podcast discussion.\n\nReference:\nKulichkina, A., Balluff, P., Righetti, N., & Waldherr, A. (2026). Connective action and digital repression during China\u2019s COVID-19 protests: a computational analysis of multilingual coordinated activity on Twitter. https://doi.org/10.1140/epjds/s13688-026-00637-2",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Kulichkina2026-zk.mp3",
+      "audio_size": 6896494,
+      "duration": 602,
+      "pub_date": "2026-12-22T08:16:59.853831+00:00",
+      "authors": [
+        "Aytalina Kulichkina",
+        "Paul Balluff",
+        "Nicola Righetti",
+        "Annie Waldherr"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Jovanovic-Harrington2026-ze",
+      "title": "FG's Research Radio: The Democratic Fa\u00e7ade: How Autocrats Use Public Jobs to Fake Support",
+      "description": "AI-generated podcast discussion.\n\nReference:\nJovanovic-Harrington, A., & Cornia, A. (2026). Beyond detection: How Serbia's SNS party mimics authentic support through coordinated inauthentic behaviour. https://doi.org/10.1177/02673231261422076",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Jovanovic-Harrington2026-ze.mp3",
+      "audio_size": 7373294,
+      "duration": 649,
+      "pub_date": "2026-12-23T08:16:59.853831+00:00",
+      "authors": [
+        "Ana Jovanovic-Harrington",
+        "Alessio Cornia"
       ],
       "own": false,
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
