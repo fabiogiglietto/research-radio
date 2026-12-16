@@ -3979,7 +3979,7 @@
       ],
       "own": false,
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
-      "apple_url": "",
+      "apple_url": "https://podcasts.apple.com/us/podcast/fgs-research-radio-how-four-countries-imagine-ai-very/id1866587707?i=1000807761416",
       "audio_mismatch": false
     },
     {
@@ -4259,6 +4259,26 @@
         "Jillian C. York",
         "Savvas Zannettou",
         "Anton Gollwitzer"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Oswald2025-km",
+      "title": "FG's Research Radio: The Feed Is Not a Poll: Why Social Media Lies About Public Opinion",
+      "description": "AI-generated podcast discussion.\n\nReference:\nOswald, L., Schulz, W., Hertwig, R., Lazer, D., & Stier, S. (2025). The tip of the iceberg: How the social media production-consumption gap distorts public opinion for citizens and researchers. https://doi.org/10.31235/osf.io/frcv5_v2",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Oswald2025-km.mp3",
+      "audio_size": 7439280,
+      "duration": 654,
+      "pub_date": "2026-12-29T08:16:59.853831+00:00",
+      "authors": [
+        "Lisa Oswald",
+        "Will Schulz",
+        "Ralph Hertwig",
+        "David Lazer",
+        "Sebastian Stier"
       ],
       "own": false,
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
