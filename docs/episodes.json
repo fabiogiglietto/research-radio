@@ -3998,7 +3998,7 @@
       ],
       "own": false,
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
-      "apple_url": "",
+      "apple_url": "https://podcasts.apple.com/us/podcast/fgs-research-radio-when-fringe-theories-go-mainstream/id1866587707?i=1000807882175",
       "audio_mismatch": false
     },
     {
@@ -4279,6 +4279,49 @@
         "Ralph Hertwig",
         "David Lazer",
         "Sebastian Stier"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Matias2026-xi",
+      "title": "FG's Research Radio: When Tech Companies Control the Science About Tech",
+      "description": "AI-generated podcast discussion.\n\nReference:\nMatias, J. N., Tromble, R., Nelson, A., & Lazer, D. (2026). Why science needs a new deal with technology companies. https://doi.org/10.1038/d41586-026-04047-2",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Matias2026-xi.mp3",
+      "audio_size": 6664162,
+      "duration": 600,
+      "pub_date": "2026-12-30T08:16:59.853831+00:00",
+      "authors": [
+        "J. Nathan Matias",
+        "Rebekah Tromble",
+        "Alondra Nelson",
+        "David Lazer"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Hillygus2026-rd",
+      "title": "FG's Research Radio: AI Won't Kill Surveys\u2014But Transparency Might Save Them",
+      "description": "AI-generated podcast discussion.\n\nReference:\nHillygus, D. S., Rothschild, D. M., Clinton, J. D., Barari, S., Buskirk, T. D., Kreuter, F., Marlar, J., Rathje, S., & Shaw, A. (2026). Artificial intelligence and the future of public opinion research. https://doi.org/10.1038/s41586-026-11396-5",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Hillygus2026-rd.mp3",
+      "audio_size": 7418914,
+      "duration": 640,
+      "pub_date": "2026-12-31T08:16:59.853831+00:00",
+      "authors": [
+        "D. Sunshine Hillygus",
+        "David M. Rothschild",
+        "Joshua D. Clinton",
+        "Soubhik Barari",
+        "Trent D. Buskirk",
+        "Frauke Kreuter",
+        "Jenny Marlar",
+        "Steve Rathje",
+        "Aaron Shaw"
       ],
       "own": false,
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
