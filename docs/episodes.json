@@ -4017,7 +4017,7 @@
       ],
       "own": false,
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
-      "apple_url": "",
+      "apple_url": "https://podcasts.apple.com/us/podcast/fgs-research-radio-who-actually-dominates-social-media/id1866587707?i=1000808047406",
       "audio_mismatch": false
     },
     {
@@ -4389,6 +4389,48 @@
         "Chad Kiewiet de Jonge",
         "Talia Stroud",
         "Joshua Aaron Tucker"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Bak-Coleman2026-mq",
+      "title": "FG's Research Radio: The Method Isn't the Message: Rethinking Social Media Research",
+      "description": "AI-generated podcast discussion.\n\nReference:\nBak-Coleman, J. B., Lewandowsky, S., Lorenz-Spreen, P., Narayanan, A., Orben, A., & Oswald, L. (2026). Moving towards informative and actionable social media research by combining observational and experimental approaches. https://doi.org/10.1038/s41467-026-79963-y",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Bak-Coleman2026-mq.mp3",
+      "audio_size": 6266087,
+      "duration": 531,
+      "pub_date": "2027-01-03T08:16:59.853831+00:00",
+      "authors": [
+        "Joseph B. Bak-Coleman",
+        "Stephan Lewandowsky",
+        "Philipp Lorenz-Spreen",
+        "Arvind Narayanan",
+        "Amy Orben",
+        "Lisa Oswald"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Luceri2025-tr",
+      "title": "FG's Research Radio: TikTok's Invisible Networks: Detecting Coordination Without the Graph",
+      "description": "AI-generated podcast discussion.\n\nReference:\nLuceri, L., Salkar, T. V., Balasubramanian, A., Pinto, G., Sun, C., & Ferrara, E. (2025). Coordinated inauthentic behavior on TikTok: Challenges and opportunities for detection in a video-first ecosystem. https://doi.org/10.1609/icwsm.v20i1.42711",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Luceri2025-tr.mp3",
+      "audio_size": 6824485,
+      "duration": 606,
+      "pub_date": "2027-01-04T08:16:59.853831+00:00",
+      "authors": [
+        "Luca Luceri",
+        "Tanishq Vijay Salkar",
+        "Ashwin Balasubramanian",
+        "Gabriela Pinto",
+        "Chenning Sun",
+        "Emilio Ferrara"
       ],
       "own": false,
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
