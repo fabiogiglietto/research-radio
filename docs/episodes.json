@@ -4436,6 +4436,24 @@
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
       "apple_url": "",
       "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Gaisbauer2025-by",
+      "title": "FG's Research Radio: When News Outlets Hide What They Really Share",
+      "description": "AI-generated podcast discussion.\n\nReference:\nGaisbauer, F., Pournaki, A., & Ohme, J. (2025). A political cartography of news sharing: Capturing story, outlet and content level of news circulation on Twitter. http://arxiv.org/abs/2505.08359v1",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Gaisbauer2025-by.mp3",
+      "audio_size": 6991285,
+      "duration": 616,
+      "pub_date": "2027-01-05T08:16:59.853831+00:00",
+      "authors": [
+        "Felix Gaisbauer",
+        "Armin Pournaki",
+        "Jakob Ohme"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
     }
   ]
 }
