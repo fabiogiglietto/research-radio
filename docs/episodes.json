@@ -4454,6 +4454,46 @@
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
       "apple_url": "",
       "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Yang2025-iv",
+      "title": "FG's Research Radio: The Slow Coordination Problem: Beyond Ten-Second Thresholds",
+      "description": "AI-generated podcast discussion.\n\nReference:\nYang, Y., Paudel, R., McShan, J., Hindman, M., Huang, H. H., & Broniatowski, D. (2025). Coordinated link sharing on Facebook. https://doi.org/10.1038/s41598-025-00233-w",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Yang2025-iv.mp3",
+      "audio_size": 6643917,
+      "duration": 585,
+      "pub_date": "2027-01-06T08:16:59.853831+00:00",
+      "authors": [
+        "Yunkang Yang",
+        "Ramesh Paudel",
+        "Jordan McShan",
+        "Matthew Hindman",
+        "H. Howie Huang",
+        "David Broniatowski"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Hartmann2025-px",
+      "title": "FG's Research Radio: Echo Chambers Exist\u2014Depending How You Measure Them",
+      "description": "AI-generated podcast discussion.\n\nReference:\nHartmann, D., Wang, S. M., Pohlmann, L., & Berendt, B. (2025). A systematic review of echo chamber research: comparative analysis of conceptualizations, operationalizations, and varying outcomes. https://doi.org/10.1007/s42001-025-00381-z",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Hartmann2025-px.mp3",
+      "audio_size": 7147081,
+      "duration": 627,
+      "pub_date": "2027-01-07T08:16:59.853831+00:00",
+      "authors": [
+        "David Hartmann",
+        "Sonja Mei Wang",
+        "Lena Pohlmann",
+        "Bettina Berendt"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
     }
   ]
 }
