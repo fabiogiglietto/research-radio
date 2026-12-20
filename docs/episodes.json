@@ -4514,6 +4514,42 @@
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
       "apple_url": "",
       "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Bruns2025-fz",
+      "title": "FG's Research Radio: Untangling the Furball: When Networks Stop Making Sense",
+      "description": "AI-generated podcast discussion.\n\nReference:\nBruns, A., Kasianenko, K., Suresh, V. P., Dehghan, E., & Vodden, L. (2025). Untangling the furball: A practice mapping approach to the analysis of multimodal interactions in social networks. https://doi.org/10.1177/20563051251331748",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Bruns2025-fz.mp3",
+      "audio_size": 7076271,
+      "duration": 631,
+      "pub_date": "2027-01-09T08:16:59.853831+00:00",
+      "authors": [
+        "Axel Bruns",
+        "Kateryna Kasianenko",
+        "Vish Padinjaredath Suresh",
+        "Ehsan Dehghan",
+        "Laura Vodden"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Esau2025-tf",
+      "title": "FG's Research Radio: Beyond the Noise: Why Real Polarization Lives in Connections, Not Posts",
+      "description": "AI-generated podcast discussion.\n\nReference:\nEsau, K. (2025). The quality of connections: Deliberative reciprocity and inclusive listening as antidote to destructive polarization online. https://doi.org/10.1177/20563051251332421",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Esau2025-tf.mp3",
+      "audio_size": 7443993,
+      "duration": 655,
+      "pub_date": "2027-01-10T08:16:59.853831+00:00",
+      "authors": [
+        "Katharina Esau"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
     }
   ]
 }
