@@ -4550,6 +4550,43 @@
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
       "apple_url": "",
       "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Recuero2026-kx",
+      "title": "FG's Research Radio: How Disinformation Survives Being Debunked",
+      "description": "AI-generated podcast discussion.\n\nReference:\nR, R., O, V., & M, B. (2026). Resilience through adaptation: The evolving storyline of disinformation narratives. https://scholar.google.com/scholar?q=Resilience%20through%20adaptation%3A%20The%20evolving%20storyline%20of%20disinformation%20narratives",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Recuero2026-kx.mp3",
+      "audio_size": 6590918,
+      "duration": 595,
+      "pub_date": "2027-01-11T08:16:59.853831+00:00",
+      "authors": [
+        "Recuero, R",
+        "Vinhas, O",
+        "Bastos, M"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Moran2025-qn",
+      "title": "FG's Research Radio: Trust and Safety in Freefall: Inside the Great Content Moderation Upheaval",
+      "description": "AI-generated podcast discussion.\n\nReference:\nMoran, R. E., Schafer, J., Bayar, M., & Starbird, K. (2025). The end of trust and safety?: Examining the future of content moderation and upheavals in professional online safety efforts. https://doi.org/10.1145/3706598.3713662",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Moran2025-qn.mp3",
+      "audio_size": 5412057,
+      "duration": 475,
+      "pub_date": "2027-01-12T08:16:59.853831+00:00",
+      "authors": [
+        "Rachel Elizabeth Moran",
+        "Joseph Schafer",
+        "Mert Bayar",
+        "Kate Starbird"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
     }
   ]
 }
