@@ -4587,6 +4587,26 @@
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
       "apple_url": "",
       "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Arora2025-tx",
+      "title": "FG's Research Radio: How Images Frame the News Differently Than Words",
+      "description": "AI-generated podcast discussion.\n\nReference:\nArora, A., Yadav, S., Antoniak, M., Belongie, S., & Augenstein, I. (2025). Multi-Modal Framing Analysis of News. http://arxiv.org/abs/2503.20960v3",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Arora2025-tx.mp3",
+      "audio_size": 6221866,
+      "duration": 552,
+      "pub_date": "2027-01-13T08:16:59.853831+00:00",
+      "authors": [
+        "Arnav Arora",
+        "Srishti Yadav",
+        "Maria Antoniak",
+        "Serge Belongie",
+        "Isabelle Augenstein"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
     }
   ]
 }
