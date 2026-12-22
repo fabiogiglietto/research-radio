@@ -4087,7 +4087,7 @@
       ],
       "own": false,
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
-      "apple_url": "",
+      "apple_url": "https://podcasts.apple.com/us/podcast/fgs-research-radio-how-far-right-content-gets-pretty/id1866587707?i=1000808705267",
       "audio_mismatch": false
     },
     {
@@ -4602,6 +4602,25 @@
         "Maria Antoniak",
         "Serge Belongie",
         "Isabelle Augenstein"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Humprecht2025-ml",
+      "title": "FG's Research Radio: Why Misinformation Research is Stuck in the West",
+      "description": "AI-generated podcast discussion.\n\nReference:\nHumprecht, E., Valenzuela, S., Esser, F., & Tandoc, E. C. (2025). Advancing the study of political misinformation across countries and platforms\u2014introduction to the special issue. https://doi.org/10.1177/19401612251327530",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Humprecht2025-ml.mp3",
+      "audio_size": 5886056,
+      "duration": 499,
+      "pub_date": "2027-01-14T08:16:59.853831+00:00",
+      "authors": [
+        "Edda Humprecht",
+        "Sebasti\u00e1n Valenzuela",
+        "Frank Esser",
+        "Edson C. Tandoc"
       ],
       "own": false,
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
