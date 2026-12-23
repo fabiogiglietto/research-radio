@@ -37,7 +37,7 @@ audio/              # Generated MP3 files (local)
 # Activate virtualenv
 source venv/bin/activate
 
-# Run main pipeline (processes one paper per run)
+# Run main pipeline (processes every queued paper the run budget allows)
 python src/main.py
 
 # Validate feed sync
@@ -49,8 +49,9 @@ python scripts/validate_sync.py
 All config in `config.py`, values loaded from `.env`:
 - `ANTHROPIC_API_KEY` - Required for dialogue script generation (local only;
   CI has no key and authenticates by Workload Identity Federation — the
-  single-use OIDC assertion is minted in-process, once per token exchange,
-  by `src/anthropic_credentials.py`)
+  workflow writes a single-use OIDC token to `ANTHROPIC_IDENTITY_TOKEN_FILE`
+  via `.github/scripts/mint-oidc-token.sh`, re-minting it every 60s, and the
+  SDK exchanges it). Never add the key to CI: it would shadow federation.
 - `GEMINI_API_KEY` - Required for TTS
 - `GOOGLE_APPLICATION_CREDENTIALS` - Path to service account JSON
 - `GOOGLE_DRIVE_FOLDER_ID` - Paperpile PDFs folder
@@ -59,10 +60,13 @@ All config in `config.py`, values loaded from `.env`:
 
 ## Key Behaviors
 
-- Generation is unthrottled: every queued paper gets a podcast each run.
+- Each run works through the whole queue, but starts no new paper once
+  `RUN_BUDGET_SECONDS` (25 min) could no longer absorb a worst-case one; the
+  rest are deferred to the next run (`generation_cutoff` in `main.py`).
   Publication is paced instead — each episode is scheduled into the next free
   RSS slot (`next_publish_slot`), `MIN_HOURS_BETWEEN_EPISODES` apart.
 - `generate_podcast_feed()` emits only episodes whose `pub_date` has arrived,
+  and never own-paper or `audio_mismatch` episodes,
   so Spotify/Apple see ~one per day; `episodes.json` keeps every episode, and
   audio is on GitHub Releases immediately (so the vault note can link it).
 - Each script also weaves in 2-3 connections to papers the show has already
@@ -74,7 +78,8 @@ All config in `config.py`, values loaded from `.env`:
   nothing about an earlier paper beyond what that brief states. Every failure
   path yields no connections and a normal episode; `RELATED_WORK_ENABLED=false`
   turns it off.
-- Only processes PDFs modified in last 30 days
+- toread papers: only PDFs modified in the last 30 days; `_classic` items are
+  skipped
 - Papers tracked in `data/processed.json` to avoid reprocessing
 - Audio uploaded to GitHub Releases, URLs in `docs/episodes.json`
 - Two input sources (see `main.py`): the **toread feed** (needs a Paperpile
