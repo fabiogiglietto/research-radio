@@ -73,6 +73,8 @@ def main() -> int:
     _require("GEMINI_API_KEY", GEMINI_API_KEY)
     _require("Anthropic credentials", anthropic_credential_source())
     _require("GOOGLE_APPLICATION_CREDENTIALS", GOOGLE_APPLICATION_CREDENTIALS)
+    _require("FEED_URL", FEED_URL)
+    _require("GOOGLE_DRIVE_FOLDER_ID", GOOGLE_DRIVE_FOLDER_ID)
 
     # Imports that need credentials or heavy SDKs stay below the checks so a
     # misconfigured run fails with a message, not a traceback.

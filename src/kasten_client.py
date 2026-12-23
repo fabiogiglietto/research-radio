@@ -105,6 +105,8 @@ def fetch_vault_bundle(tarball_url: str, timeout: int = 120) -> Optional[dict]:
     to rank it, if weakly); a summary without a note is skipped, since we would
     have no title to speak aloud.
     """
+    if not tarball_url:
+        return None  # no vault configured
     try:
         resp = requests.get(tarball_url, timeout=timeout)
         resp.raise_for_status()

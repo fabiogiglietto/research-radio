@@ -30,6 +30,8 @@ def fetch_summary(paper_id: str, base_url: str, timeout: int = 20) -> Optional[d
     A missing summary (404) is normal and silent — fg-zettelkasten may simply
     not have processed the paper yet, or the vault repo may still be private.
     """
+    if not base_url:
+        return None  # no vault configured
     key = paper_id.split(":", 1)[-1]
     url = f"{base_url.rstrip('/')}/{quote(key, safe='')}.json"
     # `raw` media type returns the file body directly. A token is optional for

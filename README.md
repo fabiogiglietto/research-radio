@@ -45,6 +45,9 @@ You can use research-radio with any JSON feed of papers, but it's optimized for 
 
 ## Setup
 
+This repository is both reusable code and the live "FG's Research Radio". What
+belongs to the show is in `instance.env`, `data/` and `docs/`; the rest is code.
+
 1. **Clone and install dependencies:**
    ```bash
    git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git
@@ -65,20 +68,26 @@ You can use research-radio with any JSON feed of papers, but it's optimized for 
    - Download the JSON key to `credentials/service-account.json`
    - Share your Drive folder with the service account email
 
-4. **Configure GitHub Secrets** (for Actions):
-   - `GCP_SA_KEY`: Contents of your service account JSON
-   - `ANTHROPIC_API_KEY`: Your Anthropic API key
-   - `GEMINI_API_KEY`: Your Gemini API key
+4. **Make the show yours:** replace every value in `instance.env`: `INSTANCE_REPO`,
+   the paper feed, the show's name and topics, the podcast metadata and the
+   Spotify/Apple ids. On GitHub Actions the file is ignored until
+   `INSTANCE_REPO` names your repository, so a copy cannot run as this show.
+   Also clear `data/processed.json` and `docs/`, which hold this show's episodes.
 
-5. **Customize your podcast:**
-   Edit `.env` to set your podcast name, description, and voices:
-   ```
-   PODCAST_TITLE=Your Podcast Name
-   PODCAST_DESCRIPTION=Your podcast description
-   PODCAST_AUTHOR=Your Name
-   TTS_HOST_VOICE=Kore
-   TTS_COHOST_VOICE=Charon
-   ```
+5. **Configure GitHub Actions** (Settings → Secrets and variables → Actions):
+
+   | Setting | Kind | Without it |
+   |---------|------|------------|
+   | `GCP_SA_KEY` | secret | no Drive access; the run fails |
+   | `GOOGLE_DRIVE_FOLDER_ID` | secret | the run stops with an error |
+   | `GEMINI_API_KEY` | secret | the run stops with an error |
+   | `ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_SERVICE_ACCOUNT_ID` | variables | the run stops with an error |
+   | `PODCAST_EMAIL` | secret | the feed shows a placeholder contact address |
+   | `PIPELINE_DISPATCH_REPO` | variable | no downstream repo is notified |
+   | `PIPELINE_DISPATCH_TOKEN` | secret | only needed with the variable above |
+
+   `PODCAST_EMAIL` is published in `docs/feed.xml`: podcast directories use it to
+   verify who owns the show. The secret keeps it out of the code, not out of the feed.
 
 ## Usage
 

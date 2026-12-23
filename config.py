@@ -1,14 +1,33 @@
 import os
-from dotenv import load_dotenv
+from dotenv import dotenv_values, load_dotenv
 
+PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
+INSTANCE_FILE = os.path.join(PROJECT_ROOT, "instance.env")
+
+
+def load_instance(path=INSTANCE_FILE):
+    """Load this show's public settings, unless they belong to another repo.
+
+    A copy of the repository carries the original's instance.env. On GitHub
+    Actions the running repo is known, so a mismatch means nobody has edited
+    the file yet: skip it, and let the required settings fail as unset.
+    """
+    owner = dotenv_values(path).get("INSTANCE_REPO") or ""
+    running = os.getenv("GITHUB_REPOSITORY") or owner
+    if running.lower() != owner.lower():
+        print(f"Ignoring instance.env: it belongs to {owner or 'no repo'}, "
+              f"not {running}. Put your own settings in it.")
+        return False
+    return load_dotenv(path)
+
+
+# Precedence: real environment, then .env, then instance.env.
 load_dotenv()
+load_instance()
 
 # Google Cloud / Drive
 GOOGLE_APPLICATION_CREDENTIALS = os.getenv("GOOGLE_APPLICATION_CREDENTIALS")
-GOOGLE_DRIVE_FOLDER_ID = os.getenv(
-    "GOOGLE_DRIVE_FOLDER_ID",
-    "1gluNDqRQkyqxa_WIASaaoNEItrDlETkn"  # PaperPile PDFs folder
-)
+GOOGLE_DRIVE_FOLDER_ID = os.getenv("GOOGLE_DRIVE_FOLDER_ID")  # Paperpile PDFs folder
 
 # Gemini API (multi-speaker TTS only; the script is written by Claude)
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
@@ -55,10 +74,7 @@ CLAUDE_TITLE_MODEL = os.getenv("CLAUDE_TITLE_MODEL", "claude-haiku-4-5")
 # GitHub Contents API directory (served fresh, unlike the ~5-min-cached
 # raw.githubusercontent.com CDN — the summary is committed moments before
 # research-radio runs, so a cached fetch would miss it).
-ZETTELKASTEN_SUMMARY_BASE = os.getenv(
-    "ZETTELKASTEN_SUMMARY_BASE",
-    "https://api.github.com/repos/fabiogiglietto/fg-zettelkasten/contents/data/summaries",
-)
+ZETTELKASTEN_SUMMARY_BASE = os.getenv("ZETTELKASTEN_SUMMARY_BASE", "")
 
 # Related-work connections — weave links to papers the show already covered
 # into the dialogue. The candidate pool is our own docs/episodes.json; the
@@ -74,10 +90,7 @@ RELATED_WORK_ENABLED = os.getenv("RELATED_WORK_ENABLED", "true").lower() not in 
 # script model can be traded down for cost without also weakening selection.
 # Input is ~8k tokens, so the cost of this call is noise either way.
 CLAUDE_CONNECTIONS_MODEL = os.getenv("CLAUDE_CONNECTIONS_MODEL", "claude-opus-5")
-ZETTELKASTEN_TARBALL_URL = os.getenv(
-    "ZETTELKASTEN_TARBALL_URL",
-    "https://api.github.com/repos/fabiogiglietto/fg-zettelkasten/tarball/main",
-)
+ZETTELKASTEN_TARBALL_URL = os.getenv("ZETTELKASTEN_TARBALL_URL", "")
 # Connections offered to the script writer. More than three cannot be woven
 # into a 1200-1800 word episode without crowding out the paper itself.
 RELATED_WORK_MAX = int(os.getenv("RELATED_WORK_MAX", "3"))
@@ -87,18 +100,13 @@ GITHUB_TOKEN = os.getenv("GITHUB_TOKEN")
 GITHUB_REPO = os.getenv("GITHUB_REPO")
 
 # Feed
-FEED_URL = os.getenv(
-    "FEED_URL",
-    "https://raw.githubusercontent.com/fabiogiglietto/toread/main/output/feed.json"
-)
+FEED_URL = os.getenv("FEED_URL", "")
+# The feed's published JSON Schema; the vendored copy is used when unset.
+FEED_SCHEMA_URL = os.getenv("FEED_SCHEMA_URL", "")
 
-# Own-publications feed — Fabio Giglietto's own papers, published by
-# fabiogiglietto.github.io. A podcast is generated only for the recent ones
+# Own-publications feed — the show author's own papers (optional). A podcast is generated only for the recent ones
 # (OWN_PAPERS_MIN_YEAR onward); older own papers are intentionally skipped.
-OWN_FEED_URL = os.getenv(
-    "OWN_FEED_URL",
-    "https://raw.githubusercontent.com/fabiogiglietto/fabiogiglietto.github.io/main/public/data/own-publications.json"
-)
+OWN_FEED_URL = os.getenv("OWN_FEED_URL", "")
 OWN_PAPERS_MIN_YEAR = int(os.getenv("OWN_PAPERS_MIN_YEAR", "2026"))
 
 # Podcast metadata
@@ -111,17 +119,26 @@ PODCAST_AUTHOR = os.getenv("PODCAST_AUTHOR", "Research Radio")
 PODCAST_EMAIL = os.getenv("PODCAST_EMAIL", "")
 PODCAST_WEBSITE = os.getenv("PODCAST_WEBSITE", "")
 
+# The show as described to the script writer; SHOW_NAME also prefixes titles.
+SHOW_NAME = os.getenv("SHOW_NAME") or PODCAST_TITLE
+SHOW_FIELD = os.getenv("SHOW_FIELD") or "academic research"
+SHOW_TOPICS = os.getenv("SHOW_TOPICS") or SHOW_FIELD
+SHOW_TOPICS_LONG = os.getenv("SHOW_TOPICS_LONG") or SHOW_TOPICS
+# How the hosts should spell the name for the TTS, when that differs.
+SHOW_NAME_SPOKEN = os.getenv("SHOW_NAME_SPOKEN") or SHOW_NAME
+SHOW_PRONUNCIATION = os.getenv("SHOW_PRONUNCIATION", "")
+SHOW_PRONUNCIATION_REMINDER = os.getenv("SHOW_PRONUNCIATION_REMINDER", "")
+
 # Per-episode platform links (resolved by src/platform_links.py and written into
 # docs/episodes.json for fg-zettelkasten to consume). Apple resolves per-episode
 # URLs from the free iTunes Lookup API by show id. Spotify links point at the
 # show page — its episode endpoint needs a user token, so per-episode deep links
 # aren't reachable from CI.
-APPLE_PODCAST_ID = os.getenv("APPLE_PODCAST_ID", "1866587707")
+APPLE_PODCAST_ID = os.getenv("APPLE_PODCAST_ID", "")
 APPLE_PODCAST_COUNTRY = os.getenv("APPLE_PODCAST_COUNTRY", "us")
-SPOTIFY_SHOW_ID = os.getenv("SPOTIFY_SHOW_ID", "5V99ieB2ljNvcwPZ53EoPX")
+SPOTIFY_SHOW_ID = os.getenv("SPOTIFY_SHOW_ID", "")
 
 # Paths
-PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(PROJECT_ROOT, "data")
 AUDIO_DIR = os.path.join(PROJECT_ROOT, "audio")
 DOCS_DIR = os.path.join(PROJECT_ROOT, "docs")

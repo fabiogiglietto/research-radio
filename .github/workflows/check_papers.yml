@@ -19,6 +19,7 @@ on:
     paths:
       - 'src/**'
       - 'config.py'
+      - 'instance.env'
       - 'requirements.txt'
 
 # Prevent concurrent runs to avoid race conditions with data files
@@ -138,11 +139,9 @@ jobs:
           GOOGLE_APPLICATION_CREDENTIALS: credentials/service-account.json
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPO: ${{ github.repository }}
-          PODCAST_TITLE: "Research Radio"
-          PODCAST_DESCRIPTION: "AI-generated deep dives into computational social science research. Papers curated by Fabio Giglietto, scripts by Anthropic's Claude, narration by Google Gemini."
-          PODCAST_AUTHOR: "Fabio Giglietto, Claude & Gemini"
-          PODCAST_EMAIL: "fabio.giglietto+research-radio@gmail.com"
-          PODCAST_WEBSITE: "https://fabiogiglietto.github.io/research-radio"
+          # The show's public settings are in instance.env; these two are not.
+          PODCAST_EMAIL: ${{ secrets.PODCAST_EMAIL }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
         # 25m sits under the 30m timeout-minutes ceiling on purpose: GitHub's
         # own kill produces no traceback, so we have to get there first.
         run: |
@@ -193,12 +192,17 @@ jobs:
 
       # Propagate the tick downstream even if no episode was produced this run,
       # so github.io still picks up the new toread feed.
-      - name: Trigger downstream pipeline (github.io)
+      - name: Trigger downstream pipeline
+        if: vars.PIPELINE_DISPATCH_REPO != ''
         uses: peter-evans/repository-dispatch@v4
         with:
           token: ${{ secrets.PIPELINE_DISPATCH_TOKEN }}
-          repository: fabiogiglietto/fabiogiglietto.github.io
+          repository: ${{ vars.PIPELINE_DISPATCH_REPO }}
           event-type: pipeline-tick
+
+      - name: Warn when no downstream repo is configured
+        if: vars.PIPELINE_DISPATCH_REPO == ''
+        run: echo "::warning::PIPELINE_DISPATCH_REPO is not set, so no downstream repo is notified."
 
       # The generator deliberately exits 0 even when every paper failed, so
       # that the commit and the downstream dispatch above still run — a TTS

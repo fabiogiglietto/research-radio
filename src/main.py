@@ -311,6 +311,9 @@ def get_own_papers(processed_file: str, min_year: int) -> list[Paper]:
     papers are intentionally left without a podcast. Unlike toread papers
     these need no Drive PDF; text is resolved later (see resolve_own_paper_text).
     """
+    if not OWN_FEED_URL:
+        return []
+
     try:
         feed_data = fetch_feed(OWN_FEED_URL)
     except Exception as e:
@@ -355,6 +358,12 @@ def main():
     if not GOOGLE_APPLICATION_CREDENTIALS:
         print("Error: GOOGLE_APPLICATION_CREDENTIALS not set")
         sys.exit(1)
+
+    for name, value in (("FEED_URL", FEED_URL),
+                        ("GOOGLE_DRIVE_FOLDER_ID", GOOGLE_DRIVE_FOLDER_ID)):
+        if not value:
+            print(f"Error: {name} not set (see instance.env and README)")
+            sys.exit(1)
 
     # Ensure directories exist
     os.makedirs(AUDIO_DIR, exist_ok=True)
@@ -507,7 +516,7 @@ def main():
     #
     # But this process must NOT exit non-zero to report that. A failed step
     # skips every later step, including the repository_dispatch that ticks
-    # fabiogiglietto.github.io and fg-zettelkasten, and the commit that carries
+    # the website and fg-zettelkasten, and the commit that carries
     # the regenerated feed.xml — which is what publishes an episode generated
     # on an earlier run whose pub_date has now arrived. Failing here would turn
     # a one-stage outage into a stalled four-repo pipeline and withhold an
