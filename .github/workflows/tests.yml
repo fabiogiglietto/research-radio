@@ -14,16 +14,20 @@ on:
       - 'scripts/**'
       - 'tests/**'
       - 'config.py'
+      - 'instance.env'
+      - '.env.example'
       - 'requirements*'
-      - '.github/workflows/tests.yml'
+      - '.github/workflows/**'
   pull_request:
     paths:
       - 'src/**'
       - 'scripts/**'
       - 'tests/**'
       - 'config.py'
+      - 'instance.env'
+      - '.env.example'
       - 'requirements*'
-      - '.github/workflows/tests.yml'
+      - '.github/workflows/**'
   schedule:
     - cron: '17 6 * * 1'  # Mondays 06:17 UTC
   workflow_dispatch:

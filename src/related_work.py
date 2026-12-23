@@ -28,13 +28,14 @@ from collections import Counter
 from datetime import datetime, timezone
 from typing import Optional
 
+from config import SHOW_NAME, SHOW_TOPICS
 from src.kasten_client import spoken_reference
 
 # Episode titles are stored with the show name in front. On air the hosts are
 # already saying the show's name, so the prefix has to come off before it goes
-# into the brief — otherwise they announce "our episode Eff-Gee's Research
-# Radio: ..." in the middle of Eff-Gee's Research Radio.
-_SHOW_PREFIX = "FG's Research Radio:"
+# into the brief — otherwise they announce "our episode <show>: ..." in the
+# middle of that very show.
+_SHOW_PREFIX = f"{SHOW_NAME}:"
 
 # Candidates handed to the model. Enough for a real choice, small enough that
 # the call stays around 8k input tokens.
@@ -197,8 +198,8 @@ def _render_candidates(keys: list[str], bundle: dict, episodes: dict,
 
 
 def _build_prompt(paper_title: str, query: str, candidates: str, max_n: int) -> str:
-    return f"""You are the research producer for "FG's Research Radio", a podcast on \
-computational social science, platform studies and misinformation research.
+    return f"""You are the research producer for "{SHOW_NAME}", a podcast on \
+{SHOW_TOPICS}.
 
 The hosts are about to record an episode on the paper below. Your job is to find \
 which papers from the show's back catalogue genuinely speak to it, so the hosts can \

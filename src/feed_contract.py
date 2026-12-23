@@ -19,12 +19,10 @@ from pathlib import Path
 import jsonschema
 import requests
 
+from config import FEED_SCHEMA_URL as SCHEMA_URL
+
 logger = logging.getLogger(__name__)
 
-SCHEMA_URL = (
-    "https://raw.githubusercontent.com/fabiogiglietto/toread/main/"
-    "schema/feed.schema.json"
-)
 VENDORED_SCHEMA = Path(__file__).resolve().parent.parent / "schema" / "feed.schema.json"
 
 
@@ -34,6 +32,8 @@ class FeedContractError(ValueError):
 
 def _load_schema(timeout: int = 10) -> dict:
     """Published schema first (always current), vendored copy as fallback."""
+    if not SCHEMA_URL:
+        return json.loads(VENDORED_SCHEMA.read_text(encoding="utf-8"))
     try:
         resp = requests.get(SCHEMA_URL, timeout=timeout)
         resp.raise_for_status()

@@ -20,6 +20,7 @@ from config import (
     DOCS_DIR,
     DATA_DIR,
     GITHUB_REPO,
+    SHOW_NAME,
 )
 
 
@@ -128,7 +129,7 @@ def generate_podcast_feed(output_path: Optional[str] = None) -> str:
     #
     # Own-publication episodes (`own=True`) are excluded from the public RSS
     # feed entirely: they are surfaced only as podcast links on the author's
-    # site (fabiogiglietto.github.io), never as episodes of the public show.
+    # site (via docs/episodes.json), never as episodes of the public show.
     # episodes.json still records them — that is what the website reads.
     # Episodes flagged `audio_mismatch` carry the wrong paper's audio (a
     # wrong-PDF generation bug) and are withheld from the public feed until
@@ -264,7 +265,7 @@ def create_episode_from_paper(
 
     return Episode(
         id=paper_id,
-        title=f"FG's Research Radio: {title}",
+        title=f"{SHOW_NAME}: {title}",
         description=description,
         audio_url=get_github_release_url(audio_filename),
         audio_size=audio_size,

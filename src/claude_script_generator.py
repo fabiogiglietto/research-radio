@@ -13,6 +13,15 @@ from typing import Optional
 
 import anthropic
 
+from config import (
+    SHOW_FIELD,
+    SHOW_NAME,
+    SHOW_NAME_SPOKEN,
+    SHOW_PRONUNCIATION,
+    SHOW_PRONUNCIATION_REMINDER,
+    SHOW_TOPICS_LONG,
+)
+
 # HTTP statuses worth retrying (rate limit, overload, transient server errors).
 _RETRYABLE_STATUS = {429, 500, 502, 503, 504, 529}
 
@@ -201,13 +210,11 @@ class ClaudeScriptGenerator:
                 "generic commentary, not extend the episode"
             )
 
-        prompt = f"""You are a podcast script writer. Create an engaging episode of "FG's Research Radio".
-This text feeds a text-to-speech engine, so whenever the hosts say the show's name aloud, spell the
-"FG's" prefix phonetically as "Eff-Gee's" — i.e. write the spoken name as "Eff-Gee's Research Radio"
-so the letters F and G are pronounced correctly (never write the literal "FG's", which the TTS
-mispronounces as "eff-eff-gee"). It is a podcast featuring deep dive discussions on recent academic
-papers in computational social science, platform studies, misinformation research, and the evolving
-landscape of social media and AI.
+        pronunciation = f"\n{SHOW_PRONUNCIATION}" if SHOW_PRONUNCIATION else ""
+        reminder = f" {SHOW_PRONUNCIATION_REMINDER}" if SHOW_PRONUNCIATION_REMINDER else ""
+
+        prompt = f"""You are a podcast script writer. Create an engaging episode of "{SHOW_NAME}".{pronunciation}
+It is a podcast featuring deep dive discussions on recent academic papers in {SHOW_TOPICS_LONG}.
 
 The conversation should be between two hosts:
 - Host (named {host_name}): The main host who guides the discussion and provides context
@@ -218,7 +225,7 @@ and should not pretend to be. They should refer to the authors in third person (
 researchers found..." or "According to the authors...").
 
 Guidelines:
-- Start by welcoming listeners to the show, writing its name as "Eff-Gee's Research Radio" so the TTS pronounces the FG's prefix correctly, have the hosts briefly introduce themselves by name, then introduce the paper's topic and authors
+- Start by welcoming listeners to the show, writing its name as "{SHOW_NAME_SPOKEN}"{reminder}, have the hosts briefly introduce themselves by name, then introduce the paper's topic and authors
 - Mention the authors by name naturally in the conversation (e.g., "As Boyd argues..." or "The team led by Ferrara found...")
 - Explain the key findings and methodology in accessible terms
 - Have both hosts share insights and build on each other's points
@@ -261,14 +268,14 @@ Generate the podcast script now:"""
         Returns:
             A catchy, podcast-appropriate episode title
         """
-        prompt = f"""You are a podcast producer for "FG's Research Radio", a podcast about computational social science research.
+        prompt = f"""You are a podcast producer for "{SHOW_NAME}", a podcast about {SHOW_FIELD}.
 
 Based on the following podcast transcript, generate a compelling episode title that:
 - Is catchy and engaging for podcast listeners
 - Captures the main theme or most interesting finding discussed
 - Is concise (ideally 5-10 words, maximum 15 words)
 - Sounds like a podcast episode title, not an academic paper title
-- Does NOT start with "FG's Research Radio:" (that prefix will be added separately)
+- Does NOT start with "{SHOW_NAME}:" (that prefix will be added separately)
 
 Original paper title (for context): {paper_title}
 
@@ -283,11 +290,11 @@ Generate ONLY the episode title, nothing else. No quotes, no explanation, just t
                 max_tokens=100,
                 messages=[{"role": "user", "content": prompt}],
             ).strip()
-            # Strip quotes and a redundant "FG's Research Radio:" prefix the
+            # Strip quotes and a redundant show-name prefix the
             # model sometimes adds despite the instruction not to.
             title = title.strip('"\'')
-            if title.lower().startswith("fg's research radio:"):
-                title = title.split(":", 1)[1].strip()
+            if title.lower().startswith(f"{SHOW_NAME.lower()}:"):
+                title = title[len(SHOW_NAME) + 1:].strip()
             # Reject obviously broken titles (empty, truncated, or a dangling
             # subtitle colon) so the caller falls back to the paper title — a
             # correct full title beats a mangled catchy one.

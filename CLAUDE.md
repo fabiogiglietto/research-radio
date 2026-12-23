@@ -46,7 +46,12 @@ python scripts/validate_sync.py
 
 ## Configuration
 
-All config in `config.py`, values loaded from `.env`:
+All config in `config.py`. Precedence: environment, `.env` (private, local),
+`instance.env` (tracked: this show's public settings — feed URLs, show name and
+topics, podcast metadata). Never put the show's identity in code or workflows;
+`tests/test_instance_neutral.py` enforces it. In CI, `PODCAST_EMAIL` and
+`GOOGLE_DRIVE_FOLDER_ID` are secrets and the dispatch target is the
+`PIPELINE_DISPATCH_REPO` variable.
 - `ANTHROPIC_API_KEY` - Required for dialogue script generation (local only;
   CI has no key and authenticates by Workload Identity Federation — the
   workflow writes a single-use OIDC token to `ANTHROPIC_IDENTITY_TOKEN_FILE`

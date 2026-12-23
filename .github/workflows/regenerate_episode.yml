@@ -75,6 +75,7 @@ jobs:
           GOOGLE_APPLICATION_CREDENTIALS: credentials/service-account.json
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPO: ${{ github.repository }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
           IDS: ${{ inputs.ids }}
         run: |
           bash .github/scripts/mint-oidc-token.sh
