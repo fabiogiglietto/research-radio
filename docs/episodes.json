@@ -4666,6 +4666,43 @@
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
       "apple_url": "",
       "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Sarmiento2025-as",
+      "title": "FG's Research Radio: Finding Frames in Fast-Moving Polarized Discourse",
+      "description": "AI-generated podcast discussion.\n\nReference:\nSarmiento, H., C\u00f3rdova, R., Ortiz, J., Bravo-Marquez, F., Santos, M., & Valenzuela, S. (2025). Unsupervised framing analysis for social media discourse in polarizing events. https://doi.org/10.1145/3711912",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Sarmiento2025-as.mp3",
+      "audio_size": 6268758,
+      "duration": 580,
+      "pub_date": "2027-01-17T08:16:59.853831+00:00",
+      "authors": [
+        "Hernan Sarmiento",
+        "Ricardo C\u00f3rdova",
+        "Jorge Ortiz",
+        "Felipe Bravo-Marquez",
+        "Marcelo Santos",
+        "Sebasti\u00e1n Valenzuela"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Graham2025-gp",
+      "title": "FG's Research Radio: Trending Lies: How Bots Hijack Truth Itself",
+      "description": "AI-generated podcast discussion.\n\nReference:\nGraham, T. (2025). How propaganda exploits the infrastructure of truth: A case study of \\#IStandWithPutin. https://doi.org/10.1080/15295036.2025.2473002",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Graham2025-gp.mp3",
+      "audio_size": 7264496,
+      "duration": 631,
+      "pub_date": "2027-01-18T08:16:59.853831+00:00",
+      "authors": [
+        "Timothy Graham"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
     }
   ]
 }
