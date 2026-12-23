@@ -4123,7 +4123,7 @@
       ],
       "own": false,
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
-      "apple_url": "",
+      "apple_url": "https://podcasts.apple.com/us/podcast/fgs-research-radio-the-democratic-fa%C3%A7ade-how/id1866587707?i=1000809048725",
       "audio_mismatch": false
     },
     {
@@ -4698,6 +4698,40 @@
       "pub_date": "2027-01-18T08:16:59.853831+00:00",
       "authors": [
         "Timothy Graham"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Le-Mens2025-qz",
+      "title": "FG's Research Radio: Ask an LLM, Average the Answers: Why Simple Beats Complex",
+      "description": "AI-generated podcast discussion.\n\nReference:\nMens, G. L., & Gallego, A. (2025). Positioning political texts with large language models by asking and averaging. https://doi.org/10.1017/pan.2024.29",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Le-Mens2025-qz.mp3",
+      "audio_size": 6536444,
+      "duration": 597,
+      "pub_date": "2027-01-19T08:16:59.853831+00:00",
+      "authors": [
+        "Ga\u00ebl Le Mens",
+        "Aina Gallego"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:DiGiuseppe2025-es",
+      "title": "FG's Research Radio: When LLMs Rate Open Answers: A Better Way",
+      "description": "AI-generated podcast discussion.\n\nReference:\nDiGiuseppe, M., & Flynn, M. E. (2025). Scaling open-ended survey responses using LLM-paired comparisons. https://doi.org/10.31235/osf.io/39ajg_v2",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/DiGiuseppe2025-es.mp3",
+      "audio_size": 6366993,
+      "duration": 556,
+      "pub_date": "2027-01-20T08:16:59.853831+00:00",
+      "authors": [
+        "Matthew DiGiuseppe",
+        "Michael E Flynn"
       ],
       "own": false,
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
