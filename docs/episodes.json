@@ -4737,6 +4737,42 @@
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
       "apple_url": "",
       "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Kristensen2025-ni",
+      "title": "FG's Research Radio: Same Link, Different Heat: Where Does Polarization Live?",
+      "description": "AI-generated podcast discussion.\n\nReference:\nB\u00e6k, K. J., & B\u00e6k, K. J. (2025). Platform polarization. Do alternative platforms drive discursive polarization?. https://scholar.google.com/scholar?q=Platform%20polarization.%20Do%20alternative%20platforms%20drive%20discursive%20polarization%3F",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Kristensen2025-ni.mp3",
+      "audio_size": 5838904,
+      "duration": 527,
+      "pub_date": "2027-01-21T08:16:59.853831+00:00",
+      "authors": [
+        "Kristensen, Jakob B\u00e6k",
+        "Kristensen, Jakob B\u00e6k"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Minici2024-tf",
+      "title": "FG's Research Radio: Catching the Coordinators: How AI Unmasks Information Operations",
+      "description": "AI-generated podcast discussion.\n\nReference:\nMinici, M., Luceri, L., Fabbri, F., & Ferrara, E. (2024). IOHunter: Graph foundation model to uncover online information operations. http://arxiv.org/abs/2412.14663v2",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Minici2024-tf.mp3",
+      "audio_size": 5769142,
+      "duration": 522,
+      "pub_date": "2027-01-22T08:16:59.853831+00:00",
+      "authors": [
+        "Marco Minici",
+        "Luca Luceri",
+        "Francesco Fabbri",
+        "Emilio Ferrara"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
     }
   ]
 }
