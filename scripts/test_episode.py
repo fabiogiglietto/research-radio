@@ -12,6 +12,8 @@ Usage:
     python scripts/test_episode.py --script-only    # Claude script only, skip TTS
     python scripts/test_episode.py --text-file paper.txt --title "A title"
                                                     # bypass Drive, use a text file
+    python scripts/test_episode.py --script-file dialogue.txt
+                                                    # voice only: render this script, no Claude
     python scripts/test_episode.py --connections-only
                                                     # just the related-work brief
     python scripts/test_episode.py --model claude-sonnet-5-6 --out TEST_sonnet
@@ -82,6 +84,8 @@ def main() -> None:
     )
     parser.add_argument("--text-file", help="use this text file instead of Drive")
     parser.add_argument("--title", help="paper title (used with --text-file)")
+    parser.add_argument("--script-file",
+                        help="render this Host:/Cohost: script; makes no Claude call")
     parser.add_argument("--script-only", action="store_true", help="skip Gemini TTS")
     parser.add_argument("--connections-only", action="store_true",
                         help="print the related-work brief and stop (no script)")
@@ -95,6 +99,12 @@ def main() -> None:
                         help="output MP3 basename under audio/ (default: TEST_episode)")
     args = parser.parse_args()
     script_model = args.model or CLAUDE_SCRIPT_MODEL
+
+    if args.script_file:
+        _require("GEMINI_API_KEY", GEMINI_API_KEY)
+        with open(args.script_file, encoding="utf-8") as fh:
+            render_audio(fh.read(), args.out)
+        return
 
     # Accepts a federated credential too, so this smoke test works anywhere
     # the real pipeline does.
@@ -184,6 +194,11 @@ def main() -> None:
         return
 
     # Step 3: Gemini TTS renders the audio (unchanged production path).
+    render_audio(script, args.out)
+
+
+def render_audio(script: str, out: str) -> None:
+    """Render a script into audio/<out>.mp3; exit 1 if it fails."""
     from src.gemini_audio import GeminiAudioGenerator
 
     audio_gen = GeminiAudioGenerator(api_key=GEMINI_API_KEY)
@@ -192,7 +207,7 @@ def main() -> None:
 
     print("[3] Generating audio with Gemini TTS...")
     os.makedirs(AUDIO_DIR, exist_ok=True)
-    out_path = os.path.join(AUDIO_DIR, f"{args.out}.mp3")
+    out_path = os.path.join(AUDIO_DIR, f"{out}.mp3")
     if not audio_gen.generate_audio(script, out_path):
         print("Audio generation failed.")
         sys.exit(1)
