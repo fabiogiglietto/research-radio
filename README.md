@@ -107,7 +107,7 @@ python scripts/audit_audio_levels.py --dir out/ # local files
 Flags episodes whose speech level drops part-way through and writes a CSV.
 To repair flagged episodes in place (re-master, replace the release asset under the same name, fix enclosure sizes), run the **Repair Audio Levels** workflow from the Actions tab, or `python scripts/repair_audio_levels.py --execute` with a token that may edit releases.
 
-To regenerate an episode whose audio is broken beyond mastering (a dead gap, the wrong paper), run the **Regenerate Episode** workflow with its id; the asset is replaced under the same name and guid/pubDate stay put.
+To regenerate an episode whose audio is broken beyond mastering (a dead gap, the wrong paper), run the **Regenerate Episode** workflow with its id; the asset is replaced under the same name and guid/pubDate stay put. Tick **sample** to only render it: the MP3 is attached to the workflow run and nothing is published.
 
 **Run the unit tests** (need ffmpeg; CI runs them on every code change and weekly via `.github/workflows/tests.yml`):
 ```bash
@@ -118,7 +118,7 @@ python -m unittest discover -s tests
 
 1. **Feed Parser** - Fetches papers from a JSON feed
 2. **Drive Client** - Finds and downloads matching PDFs from Google Drive
-3. **Audio Generation** - Claude writes a two-host conversation script, then Gemini TTS converts it to audio. Every render is mastered with one ffmpeg chain (`dynaudnorm` + `loudnorm`, -16 LUFS) and checked by a level gate: if speech still sits >10 dB below the opening for >30 s, TTS is re-run once, then the episode fails rather than publishing
+3. **Audio Generation** - Claude writes a two-host conversation script, then Gemini TTS converts it to audio. The script is rendered in parts of at most 280 words, cut between speaker turns, because the voices speed up and dull inside one long request; a part that goes quiet, is cut off or reads at an implausible pace is rendered once more. The parts are joined at matched loudness, mastered with one ffmpeg chain (`dynaudnorm` + `loudnorm`, -16 LUFS) and checked by a level gate: if speech still sits >10 dB below the opening for >30 s, the episode fails rather than publishing
 4. **GitHub Uploader** - Uploads audio files to GitHub Releases
 5. **Feed Generator** - Creates/updates the RSS podcast feed
 

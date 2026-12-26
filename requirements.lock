@@ -49,7 +49,7 @@ google-auth==2.56.3
     #   google-genai
 google-auth-httplib2==0.4.0
     # via google-api-python-client
-google-genai==2.19.0
+google-genai==2.34.0
     # via -r requirements.txt
 googleapis-common-protos==1.75.0
     # via google-api-core

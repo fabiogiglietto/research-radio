@@ -3,15 +3,19 @@ Gemini Audio Generator - Generates podcast audio from a paper.
 
 The dialogue script is written by Claude (see claude_script_generator);
 Gemini is used only for multi-speaker TTS. Every render, whether Gemini
-returns MP3 or raw PCM, is mastered through one ffmpeg filter chain and then
-measured by the level gate before it can be published.
+returns MP3, WAV or raw PCM, is joined from short parts (see tts_segments),
+mastered through one ffmpeg filter chain and then measured by the level gate
+before it can be published.
 """
 
 import os
 import re
+import statistics
 import subprocess
+import tempfile
 import httpx
 import time
+from concurrent.futures import ThreadPoolExecutor
 from typing import Optional
 from dataclasses import dataclass
 from google import genai
@@ -24,13 +28,14 @@ from config import (
     CLAUDE_TITLE_MODEL,
 )
 from claude_script_generator import ClaudeScriptGenerator
-from audio_levels import AudioToolError, LevelProfile, analyze, format_time
+from audio_levels import LevelProfile, analyze, format_time, probe_duration
 from audio_master import (
     MASTER_FILTER,
     MASTER_SAMPLE_RATE,
     MASTER_TIMEOUT_SECONDS,
     master_audio,
 )
+from tts_segments import join_segments, parse_turns, split_segments
 
 
 @dataclass
@@ -38,6 +43,19 @@ class PodcastResult:
     """Result of podcast generation."""
     audio_path: str
     episode_title: Optional[str] = None
+
+
+@dataclass
+class RenderedPart:
+    """One rendered stretch of the script, before joining."""
+    path: str
+    duration: float  # seconds
+    words: int
+
+    @property
+    def rate(self) -> float:
+        """Speaking rate in words per minute."""
+        return self.words / (max(self.duration, 1.0) / 60)
 
 
 class GeminiAudioGenerator:
@@ -60,30 +78,20 @@ class GeminiAudioGenerator:
     # timeout=None — no timeout at all. When the TTS endpoint degraded on
     # 2026-08-18 the request simply never returned: three runs burned GitHub's
     # full 6h job ceiling, and one took 4h52m before the server hung up with
-    # "Server disconnected without sending a response". A healthy multi-speaker
-    # render of a 12-minute episode takes 4.5-5 min (measured 2026-08-21), so
-    # 8 min is generous headroom while still failing long before the 25m the
-    # workflow allows the whole generator.
+    # "Server disconnected without sending a response". Rendering 12 minutes of
+    # dialogue took 4.5-5 min (measured 2026-08-21 on gemini-3.1-flash-tts), so
+    # a two-minute part should take about 50 s; 3 min is generous headroom.
     # NOTE: HttpOptions.timeout is in MILLISECONDS (google-genai converts it to
-    # seconds for httpx internally). Verified against 2.10.0, the version
-    # requirements.lock installs in CI.
-    TTS_TIMEOUT_MS = 8 * 60 * 1000
+    # seconds for httpx internally).
+    TTS_TIMEOUT_MS = 3 * 60 * 1000
 
     # Ceiling on all attempts for one episode, so a wedged endpoint costs one
     # paper rather than starving every paper behind it in the 25m the workflow
     # allows the whole generator.
     #
     # A new attempt only starts if the budget can still absorb it in full
-    # (delay + another TTS_TIMEOUT_MS), which makes the worst case per episode
-    # ~8 min rather than the ~16 min it would be if the check only looked at
-    # time already spent. The practical effect: a fast transient error still
-    # retries — the 502 observed on 2026-08-21 came back in 13s and cleared on
-    # the first retry — while a full 8-minute timeout does not, because a
-    # second 8-minute wait cannot fit. That is the intended trade: one slow
-    # episode must not consume the run.
-    #
-    # The budget is shared with the level gate below: the one extra render it
-    # may ask for comes out of the same allowance, not on top of it.
+    # (delay + another TTS_TIMEOUT_MS), so the budget is a real ceiling. All
+    # parts of an episode and every re-render share it.
     TTS_TOTAL_BUDGET_SECONDS = 15 * 60
 
     # Mastering applied to every render before it is published; the chain
@@ -93,25 +101,33 @@ class GeminiAudioGenerator:
     MASTER_SAMPLE_RATE = MASTER_SAMPLE_RATE
     MASTER_TIMEOUT_SECONDS = MASTER_TIMEOUT_SECONDS
 
-    # Renders the level gate may consume per episode: the first one plus one
-    # retry when the mastered output still shows a sustained drop. A second
-    # failure fails the episode; main.py then skips it (nothing is uploaded or
-    # registered) and the paper is retried on the next run.
-    LEVEL_GATE_RENDERS = 2
+    # Requests in flight at once. A two-minute part takes under a minute, so
+    # three keep an episode to a few minutes without crowding the rate limit.
+    TTS_PARALLEL_REQUESTS = 3
 
-    # Completeness gate. Gemini can also stop rendering part-way through a
-    # script and return a clean, level, shorter file: the 2026-10-11
-    # regeneration of Topinka2026-hb came back at 6:01 and ended mid-sentence
-    # at 5:54, roughly half the script. The level gate cannot see that, so the
-    # render is also checked against the script it was given: if speaking the
-    # whole script in the rendered time would take more than
-    # MAX_SPEAKING_RATE_WPM, words are missing. The show's voices speak at
-    # ~165 wpm (Whisper transcript of that render: 987 words in 5:54), so 230
-    # leaves ~40% headroom for a brisk read while a render missing a third or
-    # more of its script still fails. Scripts shorter than
-    # MIN_WORDS_FOR_RATE_CHECK are not judged; the rate of a few lines is noise.
+    # Renders one part may consume: the first plus one retry. A second failure
+    # fails the episode; main.py then skips it (nothing is uploaded or
+    # registered) and the paper is retried on the next run.
+    PART_RENDERS = 2
+
+    # The level check of audio_levels, scaled from an episode to one part.
+    PART_LEVEL_CHECK = dict(
+        window=10.0, baseline_seconds=30.0, skip_seconds=30.0, min_duration=15.0)
+
+    # Completeness gate. Gemini can also stop part-way through a script and
+    # return a clean, level, shorter file: the 2026-10-11 regeneration of
+    # Topinka2026-hb ended mid-sentence at 5:54, roughly half the script. So
+    # each part's speaking rate must be plausible. The show's voices speak at
+    # ~165 wpm (Whisper transcript of that render: 987 words in 5:54); far
+    # above it words are missing, far below it the model stalled or looped.
+    # Parts shorter than MIN_WORDS_FOR_RATE_CHECK are not judged; the rate of
+    # a few lines is noise.
     MAX_SPEAKING_RATE_WPM = 230
-    MIN_WORDS_FOR_RATE_CHECK = 200
+    MIN_SPEAKING_RATE_WPM = 100
+    MIN_WORDS_FOR_RATE_CHECK = 100
+    # How far a part's pace may sit from the episode's median before it is
+    # rendered once more.
+    PACE_TOLERANCE = 0.2
 
     def __init__(self, api_key: str):
         """Initialize with the Gemini API key.
@@ -139,7 +155,7 @@ class GeminiAudioGenerator:
         episode a bounded amount of time instead of the whole run.
 
         `deadline` is a time.monotonic() value; the caller passes one when
-        several calls (the level gate's re-render) must share one budget.
+        several calls (the parts of one episode) must share one budget.
         """
         if deadline is None:
             deadline = time.monotonic() + self.TTS_TOTAL_BUDGET_SECONDS
@@ -205,13 +221,12 @@ class GeminiAudioGenerator:
         """
         Convert a multi-speaker script to audio using Gemini TTS.
 
-        Every render goes through _master_audio() and then two gates: the
-        level gate (_check_levels), and the completeness gate
-        (_check_completeness), which fails a render too short to contain its
-        script. A render failing either is discarded and TTS is run once more,
-        inside the same TTS_TOTAL_BUDGET_SECONDS; if that one fails too, the
-        episode fails rather than publishing audio that goes quiet or stops
-        part-way.
+        The script is rendered as several short requests, because the voices
+        drift inside a long one (see tts_segments). Each part must pass
+        _part_problem() and gets one re-render if it does not. The parts are
+        then joined, mastered, and the whole file goes through the level gate.
+        Everything shares one TTS_TOTAL_BUDGET_SECONDS. If any part still
+        fails, the episode fails rather than being published with a hole.
 
         Args:
             script: Formatted dialogue (Host: ... / Cohost: ...)
@@ -223,140 +238,179 @@ class GeminiAudioGenerator:
             True if successful, False otherwise. On False, output_path does
             not exist.
         """
-        host_voice = host_voice or self.VOICES['host']
-        cohost_voice = cohost_voice or self.VOICES['cohost']
+        speech_config = self._speech_config(
+            host_voice or self.VOICES['host'],
+            cohost_voice or self.VOICES['cohost'],
+        )
+        segments = split_segments(parse_turns(script))
+        if not segments:
+            print("Error generating audio: no Host/Cohost dialogue in the script")
+            return False
 
-        # Prepare the prompt for TTS
-        tts_prompt = f"""Read this podcast conversation naturally with appropriate emotion and pacing:
-
-{script}"""
-
-        # One budget for everything this episode asks of the TTS endpoint,
-        # the gate's re-render included.
         deadline = time.monotonic() + self.TTS_TOTAL_BUDGET_SECONDS
-
-        for render in range(1, self.LEVEL_GATE_RENDERS + 1):
+        with tempfile.TemporaryDirectory(prefix="tts-") as work:
             try:
-                raw_path = self._render_tts(
-                    tts_prompt, host_voice, cohost_voice, output_path, deadline
-                )
+                parts = self._render_segments(segments, speech_config, work, deadline)
+                joined = os.path.join(work, "joined.wav")
+                join_segments([part.path for part in parts], joined)
+                self._master_audio(joined, output_path)
+                profile = self._check_levels(output_path)
             except Exception as e:
                 print(f"Error generating audio: {e}")
-                return False
-
-            try:
-                self._master_audio(raw_path, output_path)
-            except AudioToolError as e:
-                print(f"Error mastering audio: {e}")
-                self._discard(output_path)
-                return False
-            finally:
-                self._discard(raw_path)
-
-            try:
-                profile = self._check_levels(output_path)
-            except AudioToolError as e:
-                print(f"Error measuring audio levels: {e}")
                 self._discard(output_path)
                 return False
 
-            truncation = self._check_completeness(script, profile.duration)
-            if not profile.flagged and truncation is None:
-                return True
-
-            if profile.flagged:
-                drop = profile.worst
-                print(
-                    f"  Level gate: speech sits {drop.drop_db:.1f} dB below the opening "
-                    f"from {format_time(drop.onset)} for {format_time(drop.duration)} "
-                    f"(worst {drop.max_drop_db:.1f} dB) after mastering "
-                    f"— render {render}/{self.LEVEL_GATE_RENDERS}"
-                )
-            if truncation is not None:
-                print(f"  Completeness gate: {truncation} "
-                      f"— render {render}/{self.LEVEL_GATE_RENDERS}")
+        if profile.flagged:
+            drop = profile.worst
+            print(
+                f"Error generating audio: speech sits {drop.drop_db:.1f} dB below the "
+                f"opening from {format_time(drop.onset)} for {format_time(drop.duration)} "
+                f"after mastering; episode not published"
+            )
             self._discard(output_path)
+            return False
+        return True
 
-            if render >= self.LEVEL_GATE_RENDERS:
-                break
+    def _render_segments(
+        self, segments: list, speech_config, work: str, deadline: float
+    ) -> list["RenderedPart"]:
+        """Render every segment, a few at a time, and return them in order."""
+        def render(i: int, tag: str = "") -> RenderedPart:
+            return self._render_segment(
+                segments[i], speech_config, os.path.join(work, f"{i:02d}{tag}"),
+                f"part {i + 1}/{len(segments)}", deadline,
+            )
+
+        pool = ThreadPoolExecutor(max_workers=self.TTS_PARALLEL_REQUESTS)
+        try:
+            parts = list(pool.map(render, range(len(segments))))
+            print("  Rendered parts: " + ", ".join(
+                f"{format_time(p.duration)} at {p.rate:.0f} wpm" for p in parts))
+
+            # A part that lost a sentence or two is still under
+            # MAX_SPEAKING_RATE_WPM, but reads faster than its neighbours.
+            # Text can also be naturally quick or slow, so this buys one more
+            # render, and the one closer to the episode's pace is kept.
+            pace = statistics.median(p.rate for p in parts)
+            odd = [i for i, p in enumerate(parts)
+                   if abs(p.rate / pace - 1) > self.PACE_TOLERANCE]
+            retries = {i: pool.submit(render, i, "-again") for i in odd}
+            for i, retry in retries.items():
+                print(f"  Part {i + 1} read at {parts[i].rate:.0f} wpm against a "
+                      f"median of {pace:.0f}; rendered once more")
+                try:
+                    parts[i] = min(parts[i], retry.result(),
+                                   key=lambda p: abs(p.rate - pace))
+                except RuntimeError as e:  # the first render is still usable
+                    print(f"  Keeping the first render: {e}")
+            return parts
+        finally:
+            pool.shutdown(cancel_futures=True)
+
+    def _render_segment(
+        self, turns: list, speech_config, base: str, label: str, deadline: float
+    ) -> "RenderedPart":
+        """Render one segment, re-rendering once if it is unusable.
+
+        Raises RuntimeError when no attempt gives a usable part.
+        """
+        words = sum(turn.words for turn in turns)
+        problem = "not attempted"
+        for render in range(1, self.PART_RENDERS + 1):
             if time.monotonic() + self.TTS_TIMEOUT_MS / 1000 > deadline:
-                print(
-                    f"  TTS budget ({self.TTS_TOTAL_BUDGET_SECONDS}s) cannot absorb "
-                    f"another render; giving up on this episode."
-                )
-                break
-            print("  Re-rendering TTS once...")
+                raise RuntimeError(
+                    f"{label}: TTS budget ({self.TTS_TOTAL_BUDGET_SECONDS}s) cannot "
+                    f"absorb another render (last problem: {problem})")
+            try:
+                path = self._render_tts(turns, speech_config, f"{base}.{render}", deadline)
+                part = RenderedPart(path, probe_duration(path), words)
+                problem = self._part_problem(part)
+            except Exception as e:
+                problem = str(e) or type(e).__name__
+            if problem is None:
+                return part
+            print(f"  {label}, render {render}/{self.PART_RENDERS}: {problem}")
+        raise RuntimeError(f"{label} failed: {problem}")
 
-        print("Error generating audio: mastered audio failed the level or "
-              "completeness gate; episode not published")
-        return False
+    def _part_problem(self, part: "RenderedPart") -> Optional[str]:
+        """Why a rendered part cannot be used, or None if it can."""
+        profile = analyze(part.path, **self.PART_LEVEL_CHECK)
+        if profile.flagged:
+            drop = profile.worst
+            return (f"speech drops {drop.drop_db:.1f} dB from "
+                    f"{format_time(drop.onset)}")
+        if part.words < self.MIN_WORDS_FOR_RATE_CHECK:
+            return None
+        if part.rate > self.MAX_SPEAKING_RATE_WPM:
+            return (f"{part.words} words in only {format_time(part.duration)} "
+                    f"({part.rate:.0f} wpm), so words are missing")
+        if part.rate < self.MIN_SPEAKING_RATE_WPM:
+            return (f"{part.words} words took {format_time(part.duration)} "
+                    f"({part.rate:.0f} wpm), so it stalled or repeated itself")
+        return None
 
-    def _render_tts(
-        self,
-        tts_prompt: str,
-        host_voice: str,
-        cohost_voice: str,
-        output_path: str,
-        deadline: float,
-    ) -> str:
-        """Run one TTS request and write Gemini's audio untouched to a raw file.
+    @staticmethod
+    def _speech_config(host_voice: str, cohost_voice: str) -> types.SpeechConfig:
+        return types.SpeechConfig(
+            multi_speaker_voice_config=types.MultiSpeakerVoiceConfig(
+                speaker_voice_configs=[
+                    types.SpeakerVoiceConfig(
+                        speaker=speaker,
+                        voice_config=types.VoiceConfig(
+                            prebuilt_voice_config=types.PrebuiltVoiceConfig(
+                                voice_name=voice,
+                            )
+                        ),
+                    )
+                    for speaker, voice in (('Host', host_voice), ('Cohost', cohost_voice))
+                ]
+            )
+        )
 
-        Returns the raw file's path: `<output>.raw.mp3` when Gemini answers
-        with MP3, `<output>.raw.wav` when it answers with PCM. The caller
-        masters it into output_path and deletes it.
+    def _render_tts(self, turns: list, speech_config, base: str, deadline: float) -> str:
+        """Run one TTS request and write Gemini's audio untouched to a file.
+
+        Each turn is its own part, with the speaker in speech_metadata: the
+        model reads the text verbatim, so a "Host:" label or an instruction
+        such as "read this naturally" would be spoken.
+
+        Returns the file's path: `<base>.mp3` or `<base>.wav`.
         """
         response = self._generate_with_retry(
             deadline=deadline,
             model=self.TTS_MODEL,
-            contents=tts_prompt,
-            config=types.GenerateContentConfig(
-                response_modalities=["AUDIO"],
-                speech_config=types.SpeechConfig(
-                    multi_speaker_voice_config=types.MultiSpeakerVoiceConfig(
-                        speaker_voice_configs=[
-                            types.SpeakerVoiceConfig(
-                                speaker='Host',
-                                voice_config=types.VoiceConfig(
-                                    prebuilt_voice_config=types.PrebuiltVoiceConfig(
-                                        voice_name=host_voice,
-                                    )
-                                )
-                            ),
-                            types.SpeakerVoiceConfig(
-                                speaker='Cohost',
-                                voice_config=types.VoiceConfig(
-                                    prebuilt_voice_config=types.PrebuiltVoiceConfig(
-                                        voice_name=cohost_voice,
-                                    )
-                                )
-                            ),
-                        ]
-                    )
+            contents=[types.Content(role="user", parts=[
+                types.Part(
+                    text=turn.text,
+                    speech_metadata=types.SpeechMetadata(speaker=turn.speaker),
                 )
-            )
+                for turn in turns
+            ])],
+            config=types.GenerateContentConfig(
+                response_modalities=["AUDIO"], speech_config=speech_config,
+            ),
         )
 
-        # Extract audio data
-        if (not response.candidates
-                or not response.candidates[0].content.parts
-                or not response.candidates[0].content.parts[0].inline_data):
+        candidate = response.candidates[0] if response.candidates else None
+        if (candidate is None or not candidate.content or not candidate.content.parts
+                or not candidate.content.parts[0].inline_data):
             raise ValueError("Gemini returned no audio data in response")
-        inline = response.candidates[0].content.parts[0].inline_data
+        if candidate.finish_reason == types.FinishReason.MAX_TOKENS:
+            raise ValueError("Gemini hit its output limit; the audio is cut off")
+        inline = candidate.content.parts[0].inline_data
         mime_type = inline.mime_type or ''
 
-        base = os.path.splitext(output_path)[0]
-        if 'mp3' in mime_type:
-            raw_path = f"{base}.raw.mp3"
-            with open(raw_path, 'wb') as f:
+        path = f"{base}.mp3" if 'mp3' in mime_type else f"{base}.wav"
+        if 'mp3' in mime_type or inline.data[:4] == b'RIFF':
+            with open(path, 'wb') as f:
                 f.write(inline.data)
         else:
-            # PCM (e.g. "audio/L16;codec=pcm;rate=24000"): wrap it as WAV so
-            # ffmpeg knows the sample rate.
+            # Headerless PCM (e.g. "audio/L16;codec=pcm;rate=24000"): wrap it
+            # as WAV so ffmpeg knows the sample rate.
             rate_match = re.search(r'rate=(\d+)', mime_type)
             rate = int(rate_match.group(1)) if rate_match else 24000
-            raw_path = f"{base}.raw.wav"
-            self._save_wav(raw_path, inline.data, rate=rate)
-        return raw_path
+            self._save_wav(path, inline.data, rate=rate)
+        return path
 
     def _save_wav(self, path: str, pcm_data: bytes, rate: int = 24000):
         """Save raw PCM data as WAV file."""
@@ -386,30 +440,6 @@ class GeminiAudioGenerator:
         first minute sits >10 dB below the first-two-minute median for >30 s.
         """
         return analyze(path)
-
-    @staticmethod
-    def script_word_count(script: str) -> int:
-        """Spoken words in a dialogue script: speaker labels and bracketed
-        stage directions ("[laughs]") are not read aloud, so they don't count."""
-        spoken = re.sub(r'\[[^\]]*\]', ' ', script)
-        spoken = re.sub(r'(?m)^\s*(Host|Cohost)\s*:', ' ', spoken)
-        return len(spoken.split())
-
-    def _check_completeness(self, script: str, duration_seconds: float) -> Optional[str]:
-        """None when the render is long enough for its script, else why not."""
-        words = self.script_word_count(script)
-        if words < self.MIN_WORDS_FOR_RATE_CHECK:
-            return None
-        minutes = max(duration_seconds, 1.0) / 60
-        rate = words / minutes
-        if rate <= self.MAX_SPEAKING_RATE_WPM:
-            print(f"  Completeness: {words} words in {format_time(duration_seconds)} "
-                  f"({rate:.0f} wpm)")
-            return None
-        expected = words / self.MAX_SPEAKING_RATE_WPM * 60
-        return (f"{words}-word script rendered in only {format_time(duration_seconds)} "
-                f"({rate:.0f} wpm; a full read needs at least {format_time(expected)}) "
-                f"— TTS stopped part-way")
 
     @staticmethod
     def _discard(path: Optional[str]) -> None:

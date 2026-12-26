@@ -31,7 +31,7 @@ GOOGLE_DRIVE_FOLDER_ID = os.getenv("GOOGLE_DRIVE_FOLDER_ID")  # Paperpile PDFs f
 
 # Gemini API (multi-speaker TTS only; the script is written by Claude)
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-GEMINI_TTS_MODEL = os.getenv("GEMINI_TTS_MODEL", "gemini-3.1-flash-tts-preview")
+GEMINI_TTS_MODEL = os.getenv("GEMINI_TTS_MODEL", "gemini-3.8-flash-tts")
 
 # Anthropic / Claude API (writes the podcast dialogue script)
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
@@ -60,15 +60,16 @@ def anthropic_credential_source():
     return "federation" if federated else None
 
 
-# Opus, settled by an A/B on one paper and one fixed connections brief
+# Opus, settled by an A/B (Opus 5 against Sonnet 5) on one paper and one fixed connections brief
 # (scripts/test_episode.py --brief-file, same brief for both runs). Sonnet 5
 # wrote a fine episode but clustered two of the three back-catalogue
 # connections together near the end, which is the announced-segment shape the
 # show deliberately avoids; Opus spread them across the episode and attached
 # each to the point it bears on. Costs ~$0.15/episode more — worth it.
-CLAUDE_SCRIPT_MODEL = os.getenv("CLAUDE_SCRIPT_MODEL", "claude-opus-5")
-# Episode titles are classification-grade work — a cheap model suffices.
-CLAUDE_TITLE_MODEL = os.getenv("CLAUDE_TITLE_MODEL", "claude-haiku-4-5")
+CLAUDE_SCRIPT_MODEL = os.getenv("CLAUDE_SCRIPT_MODEL", "claude-opus-5-6")
+# Episode titles are classification-grade work — a cheap model suffices. Must
+# be a model that accepts an effort setting (Haiku 4.5 does not).
+CLAUDE_TITLE_MODEL = os.getenv("CLAUDE_TITLE_MODEL", "claude-haiku-5-5")
 
 # fg-zettelkasten structured summaries — optional podcast-script scaffold.
 # GitHub Contents API directory (served fresh, unlike the ~5-min-cached
@@ -89,7 +90,7 @@ RELATED_WORK_ENABLED = os.getenv("RELATED_WORK_ENABLED", "true").lower() not in 
 # silence. Kept as its own knob rather than reusing CLAUDE_SCRIPT_MODEL so the
 # script model can be traded down for cost without also weakening selection.
 # Input is ~8k tokens, so the cost of this call is noise either way.
-CLAUDE_CONNECTIONS_MODEL = os.getenv("CLAUDE_CONNECTIONS_MODEL", "claude-opus-5")
+CLAUDE_CONNECTIONS_MODEL = os.getenv("CLAUDE_CONNECTIONS_MODEL", "claude-opus-5-6")
 ZETTELKASTEN_TARBALL_URL = os.getenv("ZETTELKASTEN_TARBALL_URL", "")
 # Connections offered to the script writer. More than three cannot be woven
 # into a 1200-1800 word episode without crowding out the paper itself.
