@@ -102,12 +102,18 @@ class ClaudeScriptGenerator:
     def _complete_with_retry(self, **kwargs) -> str:
         """Call messages.create with retry on transient API errors.
 
-        Returns the concatenated text of the response. Uses the Anthropic SDK's
-        typed exceptions (and their .status_code) rather than string matching.
+        Returns the concatenated text of the response, and raises RuntimeError
+        when the reply was refused or cut off at max_tokens: half a script
+        would otherwise become an episode without an ending. Uses the Anthropic
+        SDK's typed exceptions (and their .status_code) rather than string
+        matching.
         """
         for attempt in range(self.MAX_RETRIES):
             try:
                 response = self.client.messages.create(**kwargs)
+                if response.stop_reason in ("refusal", "max_tokens"):
+                    raise RuntimeError(
+                        f"{kwargs.get('model')} stopped early ({response.stop_reason})")
                 return "".join(
                     block.text
                     for block in response.content
@@ -246,11 +252,11 @@ Generate the podcast script now:"""
         try:
             return self._complete_with_retry(
                 model=self.model,
-                # CLAUDE_SCRIPT_MODEL runs adaptive thinking by default
-                # (thinking counts against max_tokens); 12000 leaves headroom so
-                # the dialogue script is not truncated. Kept under ~16000 so the
-                # non-streaming call does not risk an HTTP timeout.
-                max_tokens=12000,
+                # CLAUDE_SCRIPT_MODEL always thinks, and thinking counts
+                # against max_tokens; 16000 leaves headroom so the script is
+                # not truncated, and is still safe for a non-streaming call.
+                max_tokens=16000,
+                output_config={"effort": "medium"},
                 messages=[{"role": "user", "content": prompt}],
             ).strip()
         except Exception as e:
@@ -287,7 +293,10 @@ Generate ONLY the episode title, nothing else. No quotes, no explanation, just t
         try:
             title = self._complete_with_retry(
                 model=self.title_model,
-                max_tokens=100,
+                # Haiku 5.5 thinks by default; a cap sized for the title alone
+                # could be spent before any text is written.
+                max_tokens=2000,
+                output_config={"effort": "low"},
                 messages=[{"role": "user", "content": prompt}],
             ).strip()
             # Strip quotes and a redundant show-name prefix the

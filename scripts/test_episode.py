@@ -14,7 +14,7 @@ Usage:
                                                     # bypass Drive, use a text file
     python scripts/test_episode.py --connections-only
                                                     # just the related-work brief
-    python scripts/test_episode.py --model claude-opus-5 --out TEST_opus
+    python scripts/test_episode.py --model claude-sonnet-5-6 --out TEST_sonnet
                                                     # A/B a different script model
 """
 import argparse

@@ -342,6 +342,7 @@ def select_related(
             # is under 1000 tokens; the rest is headroom so a long deliberation
             # cannot truncate the reply into unparseable JSON.
             max_tokens=8000,
+            output_config={"effort": "medium"},
             messages=[{"role": "user", "content": prompt}],
         )
     except Exception as exc:

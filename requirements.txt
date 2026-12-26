@@ -1,5 +1,6 @@
 # Google APIs
-google-genai>=2.19.0          # Gemini API (new SDK for 2.0+)
+# speech_metadata (per-turn speakers) needs 2.25; 3.x moves to httpx2.
+google-genai>=2.34.0,<3      # Gemini API
 google-api-python-client>=2.198.0  # Google Drive API
 google-auth>=2.56.3          # Authentication
 

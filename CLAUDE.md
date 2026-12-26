@@ -19,6 +19,7 @@ src/
   feed_parser.py    # Fetches papers from JSON feed
   drive_client.py   # Google Drive PDF retrieval
   gemini_audio.py   # Orchestrates Claude script generation + Gemini TTS
+  tts_segments.py   # Splits a script into short TTS requests, joins the parts
   github_uploader.py # Upload audio to GitHub Releases
   feed_generator.py # RSS podcast feed generation
 scripts/
@@ -70,6 +71,10 @@ topics, podcast metadata). Never put the show's identity in code or workflows;
   rest are deferred to the next run (`generation_cutoff` in `main.py`).
   Publication is paced instead — each episode is scheduled into the next free
   RSS slot (`next_publish_slot`), `MIN_HOURS_BETWEEN_EPISODES` apart.
+- A script is never rendered in one TTS request: the voices speed up and dull
+  within a few minutes, and output stops at 655 s. `tts_segments.py` cuts it
+  between speaker turns into parts of at most 280 words; each part is checked
+  and re-rendered once if bad, then all are joined at matched loudness.
 - `generate_podcast_feed()` emits only episodes whose `pub_date` has arrived,
   and never own-paper or `audio_mismatch` episodes,
   so Spotify/Apple see ~one per day; `episodes.json` keeps every episode, and

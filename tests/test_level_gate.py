@@ -26,14 +26,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "src"))
 
+from google.genai import types  # noqa: E402
+
 from audio_levels import analyze, probe_duration  # noqa: E402
 from gemini_audio import GeminiAudioGenerator  # noqa: E402
+from tts_segments import (  # noqa: E402
+    Turn, join_segments, parse_turns, split_segments)
 
 DURATION = 240      # seconds
 DROP_AT = 120       # the quiet half starts here
 DROP_DB = 30
 SAMPLE_RATE = 24000  # what Gemini's PCM comes back as
-TRUNCATED_DURATION = 90  # seconds
+PART_DURATION = 80        # seconds; 233 words at a normal read
+QUICK_DURATION = 66       # 227 wpm: a few sentences missing
+TRUNCATED_DURATION = 40   # half the part missing
 
 
 def script_of(words: int) -> str:
@@ -47,8 +53,7 @@ def script_of(words: int) -> str:
     return "\n".join(lines)
 
 
-# 700 words: 175 wpm over the full 4-minute fixture (a normal read), 467 wpm
-# over the 90-second one (most of the script missing).
+# 700 words, which split into three parts.
 FULL_SCRIPT = script_of(700)
 
 
@@ -91,20 +96,16 @@ class _Obj:
         self.__dict__.update(kw)
 
 
-def fake_response(data: bytes, mime_type: str):
+def fake_response(data: bytes, mime_type: str, finish_reason=None):
     """Shape of google.genai's GenerateContentResponse, as far as we read it."""
     part = _Obj(inline_data=_Inline(data, mime_type))
-    return _Obj(candidates=[_Obj(content=_Obj(parts=[part]))])
+    return _Obj(candidates=[
+        _Obj(content=_Obj(parts=[part]), finish_reason=finish_reason)])
 
 
 def bare_generator() -> GeminiAudioGenerator:
     """A generator with no API clients; TTS is stubbed in every test."""
     return GeminiAudioGenerator.__new__(GeminiAudioGenerator)
-
-
-def copy_master(raw_path: str, output_path: str) -> None:
-    """A mastering stand-in that repairs nothing, to exercise the gate's retry."""
-    shutil.copyfile(raw_path, output_path)
 
 
 class LevelGateTests(unittest.TestCase):
@@ -123,6 +124,10 @@ class LevelGateTests(unittest.TestCase):
         # A render that stopped part-way: level throughout, just too short.
         cls.short_mp3 = os.path.join(cls.fixtures, "short.mp3")
         make_synthetic(cls.short_mp3, with_drop=False, duration=TRUNCATED_DURATION)
+        cls.part_mp3 = os.path.join(cls.fixtures, "part.mp3")
+        make_synthetic(cls.part_mp3, with_drop=False, duration=PART_DURATION)
+        cls.quick_mp3 = os.path.join(cls.fixtures, "quick.mp3")
+        make_synthetic(cls.quick_mp3, with_drop=False, duration=QUICK_DURATION)
 
     @classmethod
     def tearDownClass(cls):
@@ -170,130 +175,129 @@ class LevelGateTests(unittest.TestCase):
         )
         self.assertAlmostEqual(probe_duration(self.out), DURATION, delta=1.0)
 
-    # --- the gate in generate_audio ----------------------------------------
+    # --- generate_audio: parts, their checks, joining -----------------------
 
-    def test_gate_retries_tts_once_then_fails_the_episode(self):
+    def _generate(self, script, responses, **patches):
+        """Run generate_audio with one canned TTS response per call, in order."""
         gen = bare_generator()
-        bad = self._read(self.bad_mp3)
-        with mock.patch.object(gen, "_master_audio", side_effect=copy_master), \
-             mock.patch.object(
-                 gen, "_generate_with_retry",
-                 side_effect=[fake_response(bad, "audio/mp3")] * 2,
-             ) as tts:
-            ok = gen.generate_audio("Host: hi\nCohost: hello", self.out)
-
-        self.assertFalse(ok)
-        self.assertEqual(tts.call_count, 2, "exactly one retry")
-        self.assertEqual(self._leftovers(), [], "no file left for the uploader")
-
-    def test_gate_accepts_a_clean_second_render(self):
-        gen = bare_generator()
-        bad, good = self._read(self.bad_mp3), self._read(self.good_mp3)
-        with mock.patch.object(gen, "_master_audio", side_effect=copy_master), \
-             mock.patch.object(
-                 gen, "_generate_with_retry",
-                 side_effect=[fake_response(bad, "audio/mp3"),
-                              fake_response(good, "audio/mp3")],
-             ) as tts:
-            ok = gen.generate_audio("Host: hi\nCohost: hello", self.out)
-
-        self.assertTrue(ok)
-        self.assertEqual(tts.call_count, 2)
-        self.assertEqual(self._leftovers(), ["episode.mp3"], "raw render cleaned up")
-
-    def test_gate_retry_is_charged_to_the_tts_budget(self):
-        gen = bare_generator()
-        gen.TTS_TOTAL_BUDGET_SECONDS = 0  # the first render spends it all
-        bad = self._read(self.bad_mp3)
-        with mock.patch.object(gen, "_master_audio", side_effect=copy_master), \
-             mock.patch.object(
-                 gen, "_generate_with_retry",
-                 side_effect=[fake_response(bad, "audio/mp3")] * 2,
-             ) as tts:
-            ok = gen.generate_audio("Host: hi\nCohost: hello", self.out)
-
-        self.assertFalse(ok)
-        self.assertEqual(tts.call_count, 1, "no budget left for a second render")
-        self.assertEqual(self._leftovers(), [])
-
-    def test_shared_deadline_reaches_the_tts_call(self):
-        gen = bare_generator()
-        good = self._read(self.good_mp3)
-        with mock.patch.object(gen, "_master_audio", side_effect=copy_master), \
-             mock.patch.object(
-                 gen, "_generate_with_retry",
-                 return_value=fake_response(good, "audio/mp3"),
-             ) as tts:
-            self.assertTrue(gen.generate_audio("Host: hi", self.out))
-        self.assertIn("deadline", tts.call_args.kwargs)
-        self.assertIsInstance(tts.call_args.kwargs["deadline"], float)
-
-    def test_pcm_render_is_mastered_too(self):
-        """The WAV fallback goes through the same _master_audio as direct MP3."""
-        gen = bare_generator()
-        pcm = self._read(self.good_pcm)
+        gen.TTS_PARALLEL_REQUESTS = 1  # keeps the canned responses in order
+        for name, value in patches.items():
+            setattr(gen, name, value)
         with mock.patch.object(
-            gen, "_generate_with_retry",
-            return_value=fake_response(pcm, f"audio/L16;codec=pcm;rate={SAMPLE_RATE}"),
-        ):
-            ok = gen.generate_audio("Host: hi\nCohost: hello", self.out)
+                gen, "_generate_with_retry", side_effect=responses) as tts:
+            ok = gen.generate_audio(script, self.out)
+        return ok, tts
 
-        self.assertTrue(ok)
-        self.assertEqual(self._leftovers(), ["episode.mp3"], "raw WAV cleaned up")
-        rate = subprocess.run(
-            ["ffprobe", "-v", "error", "-select_streams", "a:0",
-             "-show_entries", "stream=sample_rate",
-             "-of", "default=noprint_wrappers=1:nokey=1", self.out],
-            capture_output=True, text=True, check=True,
-        ).stdout.strip()
-        self.assertEqual(rate, str(gen.MASTER_SAMPLE_RATE),
-                         "output carries the mastering sample rate, not the PCM's")
-        self.assertFalse(analyze(self.out).flagged)
-
-
-    # --- the completeness gate -------------------------------------------
-
-    def test_word_count_ignores_labels_and_stage_directions(self):
-        self.assertEqual(
-            GeminiAudioGenerator.script_word_count(
-                "Host: Hello there [laughs] friend\nCohost: Hi.\n  Host:  ok"),
-            5,
-        )
-        self.assertEqual(GeminiAudioGenerator.script_word_count(FULL_SCRIPT), 700)
-
-    def test_truncated_render_is_retried_then_fails(self):
-        gen = bare_generator()
-        short = self._read(self.short_mp3)
-        with mock.patch.object(gen, "_master_audio", side_effect=copy_master), \
-             mock.patch.object(
-                 gen, "_generate_with_retry",
-                 side_effect=[fake_response(short, "audio/mp3")] * 2,
-             ) as tts:
-            ok = gen.generate_audio(FULL_SCRIPT, self.out)
-
+    def test_bad_part_is_retried_once_then_fails_the_episode(self):
+        bad = fake_response(self._read(self.bad_mp3), "audio/mp3")
+        ok, tts = self._generate("Host: hi\nCohost: hello", [bad] * 2)
         self.assertFalse(ok)
         self.assertEqual(tts.call_count, 2, "exactly one retry")
         self.assertEqual(self._leftovers(), [], "no file left for the uploader")
 
-    def test_complete_second_render_is_accepted(self):
-        gen = bare_generator()
-        short, good = self._read(self.short_mp3), self._read(self.good_mp3)
-        with mock.patch.object(gen, "_master_audio", side_effect=copy_master), \
-             mock.patch.object(
-                 gen, "_generate_with_retry",
-                 side_effect=[fake_response(short, "audio/mp3"),
-                              fake_response(good, "audio/mp3")],
-             ) as tts:
-            ok = gen.generate_audio(FULL_SCRIPT, self.out)
-
+    def test_clean_second_render_is_accepted(self):
+        bad, good = (fake_response(self._read(p), "audio/mp3")
+                     for p in (self.bad_mp3, self.good_mp3))
+        ok, tts = self._generate("Host: hi\nCohost: hello", [bad, good])
         self.assertTrue(ok)
         self.assertEqual(tts.call_count, 2)
         self.assertEqual(self._leftovers(), ["episode.mp3"])
 
-    def test_short_script_is_not_judged_on_rate(self):
-        """A few lines over a long file is not evidence of anything."""
-        gen = bare_generator()
-        self.assertIsNone(gen._check_completeness(script_of(50), 10.0))
+    def test_no_render_starts_without_budget_for_it(self):
+        ok, tts = self._generate("Host: hi", [], TTS_TOTAL_BUDGET_SECONDS=0)
+        self.assertFalse(ok)
+        self.assertEqual(tts.call_count, 0)
+
+    def test_long_script_is_rendered_in_parts_and_joined(self):
+        """Every turn reaches the model once, in order, unlabelled."""
+        part = fake_response(self._read(self.part_mp3), "audio/mp3")
+        ok, tts = self._generate(FULL_SCRIPT, [part] * 3)
+        self.assertTrue(ok)
+        self.assertEqual(tts.call_count, 3)
+        sent = [p for c in tts.call_args_list for p in c.kwargs["contents"][0].parts]
+        self.assertEqual(sum(len(p.text.split()) for p in sent), 700)
+        self.assertEqual([p.speech_metadata.speaker for p in sent[:3]],
+                         ["Host", "Cohost", "Host"])
+        self.assertFalse(any("ost:" in p.text for p in sent))
+        self.assertAlmostEqual(probe_duration(self.out), 3 * PART_DURATION, delta=3)
+
+    def test_truncated_part_is_retried_then_fails(self):
+        good, short = (fake_response(self._read(p), "audio/mp3")
+                       for p in (self.part_mp3, self.short_mp3))
+        ok, tts = self._generate(FULL_SCRIPT, [short, short, good, good])
+        self.assertFalse(ok)
+        self.assertEqual(self._leftovers(), [])
+
+    def test_part_out_of_step_with_the_episode_pace_is_rendered_again(self):
+        """Under the hard limit, but a fifth quicker than its neighbours."""
+        good, quick = (fake_response(self._read(p), "audio/mp3")
+                       for p in (self.part_mp3, self.quick_mp3))
+        ok, tts = self._generate(FULL_SCRIPT, [quick, good, good, good])
+        self.assertTrue(ok)
+        self.assertEqual(tts.call_count, 4)
+        self.assertAlmostEqual(probe_duration(self.out), 3 * PART_DURATION, delta=3)
+
+    def test_output_limit_is_an_error(self):
+        cut = fake_response(self._read(self.good_mp3), "audio/mp3",
+                            finish_reason=types.FinishReason.MAX_TOKENS)
+        ok, _ = self._generate("Host: hi", [cut] * 2)
+        self.assertFalse(ok)
+
+    def test_wav_and_headerless_pcm_are_both_read(self):
+        """gemini-3.8 answers with WAV; older models with headerless PCM."""
+        pcm = self._read(self.good_pcm)
+        wav_path = os.path.join(self.work, "in.wav")
+        bare_generator()._save_wav(wav_path, pcm, rate=SAMPLE_RATE)
+        wav = self._read(wav_path)
+        os.remove(wav_path)
+        for data, mime in ((pcm, f"audio/L16;codec=pcm;rate={SAMPLE_RATE}"),
+                           (wav, "audio/wav")):
+            with self.subTest(mime=mime):
+                ok, _ = self._generate("Host: hi", [fake_response(data, mime)])
+                self.assertTrue(ok)
+                self.assertAlmostEqual(probe_duration(self.out), DURATION, delta=1)
+                rate = subprocess.run(
+                    ["ffprobe", "-v", "error", "-select_streams", "a:0",
+                     "-show_entries", "stream=sample_rate",
+                     "-of", "default=noprint_wrappers=1:nokey=1", self.out],
+                    capture_output=True, text=True, check=True,
+                ).stdout.strip()
+                self.assertEqual(rate, str(GeminiAudioGenerator.MASTER_SAMPLE_RATE))
+
+    def test_parts_are_joined_at_one_loudness(self):
+        quiet = os.path.join(self.work, "quiet.mp3")
+        _ffmpeg("-i", self.part_mp3, "-af", "volume=-15dB", quiet)
+        joined = os.path.join(self.work, "joined.wav")
+        join_segments([self.part_mp3, quiet], joined)
+        windows = analyze(joined).windows
+        self.assertAlmostEqual(windows[1].mean_db, windows[-2].mean_db, delta=1.0)
+
+
+class SegmentTests(unittest.TestCase):
+
+    def test_turns_keep_text_and_drop_labels_and_stage_directions(self):
+        turns = parse_turns(
+            "# Episode\n**Host:** Hello [laughs] *there*: friend\n"
+            "still me\n\nCohost: [pause] Hi.\nHost: [music]")
+        self.assertEqual([(t.speaker, t.text) for t in turns],
+                         [("Host", "Hello <laugh> there: friend still me"),
+                          ("Cohost", "Hi.")])
+        self.assertEqual(turns[0].words, 5)
+
+    def test_segments_are_even_ordered_and_within_the_limit(self):
+        turns = parse_turns(script_of(1730))
+        segments = split_segments(turns)
+        self.assertEqual([t for s in segments for t in s], turns)
+        sizes = [sum(t.words for t in s) for s in segments]
+        self.assertLessEqual(max(sizes), 280)
+        self.assertGreater(min(sizes), 150, "no leftover part")
+
+    def test_overlong_turn_stays_whole(self):
+        turns = [Turn("Host", "word " * 400), Turn("Cohost", "word " * 50)]
+        self.assertEqual(split_segments(turns), [[turns[0]], [turns[1]]])
+
+    def test_nothing_to_say(self):
+        self.assertEqual(split_segments(parse_turns("no labels here")), [])
 
 
 class TransientErrorTests(unittest.TestCase):

@@ -12,6 +12,11 @@ on:
           Episode ids to regenerate, space-separated (asset name without
           .mp3, e.g. "Topinka2026-hb").
         required: true
+      sample:
+        description: >-
+          Only render: attach the MP3s to this run, publish nothing.
+        type: boolean
+        default: false
 
 # Shares the generator's group: a regeneration must not race a run that is
 # uploading assets or committing the same data files.
@@ -77,13 +82,22 @@ jobs:
           GITHUB_REPO: ${{ github.repository }}
           GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
           IDS: ${{ inputs.ids }}
+          NO_UPLOAD: ${{ inputs.sample && '--no-upload' || '' }}
         run: |
           bash .github/scripts/mint-oidc-token.sh
-          # shellcheck disable=SC2086  # word-splitting the ids is the point
-          timeout --signal=SIGABRT --kill-after=1m 25m python -u scripts/regenerate_episode.py $IDS
+          # shellcheck disable=SC2086  # word-splitting the ids and the flag is the point
+          timeout --signal=SIGABRT --kill-after=1m 25m python -u scripts/regenerate_episode.py $IDS $NO_UPLOAD
+
+      - name: Attach samples
+        if: inputs.sample
+        uses: actions/upload-artifact@v7
+        with:
+          name: episode-samples
+          path: audio/*.mp3
+          retention-days: 14
 
       - name: Commit updated data files
-        if: always()
+        if: always() && !inputs.sample
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"

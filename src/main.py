@@ -113,8 +113,8 @@ def generation_cutoff(audio_generator: GeminiAudioGenerator) -> float:
 
     A paper is only started while the run can still absorb the worst case the
     audio layer allows for it — GeminiAudioGenerator.TTS_TOTAL_BUDGET_SECONDS
-    is the ceiling on every TTS attempt for one episode, the level gate's
-    re-render included, and PAPER_OVERHEAD_SECONDS covers the rest — *and* the
+    is the ceiling on every TTS attempt for one episode, the
+    re-renders included, and PAPER_OVERHEAD_SECONDS covers the rest — *and* the
     teardown that follows the loop. Papers past the mark are left for the next
     run, which is the entire point: being killed mid-paper skips the commit
     step and so discards every episode the run had already finished.
