@@ -4891,6 +4891,31 @@
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
       "apple_url": "",
       "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Tan2024-vl",
+      "title": "FG's Research Radio: Who Labels the Data When the Labeler Is a Machine?",
+      "description": "AI-generated podcast discussion.\n\nReference:\nTan, Z., Li, D., Wang, S., Beigi, A., Jiang, B., Bhattacharjee, A., Karami, M., Li, J., Cheng, L., & Liu, H. (2024). Large Language Models for data annotation and synthesis: A survey. http://arxiv.org/abs/2402.13446v3",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Tan2024-vl.mp3",
+      "audio_size": 9096001,
+      "duration": 653,
+      "pub_date": "2027-01-28T08:16:59.853831+00:00",
+      "authors": [
+        "Zhen Tan",
+        "Dawei Li",
+        "Song Wang",
+        "Alimohammad Beigi",
+        "Bohan Jiang",
+        "Amrita Bhattacharjee",
+        "Mansooreh Karami",
+        "Jundong Li",
+        "Lu Cheng",
+        "Huan Liu"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
     }
   ]
 }
