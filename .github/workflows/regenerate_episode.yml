@@ -3,15 +3,20 @@ name: Regenerate Episode
 # Re-renders already-published episodes whose audio is broken beyond repair
 # (a dead gap of silence, the wrong paper) through the production path and
 # replaces the release asset under the same filename; guid and pubDate are
-# untouched. See scripts/regenerate_episode.py. Manual only.
+# untouched. See scripts/regenerate_episode.py.
+#
+# Runs once a day on the queue in data/rerender_queue.json, and does nothing
+# once that queue is empty; the schedule can go then.
 on:
+  schedule:
+    - cron: '37 4 * * *'  # clear of the generator's 07:00 UTC run
   workflow_dispatch:
     inputs:
       ids:
         description: >-
           Episode ids to regenerate, space-separated (asset name without
-          .mp3, e.g. "Topinka2026-hb").
-        required: true
+          .mp3, e.g. "Topinka2026-hb"). Empty: today's share of the queue.
+        default: ''
       sample:
         description: >-
           Only render: attach the MP3s to this run, publish nothing.
@@ -33,7 +38,7 @@ concurrency:
 jobs:
   regenerate:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 220
 
     permissions:
       contents: write  # release assets + the data commit
@@ -86,7 +91,7 @@ jobs:
 
       - name: Regenerate
         if: ${{ !(inputs.sample && inputs.script != '') }}
-        timeout-minutes: 30
+        timeout-minutes: 205
         env:
           PYTHONFAULTHANDLER: 1
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -99,12 +104,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPO: ${{ github.repository }}
           GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
-          IDS: ${{ inputs.ids }}
+          IDS: ${{ inputs.ids || '--next' }}
           NO_UPLOAD: ${{ inputs.sample && '--no-upload' || '' }}
         run: |
           bash .github/scripts/mint-oidc-token.sh
           # shellcheck disable=SC2086  # word-splitting the ids and the flag is the point
-          timeout --signal=SIGABRT --kill-after=1m 25m python -u scripts/regenerate_episode.py $IDS $NO_UPLOAD
+          timeout --signal=SIGABRT --kill-after=1m 200m python -u scripts/regenerate_episode.py $IDS $NO_UPLOAD
 
       - name: Attach samples
         if: inputs.sample
@@ -120,12 +125,12 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
 
-          git add docs/episodes.json docs/feed.xml
+          git add docs/episodes.json docs/feed.xml data/rerender_queue.json
           if git diff --staged --quiet; then
             echo "No data changes to commit."
             exit 0
           fi
-          git commit -m "Regenerate episode audio: update enclosure sizes [skip ci]"
+          git commit -m "Regenerate episode audio [skip ci]"
 
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin "${GITHUB_REF_NAME}"
@@ -138,3 +143,21 @@ jobs:
           done
           echo "::error::Failed to push after 5 attempts."
           exit 1
+
+      # Nobody watches a scheduled run. ops-autofix does not cover this workflow.
+      - name: Notify Slack on failure
+        if: failure() && github.event_name == 'schedule'
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_ALERT_CHANNEL: ${{ vars.OPS_SLACK_CHANNEL }}
+          ALERT_TEXT: ":rotating_light: ${{ github.repository }} / ${{ github.workflow }} failed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+        run: |
+          if [ -z "$SLACK_BOT_TOKEN" ] || [ -z "$SLACK_ALERT_CHANNEL" ]; then
+            echo "No Slack credentials configured; skipping failure alert"
+            exit 0
+          fi
+          resp=$(jq -n --arg ch "$SLACK_ALERT_CHANNEL" --arg text "$ALERT_TEXT" '{channel: $ch, text: $text}' \
+            | curl -s -X POST -H "Authorization: Bearer $SLACK_BOT_TOKEN" -H 'Content-Type: application/json' \
+                -d @- https://slack.com/api/chat.postMessage)
+          [ "$(jq -r '.ok' <<<"$resp")" = "true" ] \
+            || echo "::error::Slack rejected the failure alert: $resp"

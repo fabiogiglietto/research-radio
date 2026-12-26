@@ -107,6 +107,8 @@ python scripts/audit_audio_levels.py --dir out/ # local files
 Flags episodes whose speech level drops part-way through and writes a CSV.
 To repair flagged episodes in place (re-master, replace the release asset under the same name, fix enclosure sizes), run the **Repair Audio Levels** workflow from the Actions tab, or `python scripts/repair_audio_levels.py --execute` with a token that may edit releases.
 
+The same workflow runs once a day on `data/rerender_queue.json`, which lists the episodes rendered with the drifting voice (July 2026 to January 2027): six a day until 31 December 2026, then one. Edit that file to reorder or drop some. These runs use half-price capacity (Gemini Flex, Claude batches) and fall back to ordinary calls.
+
 To regenerate an episode whose audio is broken beyond mastering (a dead gap, the wrong paper), run the **Regenerate Episode** workflow with its id; the asset is replaced under the same name and guid/pubDate stay put. Tick **sample** to only render it: the MP3 is attached to the workflow run and nothing is published.
 
 **Run the unit tests** (need ffmpeg; CI runs them on every code change and weekly via `.github/workflows/tests.yml`):

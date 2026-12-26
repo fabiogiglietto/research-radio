@@ -80,6 +80,39 @@ class Paper:
         return self.pdf_url is not None
 
 
+def _plain(text: str) -> str:
+    """Lower-case words only, for comparing titles typed in different ways."""
+    return " ".join(re.findall(r"\w+", text.lower()))
+
+
+def work_ids(text: str) -> set[str]:
+    """The arXiv ids (without version) and DOIs mentioned in a text."""
+    text = text.lower()
+    arxiv = re.findall(r"arxiv(?:\.org/\w+/|\.|:)(\d{4}\.\d{4,5})", text)
+    dois = re.findall(r"\b(10\.\d{4,9}/[^\s\"<>]+)", text)
+    return set(arxiv) | {d.rstrip(".,;)") for d in dois if "arxiv" not in d}
+
+
+def same_work(paper: Paper, reference: str) -> bool:
+    """Whether an episode's reference line cites this very paper.
+
+    A paper gets a new bibtex key when its Paperpile record is completed, or
+    when its published version replaces the preprint, so the key alone cannot
+    tell a new paper from one the show has covered. Matches on arXiv id or
+    DOI, or on the whole title when it is long enough to be distinctive.
+    """
+    if work_ids(f"{paper.url} {paper.external_url or ''}") & work_ids(reference):
+        return True
+    title = _plain(paper.title)
+    return len(title.split()) >= 5 and (
+        f" {title} http" in f"{_plain(reference)} http")
+
+
+def has_placeholder_key(paper: Paper) -> bool:
+    """A record Paperpile holds without authors; it gets another key later."""
+    return paper.id.replace("bibtex:", "").startswith("noauthor_")
+
+
 def fetch_feed(feed_url: str) -> dict:
     """Fetch the JSON feed from the given URL."""
     response = requests.get(feed_url, timeout=30)

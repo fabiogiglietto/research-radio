@@ -94,6 +94,19 @@ class GeminiAudioGenerator:
     # parts of an episode and every re-render share it.
     TTS_TOTAL_BUDGET_SECONDS = 15 * 60
 
+    # Gemini's Flex tier: the same request at half price, answered when there
+    # is spare capacity (Google's target is 1-15 min) or refused with a 503.
+    # Off by default; scripts/regenerate_episode.py turns it on. A request that
+    # Flex does not answer is made at the standard tier, and after
+    # FLEX_MAX_FAILURES of them the rest of the run stays there.
+    use_flex = False
+    FLEX_TIMEOUT_MS = 10 * 60 * 1000
+    FLEX_MAX_FAILURES = 3
+    # Budget that must remain after a Flex attempt, for the standard one.
+    FLEX_RESERVE_SECONDS = 8 * 60
+    flex_renders = 0
+    flex_failures = 0
+
     # Mastering applied to every render before it is published; the chain
     # itself, and why, live in audio_master so the repair script for already
     # published episodes uses exactly the same one.
@@ -210,6 +223,27 @@ class GeminiAudioGenerator:
                     raise
                 print(f"  Retrying in {delay}s (attempt {attempt + 1}/{self.MAX_RETRIES}): {e}")
                 time.sleep(delay)
+
+    def _generate_flex(self, *, deadline: float, config, **kwargs):
+        """One Flex-tier attempt; None when the standard tier must take over."""
+        worst_case = self.FLEX_TIMEOUT_MS / 1000 + self.FLEX_RESERVE_SECONDS
+        if not self.use_flex or time.monotonic() + worst_case > deadline:
+            return None
+        try:
+            response = self.client.models.generate_content(
+                config=config.model_copy(update={
+                    "service_tier": types.ServiceTier.FLEX,
+                    "http_options": types.HttpOptions(timeout=self.FLEX_TIMEOUT_MS),
+                }), **kwargs)
+            self.flex_renders += 1
+            return response
+        except Exception as e:
+            self.flex_failures += 1
+            print(f"  Flex tier did not answer ({type(e).__name__}: {str(e)[:200]}); "
+                  f"using the standard tier")
+            if self.flex_failures >= self.FLEX_MAX_FAILURES:
+                self.use_flex = False
+            return None
 
     def generate_audio(
         self,
@@ -376,8 +410,7 @@ class GeminiAudioGenerator:
 
         Returns the file's path: `<base>.mp3` or `<base>.wav`.
         """
-        response = self._generate_with_retry(
-            deadline=deadline,
+        request = dict(
             model=self.TTS_MODEL,
             contents=[types.Content(role="user", parts=[
                 types.Part(
@@ -390,6 +423,8 @@ class GeminiAudioGenerator:
                 response_modalities=["AUDIO"], speech_config=speech_config,
             ),
         )
+        response = (self._generate_flex(deadline=deadline, **request)
+                    or self._generate_with_retry(deadline=deadline, **request))
 
         candidate = response.candidates[0] if response.candidates else None
         if (candidate is None or not candidate.content or not candidate.content.parts

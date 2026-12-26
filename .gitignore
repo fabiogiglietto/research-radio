@@ -41,6 +41,7 @@ Thumbs.db
 # Google Cloud credentials (keep path in .env, not the file itself)
 *.json
 !data/processed.json
+!data/rerender_queue.json
 !data/episodes.json
 !docs/episodes.json
 !schema/feed.schema.json

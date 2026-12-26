@@ -16,6 +16,16 @@ generator pick it up again as new.
 Usage:
     python scripts/regenerate_episode.py Topinka2026-hb
     python scripts/regenerate_episode.py Topinka2026-hb --no-upload   # render only
+    python scripts/regenerate_episode.py --next       # today's share of the queue
+
+data/rerender_queue.json holds the episodes waiting to be replaced, in order.
+Reorder or delete ids there to change the plan. A replaced episode leaves the
+queue. One that fails keeps its place for the next run, and is moved to the
+file's "failed" list the third time, so it cannot block the ones behind it.
+
+Queue runs pay half price where they can: speech uses Gemini's Flex tier, and
+the single episode of a normal day also sends its Claude calls as batches. Both
+fall back to an ordinary call.
 
 Needs the generator's credentials (GEMINI_API_KEY, Anthropic, Google Drive)
 and, to publish, a GITHUB_TOKEN that may edit releases — i.e. it is meant to
@@ -27,6 +37,9 @@ import argparse
 import json
 import os
 import sys
+import time
+from datetime import date, datetime, timezone
+from typing import Optional
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -41,6 +54,7 @@ from config import (  # noqa: E402
     GEMINI_API_KEY,
     GOOGLE_APPLICATION_CREDENTIALS,
     GOOGLE_DRIVE_FOLDER_ID,
+    OWN_FEED_URL,
     RELATED_WORK_ENABLED,
     RELATED_WORK_MAX,
     TTS_COHOST_VOICE,
@@ -50,8 +64,58 @@ from config import (  # noqa: E402
     anthropic_credential_source,
 )
 from audio_levels import analyze, format_time  # noqa: E402
-from feed_parser import fetch_feed, parse_papers  # noqa: E402
+from feed_parser import fetch_feed, parse_own_papers, parse_papers  # noqa: E402
 from repair_audio_levels import update_data_files  # noqa: E402
+
+
+QUEUE_FILE = os.path.join(ROOT, "data", "rerender_queue.json")
+
+
+# Episodes per queue run: BOOST_PER_RUN through BOOST_UNTIL, to replace the
+# scheduled episodes before they air and before Gemini's TTS price doubles on
+# 1 January 2027, then one a day. Six is about 45 TTS requests, which leaves
+# room for the generator under Gemini's 100 a day on the lowest paid tier.
+BOOST_UNTIL = date(2026, 12, 31)
+BOOST_PER_RUN = 6
+
+MAX_FAILURES = 3
+
+# Queue runs are in no hurry (see GeminiAudioGenerator.use_flex).
+QUEUE_TTS_BUDGET_SECONDS = 45 * 60
+QUEUE_BATCH_WAIT_SECONDS = 45 * 60
+# No episode is started later than this into a queue run; the workflow step
+# allows 200 min, and one episode can take 50.
+QUEUE_LAST_START_SECONDS = 120 * 60
+
+
+def episodes_per_run(today: date) -> int:
+    return BOOST_PER_RUN if today <= BOOST_UNTIL else 1
+
+
+def load_queue(path: str = QUEUE_FILE) -> dict:
+    """{"queue": [ids in order], "attempts": {id: failures}, "failed": [ids]}."""
+    try:
+        with open(path) as fh:
+            data = json.load(fh)
+    except FileNotFoundError:
+        data = {}
+    return {"queue": data.get("queue", []), "attempts": data.get("attempts", {}),
+            "failed": data.get("failed", [])}
+
+
+def settle_queue(eid: str, ok: bool, path: str = QUEUE_FILE) -> None:
+    """Record the outcome for one id: done, to be retried, or given up on."""
+    data = load_queue(path)
+    failures = 0 if ok else data["attempts"].get(eid, 0) + 1
+    data["attempts"].pop(eid, None)
+    if 0 < failures < MAX_FAILURES:
+        data["attempts"][eid] = failures
+    else:
+        data["queue"] = [i for i in data["queue"] if i != eid]
+        if not ok:
+            data["failed"].append(eid)
+    with open(path, "w") as fh:
+        fh.write(json.dumps(data, indent=2) + "\n")
 
 
 def _require(name: str, value) -> None:
@@ -64,11 +128,20 @@ def main() -> int:
     ap = argparse.ArgumentParser(
         description="Re-render published episodes and replace their audio in place."
     )
-    ap.add_argument("ids", nargs="+", metavar="EPISODE_ID",
+    ap.add_argument("ids", nargs="*", metavar="EPISODE_ID",
                     help="episode ids (asset name without .mp3, e.g. Topinka2026-hb)")
     ap.add_argument("--no-upload", action="store_true",
                     help="render into audio/ only; leave the release and data files alone")
+    ap.add_argument("--next", action="store_true",
+                    help="regenerate the next episodes in data/rerender_queue.json")
     args = ap.parse_args()
+    if args.next == bool(args.ids):
+        ap.error("give either episode ids or --next")
+    if args.next:
+        args.ids = load_queue()["queue"][:episodes_per_run(datetime.now(timezone.utc).date())]
+        if not args.ids:
+            print("The re-render queue is empty; nothing to do.")
+            return 0
 
     _require("GEMINI_API_KEY", GEMINI_API_KEY)
     _require("Anthropic credentials", anthropic_credential_source())
@@ -80,7 +153,9 @@ def main() -> int:
     # misconfigured run fails with a message, not a traceback.
     from drive_client import DriveClient
     from gemini_audio import GeminiAudioGenerator
+    from github_uploader import upload_audio_to_release
     from kasten_client import fetch_vault_bundle
+    from src.main import resolve_own_paper_text
     from related_work import select_related
     from summary_client import fetch_summary
 
@@ -96,6 +171,8 @@ def main() -> int:
 
     print(f"Fetching toread feed from: {FEED_URL}")
     papers = {p.id: p for p in parse_papers(fetch_feed(FEED_URL))}
+    if OWN_FEED_URL and any(episodes[i].get("own") for i in args.ids):
+        papers.update((p.id, p) for p in parse_own_papers(fetch_feed(OWN_FEED_URL)))
 
     os.makedirs(AUDIO_DIR, exist_ok=True)
     drive_client = DriveClient(
@@ -105,6 +182,12 @@ def main() -> int:
     audio_generator.VOICES['host'] = TTS_HOST_VOICE
     audio_generator.VOICES['cohost'] = TTS_COHOST_VOICE
 
+    if args.next:
+        audio_generator.use_flex = True
+        audio_generator.TTS_TOTAL_BUDGET_SECONDS = QUEUE_TTS_BUDGET_SECONDS
+        if len(args.ids) == 1:  # two batches per episode; too slow for several
+            audio_generator.script_generator.batch_wait_seconds = QUEUE_BATCH_WAIT_SECONDS
+
     vault_bundle = None
     if RELATED_WORK_ENABLED:
         try:
@@ -112,24 +195,23 @@ def main() -> int:
         except Exception as e:  # never worth failing a regeneration over
             print(f"  Vault unavailable ({e}); episodes will have no connections")
 
-    rendered: dict[str, tuple[int, int]] = {}
+    rendered: list[str] = []
+    published: list[str] = []
     failed: dict[str, str] = {}
 
-    for eid in args.ids:
+    def regenerate(eid: str) -> Optional[str]:
+        """Render and publish one episode; why it failed, or None."""
         ep = episodes[eid]
         paper = papers.get(ep["id"])
         print(f"\n{'=' * 60}\nRegenerating: {ep['title']}\nID: {ep['id']}\n{'=' * 60}")
         if paper is None:
-            failed[eid] = "paper is no longer in the toread feed"
-            print(f"  {failed[eid]}")
-            continue
+            return "paper is no longer in its feed"
 
-        paper_text = drive_client.get_pdf_text(paper)
+        paper_text = (resolve_own_paper_text(paper, drive_client) if ep.get("own")
+                      else drive_client.get_pdf_text(paper))
         if not paper_text:
-            failed[eid] = "no PDF text from Drive"
-            print(f"  {failed[eid]}")
-            continue
-        print(f"  Extracted {len(paper_text)} characters from Drive PDF")
+            return "no PDF text"
+        print(f"  Extracted {len(paper_text)} characters of paper text")
 
         summary = fetch_summary(paper.id, ZETTELKASTEN_SUMMARY_BASE)
         related = []
@@ -140,6 +222,8 @@ def main() -> int:
                     audio_generator.script_generator, CLAUDE_CONNECTIONS_MODEL,
                     summary=summary, content_text=paper.content_text or "",
                     paper_text=paper_text, max_n=RELATED_WORK_MAX,
+                    # An old episode must not cite one that came after it.
+                    before=datetime.fromisoformat(ep["pub_date"]),
                 )
             except Exception as e:
                 print(f"  Related work unavailable ({e}); continuing without connections")
@@ -149,9 +233,7 @@ def main() -> int:
             paper_text, paper.title, audio_path, summary=summary, related=related
         )
         if not result:
-            failed[eid] = "generation failed (see log); old asset kept"
-            print(f"  {failed[eid]}")
-            continue
+            return "generation failed (see log); old asset kept"
         if result.episode_title:
             # Deliberately not applied: the published title stays stable.
             print(f"  (new script's title, not applied: {result.episode_title})")
@@ -163,24 +245,44 @@ def main() -> int:
               f"level gate {'FLAGGED' if profile.flagged else 'ok'}, "
               f"opening {profile.baseline_db:.1f} dBFS")
         if profile.flagged:  # generate_audio already enforces this; belt and braces
-            failed[eid] = "mastered audio failed the level gate"
-            continue
-        rendered[eid] = (size, duration)
+            return "mastered audio failed the level gate"
+        rendered.append(eid)
+        if args.no_upload:
+            return None
 
-    uploaded: dict[str, tuple[int, int]] = {}
-    if rendered and not args.no_upload:
-        from github_uploader import upload_audio_to_release
-        for eid, sz in rendered.items():
-            if upload_audio_to_release(os.path.join(AUDIO_DIR, f"{eid}.mp3")):
-                uploaded[eid] = sz
-            else:
-                failed[eid] = "upload failed; release asset may be missing — re-run"
-        if uploaded:
-            n_eps, n_items = update_data_files(uploaded)
-            print(f"\nUpdated {n_eps} episode(s) in episodes.json and {n_items} item(s) in feed.xml")
+        # The old asset is deleted first, so a failed upload leaves a hole:
+        # try twice.
+        if not (upload_audio_to_release(audio_path) or upload_audio_to_release(audio_path)):
+            return "upload failed; release asset may be missing — re-run"
+        update_data_files({eid: (size, duration)})
+        published.append(eid)
+        return None
+
+    started = time.monotonic()
+    failures_in_a_row = 0
+    for eid in args.ids:
+        if args.next and time.monotonic() - started > QUEUE_LAST_START_SECONDS:
+            print("\nOut of time; the rest stay in the queue")
+            break
+        problem = regenerate(eid)
+        if problem:
+            failed[eid] = problem
+            print(f"  {problem}")
+        if audio_generator.script_generator.limit_reached:
+            print("  The Anthropic usage limit is reached; stopping here")
+            break
+        if args.next and not args.no_upload:
+            settle_queue(eid, ok=problem is None)
+        failures_in_a_row = failures_in_a_row + 1 if problem else 0
+        if args.next and failures_in_a_row == 2:
+            print("  Two failures in a row, so probably not the papers; stopping here")
+            break
 
     print("\n" + "=" * 60)
-    print(f"Regenerated: {len(rendered)}   Published: {len(uploaded)}   Failed: {len(failed)}")
+    print(f"Regenerated: {len(rendered)}   Published: {len(published)}   Failed: {len(failed)}")
+    if args.next:
+        print(f"Parts rendered at the Flex tier: {audio_generator.flex_renders}; "
+              f"Flex requests that failed: {audio_generator.flex_failures}")
     for eid, why in failed.items():
         print(f"  {eid}: {why}")
     print("=" * 60)

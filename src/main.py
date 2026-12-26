@@ -36,6 +36,8 @@ from config import (
     CLAUDE_CONNECTIONS_MODEL,
 )
 from src.feed_parser import (
+    has_placeholder_key,
+    same_work,
     get_new_papers,
     save_processed_id,
     Paper,
@@ -52,6 +54,7 @@ from src.kasten_client import fetch_vault_bundle
 from src.related_work import select_related
 from src.summary_client import fetch_summary
 from src.feed_generator import (
+    load_episodes,
     create_episode_from_paper,
     add_episode,
     generate_podcast_feed,
@@ -245,12 +248,17 @@ def get_papers_from_drive(drive_client: DriveClient, processed_file: str, max_ag
     Get papers from the feed that have matching PDFs in Drive.
 
     Returns only unprocessed papers that have a PDF in the Drive folder
-    that was modified within the last max_age_days.
+    that was modified within the last max_age_days. A paper the show already
+    covered under another key is left out, and one whose key is still a
+    placeholder waits until its record is complete.
     """
     feed_data = fetch_feed(FEED_URL)
     validate_toread_feed(feed_data)
     all_papers = parse_papers(feed_data)
     processed_ids = load_processed_ids(processed_file)
+
+    # Own-paper episodes are not in the show's feed, so they do not count.
+    covered = [(ep.id, ep.description) for ep in load_episodes() if not ep.own]
 
     # Calculate cutoff date for recent PDFs
     cutoff_date = datetime.now(timezone.utc) - timedelta(days=max_age_days)
@@ -271,6 +279,13 @@ def get_papers_from_drive(drive_client: DriveClient, processed_file: str, max_ag
             # Check if PDF was modified recently
             modified_time = pdf_info.get('modifiedTime', '')
             if modified_time >= cutoff_str:
+                if has_placeholder_key(paper):
+                    print(f"  Waiting for complete metadata: {paper.id} ({paper.title})")
+                    continue
+                earlier = next((eid for eid, ref in covered if same_work(paper, ref)), None)
+                if earlier:
+                    print(f"  Skipping {paper.id}: same paper as episode {earlier}")
+                    continue
                 papers_with_pdfs.append(paper)
 
     return papers_with_pdfs

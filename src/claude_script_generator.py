@@ -82,6 +82,16 @@ class ClaudeScriptGenerator:
     MAX_RETRIES = 3
     RETRY_BASE_DELAY = 2  # seconds
 
+    # Send calls through the Message Batches API, at half price, and wait this
+    # long for each before making the ordinary call instead. 0 means never.
+    # Only for work nobody is waiting on (scripts/regenerate_episode.py).
+    batch_wait_seconds = 0
+    BATCH_POLL_SECONDS = 30
+
+    # Set when the account's spending limit stopped a call: every later call
+    # will fail too, whatever the paper.
+    limit_reached = False
+
     def __init__(self, api_key: Optional[str], model: str,
                  title_model: Optional[str] = None):
         """Initialize with the script model id and an optional Anthropic API key.
@@ -99,6 +109,44 @@ class ClaudeScriptGenerator:
         self.model = model
         self.title_model = title_model or model
 
+    def _create_batched(self, **kwargs):
+        """Run one request as a batch; its Message, or None if that did not work.
+
+        The batch is awaited inside this run rather than picked up by a later
+        one: most finish within an hour, and a run then leaves nothing behind.
+        """
+        batches = self.client.messages.batches
+        batch = None
+        try:
+            batch = batches.create(requests=[{"custom_id": "call", "params": kwargs}])
+            deadline = time.monotonic() + self.batch_wait_seconds
+            while batch.processing_status != "ended":
+                if time.monotonic() > deadline:
+                    print(f"  Batch not done after {self.batch_wait_seconds}s")
+                    batches.cancel(batch.id)
+                    return None
+                time.sleep(self.BATCH_POLL_SECONDS)
+                batch = batches.retrieve(batch.id)
+            result = next(iter(batches.results(batch.id))).result
+            if result.type == "succeeded":
+                return result.message
+            print(f"  Batch request {result.type}")
+        except (anthropic.APIError, StopIteration) as e:
+            print(f"  Batch failed: {e}")
+        return None
+
+    def _create(self, **kwargs):
+        """One reply from Claude, by batch when enabled, else (or then) directly.
+
+        The title call is always direct: it costs a fraction of a cent.
+        """
+        if self.batch_wait_seconds and kwargs.get("model") != self.title_model:
+            message = self._create_batched(**kwargs)
+            if message is not None:
+                return message
+            print("  Making the ordinary call instead")
+        return self.client.messages.create(**kwargs)
+
     def _complete_with_retry(self, **kwargs) -> str:
         """Call messages.create with retry on transient API errors.
 
@@ -110,7 +158,7 @@ class ClaudeScriptGenerator:
         """
         for attempt in range(self.MAX_RETRIES):
             try:
-                response = self.client.messages.create(**kwargs)
+                response = self._create(**kwargs)
                 if response.stop_reason in ("refusal", "max_tokens"):
                     raise RuntimeError(
                         f"{kwargs.get('model')} stopped early ({response.stop_reason})")
@@ -120,6 +168,8 @@ class ClaudeScriptGenerator:
                     if getattr(block, "type", None) == "text"
                 )
             except anthropic.APIStatusError as e:
+                if "usage limits" in str(e):
+                    self.limit_reached = True
                 retryable = e.status_code in _RETRYABLE_STATUS
                 if retryable and attempt < self.MAX_RETRIES - 1:
                     delay = self.RETRY_BASE_DELAY * (2 ** attempt)

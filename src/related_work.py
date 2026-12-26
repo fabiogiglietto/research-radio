@@ -129,20 +129,21 @@ def _episode_name(title: str) -> str:
     return title
 
 
-def _covered_episodes() -> dict:
+def _covered_episodes(before: Optional[datetime] = None) -> dict:
     """Map bibtex key -> Episode for every episode a listener can actually play.
 
     Same predicate as `feed_generator.generate_podcast_feed`: published, not an
     own-paper episode (those are deliberately withheld from the RSS feed), and
-    not flagged as carrying the wrong audio.
+    not flagged as carrying the wrong audio. `before` moves the cut-off from
+    now to an earlier date, for an episode that is re-rendered in place.
     """
     from src.feed_generator import load_episodes
 
-    now = datetime.now(timezone.utc)
+    cutoff = before or datetime.now(timezone.utc)
     return {
         episode.id.split(":", 1)[-1]: episode
         for episode in load_episodes()
-        if episode.pub_date <= now and not episode.own and not episode.audio_mismatch
+        if episode.pub_date <= cutoff and not episode.own and not episode.audio_mismatch
     }
 
 
@@ -289,16 +290,18 @@ def select_related(
     content_text: str = "",
     paper_text: str = "",
     max_n: int = 3,
+    before: Optional[datetime] = None,
 ) -> list[dict]:
     """Return an anchored connections brief for `paper_id`, possibly empty.
 
     `script_generator` is the ClaudeScriptGenerator, reused for its client and
     its retry-on-transient-error wrapper rather than opening a second client.
+    `before` limits the pool to episodes already out on that date.
     """
     if not bundle:
         return []
 
-    episodes = _covered_episodes()
+    episodes = _covered_episodes(before)
     own_key = paper_id.split(":", 1)[-1]
     candidates = {
         key: entry for key, entry in bundle.items()
