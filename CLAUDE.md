@@ -76,7 +76,7 @@ topics, podcast metadata). Never put the show's identity in code or workflows;
   between speaker turns into parts of at most 280 words; each part is checked
   and re-rendered once if bad, then all are joined at matched loudness.
 - `generate_podcast_feed()` emits only episodes whose `pub_date` has arrived,
-  and never own-paper or `audio_mismatch` episodes,
+  and never own-paper or `audio_mismatch` (wrong audio, or a duplicate) episodes,
   so Spotify/Apple see ~one per day; `episodes.json` keeps every episode, and
   audio is on GitHub Releases immediately (so the vault note can link it).
 - Each script also weaves in 2-3 connections to papers the show has already
@@ -88,6 +88,12 @@ topics, podcast metadata). Never put the show's identity in code or workflows;
   nothing about an earlier paper beyond what that brief states. Every failure
   path yields no connections and a normal episode; `RELATED_WORK_ENABLED=false`
   turns it off.
+- `regenerate_episode.yml` replaces the episodes in `data/rerender_queue.json`
+  daily, in place (`scripts/regenerate_episode.py --next`), at half price: TTS
+  on Gemini's Flex tier, Claude calls as batches when the run has one episode.
+- One episode per work: a toread paper whose arXiv id, DOI or full title is
+  already in a non-own episode's reference is skipped (`same_work`), because
+  Paperpile re-keys a record when it is completed. `noauthor_` keys wait.
 - toread papers: only PDFs modified in the last 30 days; `_classic` items are
   skipped
 - Papers tracked in `data/processed.json` to avoid reprocessing

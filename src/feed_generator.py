@@ -38,8 +38,8 @@ class Episode:
     own: bool = False  # True when the episode is one of the author's own papers
     spotify_url: str = ""  # per-episode Spotify URL (resolved in platform_links)
     apple_url: str = ""    # per-episode Apple Podcasts URL (resolved in platform_links)
-    audio_mismatch: bool = False  # audio is the wrong paper; withhold from feed
-                                  # until regenerated (see WRONG_AUDIO_REPORT.md)
+    audio_mismatch: bool = False  # withhold from feed: audio is the wrong paper
+                                  # (see WRONG_AUDIO_REPORT.md) or a duplicate
 
 
 EPISODES_FILE = os.path.join(DOCS_DIR, "episodes.json")
@@ -133,7 +133,8 @@ def generate_podcast_feed(output_path: Optional[str] = None) -> str:
     # episodes.json still records them — that is what the website reads.
     # Episodes flagged `audio_mismatch` carry the wrong paper's audio (a
     # wrong-PDF generation bug) and are withheld from the public feed until
-    # their audio is regenerated — see WRONG_AUDIO_REPORT.md.
+    # their audio is regenerated — see WRONG_AUDIO_REPORT.md. The flag also
+    # hides a second episode on the same paper (noauthor_undated-yy).
     now = datetime.now(timezone.utc)
     episodes = [
         ep for ep in load_episodes()
