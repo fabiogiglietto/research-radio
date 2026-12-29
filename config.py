@@ -142,6 +142,7 @@ SPOTIFY_SHOW_ID = os.getenv("SPOTIFY_SHOW_ID", "")
 # Paths
 DATA_DIR = os.path.join(PROJECT_ROOT, "data")
 AUDIO_DIR = os.path.join(PROJECT_ROOT, "audio")
+SCRIPTS_DIR = os.path.join(DATA_DIR, "scripts")
 DOCS_DIR = os.path.join(PROJECT_ROOT, "docs")
 CREDENTIALS_DIR = os.path.join(PROJECT_ROOT, "credentials")
 PROCESSED_FILE = os.path.join(DATA_DIR, "processed.json")

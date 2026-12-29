@@ -61,6 +61,7 @@ from src.feed_generator import (
     next_publish_slot,
 )
 from src.platform_links import enrich_and_save
+from src.script_archive import save_script
 
 # Rate limiting: minimum hours between episode publications
 MIN_HOURS_BETWEEN_EPISODES = 24
@@ -207,6 +208,7 @@ def process_paper(
     if not upload_success:
         print("  Failed to upload audio. Skipping episode to prevent orphan entry.")
         return False
+    save_script(audio_path, podcast_result.script)
 
     # Schedule the episode into the next free RSS slot. The audio is already
     # live on GitHub Releases (uploaded above); pub_date controls only when the

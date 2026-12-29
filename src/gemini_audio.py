@@ -43,6 +43,7 @@ class PodcastResult:
     """Result of podcast generation."""
     audio_path: str
     episode_title: Optional[str] = None
+    script: str = ""  # the dialogue exactly as it was sent to the voices
 
 
 @dataclass
@@ -508,7 +509,7 @@ class GeminiAudioGenerator:
                 covered that speak to this one), woven into the dialogue
 
         Returns:
-            PodcastResult with audio path and episode title, or None if failed
+            PodcastResult with audio path, episode title and script, or None if failed
         """
         print(f"Generating podcast for: {paper_title}")
 
@@ -538,7 +539,8 @@ class GeminiAudioGenerator:
         print("  Converting to audio...")
         if self.generate_audio(script, output_path):
             print(f"  Saved to: {output_path}")
-            return PodcastResult(audio_path=output_path, episode_title=episode_title)
+            return PodcastResult(
+                audio_path=output_path, episode_title=episode_title, script=script)
 
         return None
 

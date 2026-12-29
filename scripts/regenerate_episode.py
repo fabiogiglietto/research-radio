@@ -6,7 +6,8 @@ For an episode whose render is broken beyond what mastering can fix (a dead
 gap of digital silence, the wrong paper, a truncated file), this re-runs the
 production path — Claude script, Gemini TTS, mastering, level gate — and
 replaces the release asset under the SAME filename, then updates only the
-byte size and duration in docs/episodes.json and docs/feed.xml. The episode
+byte size and duration in docs/episodes.json and docs/feed.xml, and the script
+in data/scripts/. The episode
 keeps its guid, pubDate, title, description and platform links, so podcast
 apps see a changed enclosure, not a new episode.
 
@@ -157,6 +158,7 @@ def main() -> int:
     from kasten_client import fetch_vault_bundle
     from src.main import resolve_own_paper_text
     from related_work import select_related
+    from script_archive import save_script
     from summary_client import fetch_summary
 
     with open(EPISODES_FILE) as fh:
@@ -254,6 +256,7 @@ def main() -> int:
         # try twice.
         if not (upload_audio_to_release(audio_path) or upload_audio_to_release(audio_path)):
             return "upload failed; release asset may be missing — re-run"
+        save_script(audio_path, result.script)
         update_data_files({eid: (size, duration)})
         published.append(eid)
         return None
