@@ -1,0 +1,49 @@
+name: Transcribe Episodes
+
+# Transcribes published episodes from their audio and attaches the result to
+# the run; commits and publishes nothing. See scripts/transcribe_episodes.py.
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: >-
+          Episode ids, space-separated (asset name without .mp3, e.g.
+          "Topinka2026-hb").
+        required: true
+
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.lock
+
+      - name: Transcribe
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          IDS: ${{ inputs.ids }}
+        run: |
+          # shellcheck disable=SC2086  # word-splitting the ids is the point
+          python -u scripts/transcribe_episodes.py --out transcripts -- $IDS
+
+      - name: Attach transcripts
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: transcripts
+          path: transcripts/*.txt
+          retention-days: 30
