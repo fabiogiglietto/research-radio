@@ -72,7 +72,8 @@ belongs to the show is in `instance.env`, `data/` and `docs/`; the rest is code.
    the paper feed, the show's name and topics, the podcast metadata and the
    Spotify/Apple ids. On GitHub Actions the file is ignored until
    `INSTANCE_REPO` names your repository, so a copy cannot run as this show.
-   Also clear `data/processed.json` and `docs/`, which hold this show's episodes.
+   Also clear `data/processed.json`, `docs/` and the `.txt` files in `data/scripts/`,
+   which hold this show's episodes.
 
 5. **Configure GitHub Actions** (Settings → Secrets and variables → Actions):
 

@@ -20,12 +20,14 @@ src/
   drive_client.py   # Google Drive PDF retrieval
   gemini_audio.py   # Orchestrates Claude script generation + Gemini TTS
   tts_segments.py   # Splits a script into short TTS requests, joins the parts
+  script_archive.py # Keeps each published script in data/scripts/
   github_uploader.py # Upload audio to GitHub Releases
   feed_generator.py # RSS podcast feed generation
 scripts/
   validate_sync.py  # Validates feed/audio sync
 data/
   processed.json    # Track processed paper IDs
+  scripts/          # One script per episode, <bibtex key>.txt
 docs/
   episodes.json     # Episode metadata
   feed.xml          # RSS podcast feed
@@ -88,6 +90,10 @@ topics, podcast metadata). Never put the show's identity in code or workflows;
   nothing about an earlier paper beyond what that brief states. Every failure
   path yields no connections and a normal episode; `RELATED_WORK_ENABLED=false`
   turns it off.
+- The script of every published episode is kept in `data/scripts/<bibtex key>.txt`,
+  exactly as it was sent to the voices (`src/script_archive.py`). A re-created
+  episode overwrites its file. Episodes last rendered before the archive existed
+  have none; never put a transcript of the audio there.
 - `regenerate_episode.yml` replaces the episodes in `data/rerender_queue.json`
   daily, in place (`scripts/regenerate_episode.py --next`), at half price: TTS
   on Gemini's Flex tier, Claude calls as batches when the run has one episode.
