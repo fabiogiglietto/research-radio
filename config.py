@@ -132,12 +132,15 @@ SHOW_PRONUNCIATION_REMINDER = os.getenv("SHOW_PRONUNCIATION_REMINDER", "")
 
 # Per-episode platform links (resolved by src/platform_links.py and written into
 # docs/episodes.json for fg-zettelkasten to consume). Apple resolves per-episode
-# URLs from the free iTunes Lookup API by show id. Spotify links point at the
-# show page — its episode endpoint needs a user token, so per-episode deep links
-# aren't reachable from CI.
+# URLs from the free iTunes Lookup API by show id. Spotify needs an app and
+# usually a sign-in (scripts/spotify_sign_in.py); without them its links point
+# at the show page.
 APPLE_PODCAST_ID = os.getenv("APPLE_PODCAST_ID", "")
 APPLE_PODCAST_COUNTRY = os.getenv("APPLE_PODCAST_COUNTRY", "us")
 SPOTIFY_SHOW_ID = os.getenv("SPOTIFY_SHOW_ID", "")
+SPOTIFY_CLIENT_ID = os.getenv("SPOTIFY_CLIENT_ID", "")
+SPOTIFY_CLIENT_SECRET = os.getenv("SPOTIFY_CLIENT_SECRET", "")
+SPOTIFY_REFRESH_TOKEN = os.getenv("SPOTIFY_REFRESH_TOKEN", "")
 
 # Paths
 DATA_DIR = os.path.join(PROJECT_ROOT, "data")

@@ -84,11 +84,18 @@ belongs to the show is in `instance.env`, `data/` and `docs/`; the rest is code.
    | `GEMINI_API_KEY` | secret | the run stops with an error |
    | `ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_SERVICE_ACCOUNT_ID` | variables | the run stops with an error |
    | `PODCAST_EMAIL` | secret | the feed shows a placeholder contact address |
+   | `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_REFRESH_TOKEN` | secrets | Spotify links open the show page, not the episode |
    | `PIPELINE_DISPATCH_REPO` | variable | no downstream repo is notified |
    | `PIPELINE_DISPATCH_TOKEN` | secret | only needed with the variable above |
 
    `PODCAST_EMAIL` is published in `docs/feed.xml`: podcast directories use it to
    verify who owns the show. The secret keeps it out of the code, not out of the feed.
+
+   For Spotify episode links, create an app at https://developer.spotify.com/dashboard
+   (it needs a Premium account) with the redirect URI `http://127.0.0.1:8765/callback`
+   and the Web API ticked, then run `python scripts/spotify_sign_in.py`. It stores the
+   three secrets through the `gh` command. Spotify ends the sign-in after 180 days: run
+   it again then. The daily run posts a reminder to the ops Slack channel.
 
 ## Usage
 

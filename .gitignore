@@ -52,3 +52,4 @@ Thumbs.db
 
 # Default output of scripts/audit_audio_levels.py
 audio_level_audit.csv
+.spotify-refused

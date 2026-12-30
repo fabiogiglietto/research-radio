@@ -142,6 +142,10 @@ jobs:
           # The show's public settings are in instance.env; these two are not.
           PODCAST_EMAIL: ${{ secrets.PODCAST_EMAIL }}
           GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+          # Optional: Spotify episode links (scripts/spotify_sign_in.py).
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
         # 25m sits under the 30m timeout-minutes ceiling on purpose: GitHub's
         # own kill produces no traceback, so we have to get there first.
         run: |
@@ -220,6 +224,24 @@ jobs:
           if [ -f .generator-total-failure ]; then
             echo "::error::Generator produced no episodes and hit real errors."
             exit 1
+          fi
+
+      # The Spotify sign-in expires every 180 days and never fails the run.
+      # Only the daily run says so: one reminder a day until it is renewed.
+      - name: Remind to renew the Spotify sign-in
+        if: always() && github.event_name == 'schedule'
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_ALERT_CHANNEL: ${{ vars.OPS_SLACK_CHANNEL }}
+          ALERT_TEXT: ":key: ${{ github.repository }}: Spotify refused the sign-in, so new episodes link to the show page. Run `python scripts/spotify_sign_in.py` to renew it."
+        run: |
+          [ -f .spotify-refused ] || exit 0
+          echo "::error::Spotify refused the sign-in; run scripts/spotify_sign_in.py to renew it."
+          if [ -n "$SLACK_BOT_TOKEN" ] && [ -n "$SLACK_ALERT_CHANNEL" ]; then
+            resp=$(jq -n --arg ch "$SLACK_ALERT_CHANNEL" --arg text "$ALERT_TEXT" '{channel: $ch, text: $text}' \
+              | curl -s -X POST -H "Authorization: Bearer $SLACK_BOT_TOKEN" -H 'Content-Type: application/json' \
+                  -d @- https://slack.com/api/chat.postMessage || true)
+            [ "$(jq -r '.ok' <<<"$resp")" = "true" ] || echo "::error::Slack rejected the reminder: $resp"
           fi
 
       # Pipeline observability — alert on any failed run. No-ops until a
