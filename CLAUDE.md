@@ -102,6 +102,11 @@ topics, podcast metadata). Never put the show's identity in code or workflows;
   Paperpile re-keys a record when it is completed. `noauthor_` keys wait.
 - toread papers: only PDFs modified in the last 30 days; `_classic` items are
   skipped
+- `src/platform_links.py` fills each episode's `apple_url` (joined by guid) and
+  `spotify_url` (joined by title) once the platform has published it. Spotify
+  needs the three `SPOTIFY_*` secrets; the sign-in dies after 180 days and is
+  renewed by hand with `scripts/spotify_sign_in.py`. Until found, `spotify_url`
+  is the show page.
 - Papers tracked in `data/processed.json` to avoid reprocessing
 - Audio uploaded to GitHub Releases, URLs in `docs/episodes.json`
 - Two input sources (see `main.py`): the **toread feed** (needs a Paperpile
