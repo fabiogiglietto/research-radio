@@ -1,0 +1,123 @@
+Host: Welcome to Eff-Gee's Research Radio, the show where we dig into new research on social media, misinformation, and the platforms shaping public life. I'm Kore.
+
+Cohost: And I'm Charon. Today's paper takes on two of the most repeated claims about social media: that the right has a built-in advantage, and that bad information outperforms good information.
+
+Host: The paper is called "Divergent patterns of engagement with partisan and low-quality news across seven social media platforms." It's by Mohsen Mosleh, Jennifer Allen, and David Rand, who are based at Oxford, the University of Pennsylvania, and MIT. The version we're discussing is a working paper from December 2024, and it notes that it hadn't yet been through formal peer review.
+
+Cohost: Good to have that up front. So what's the problem they're trying to solve?
+
+Host: Fragmentation. Most research looks at one platform at a time, usually Twitter, now X, and then treats it as a stand-in for all of social media. But people are spread across many platforms now, with different users, different moderation rules, and different algorithms.
+
+Cohost: So a finding about social media may really be a finding about Twitter in a particular year.
+
+Host: Exactly. So Mosleh and his colleagues looked at seven: Twitter/X, BlueSky, TruthSocial, Gab, GETTR, Mastodon, and LinkedIn. They set out to collect every post from January 2024 that linked to a news domain on their list of rated sites. That came to nearly eleven million posts.
+
+Cohost: LinkedIn and Gab in the same study. That's quite a dinner party.
+
+Host: It really is! And what makes the comparison possible is the humble link. A link to a news site is the same object wherever it's posted.
+
+Cohost: That reminds me of our July 2026 episode, "Safe Seats and Extreme Feeds: Who's Really Polarizing Our Politics." We covered Eady and colleagues, 2025, who used shared links as a common currency to jointly measure the ideology of news media, politicians, and the public. Here, links do a different job: comparing lean, quality, and engagement across platforms.
+
+Host: And each link gets two scores. The first is quality. They used trustworthiness ratings for more than eleven thousand domains, combining the judgments of fact-checkers, journalists, and academics.
+
+Cohost: So they're rating the outlet, not the individual article. A reliable outlet can publish a bad story, and an unreliable one can get something right.
+
+Host: Right, it's a proxy, though the authors say it's standard practice in this literature. The second score is political lean. For that, they asked GPT-4o to rate each domain from minus five, extremely favorable to liberals, to plus five, extremely favorable to conservatives.
+
+Cohost: I can hear some listeners raising an eyebrow at that. Did they check it?
+
+Host: They did. They compared the results with several established measures of political lean, including ratings from AllSides and methods based on who people follow.
+
+Cohost: Okay. So before we get to engagement, what does the landscape look like?
+
+Host: The first finding is stark. The more conservative the news shared on a platform, the lower its average quality. The correlation is about minus zero point nine three.
+
+Cohost: That's extremely strong, but let's remember it's a correlation across seven data points, one per platform. It describes platform averages. It doesn't mean every conservative outlet is low quality, or that every user on those platforms shares junk.
+
+Host: Important distinction. And there's a more encouraging finding alongside it: overall, high-quality news is much more common than low-quality news.
+
+Cohost: So the typical news link isn't coming from a conspiracy site. Now, engagement. Who gets the likes?
+
+Host: Here's where the design gets clever. Engagement means likes plus reshares, and you can't just compare raw totals, because some people have a million followers and some have twelve.
+
+Cohost: I feel seen by the twelve.
+
+Host: So they use what are called user fixed effects. In plain terms, they compare each person with themselves. When the same user posts a liberal source one day and a conservative source another, which one does better?
+
+Cohost: That takes a lot of alternative explanations off the table. It can't simply be that people who share one kind of news have bigger audiences or are better at posting in general.
+
+Host: And when they combine the results across platforms, there's no significant overall relationship between political lean and engagement. No consistent right-wing advantage.
+
+Cohost: Which complicates something we discussed in September 2026, in "Why Populists Win on Social Media: It's Not How Much They Post." Darius and colleagues, 2026, found that populist radical right parties receive disproportionately high audience support, measured in likes, across the EU.
+
+Host: So how do you square those?
+
+Cohost: They're measuring different things. One is about parties, the other about news links. So an advantage may depend on the platform, and on what exactly you're counting. I wouldn't use either one to dismiss the other.
+
+Host: And the average of roughly zero in this paper is hiding a lot of action. Conservative news gets more engagement on platforms where most of the news is conservative. Liberal news gets more on platforms where most of the news is liberal.
+
+Cohost: So the home team wins.
+
+Host: The home team wins. A platform's average lean strongly predicts which side gets rewarded, with a correlation of about zero point seven eight. The authors connect this to the idea of "echo platforms."
+
+Cohost: As opposed to echo chambers?
+
+Host: It's a shift in scale. Instead of like-minded clusters inside one big platform, the platform itself becomes the like-minded space. They suggest that could become more common as people leave mixed platforms for ones filled with their peers, though they say more work is needed.
+
+Cohost: It also fits with our November 2026 episode, "Why Populism Wins on Facebook but Flops on Instagram." Larsson and colleagues, 2026, found that what earns likes for political campaign content differs markedly from one platform to another. This paper extends that platform-specific picture from party posts to news links.
+
+Host: But then comes the twist. Given all that variation, you'd expect quality to vary too. Maybe low-quality news does well on right-leaning platforms, and high-quality news does well on left-leaning ones.
+
+Cohost: That would be the tidy story.
+
+Host: And it's not what they found. On all seven platforms, posts linking to lower-quality sources got more engagement. Left-leaning, right-leaning, all of them.
+
+Cohost: So political lean divides the platforms, and quality unites them, in the least flattering way possible. How big is the effect?
+
+Host: Pooling across platforms, links to lower-quality sites get roughly ten percent more engagement than links to high-quality sites.
+
+Cohost: So it's meaningful, but modest. This isn't low-quality news getting ten times the attention. It's a consistent tilt.
+
+Host: And on Twitter/X, the only platform where they had view counts, lower-quality links also got more views.
+
+Cohost: Now the obvious suspect is the algorithm. Engagement-driven ranking pushes the juicy stuff, and here we are.
+
+Host: That's what many people would assume. But the pattern is particularly strong on Mastodon, which shows posts in chronological order. They also ran a side analysis of the messaging app Telegram and saw something similar.
+
+Cohost: That's the part I'd underline. If it shows up without a ranking algorithm, then algorithms can't be the whole explanation.
+
+Host: The authors suggest it may simply be user preference, perhaps for content that's novel, negative, or moralizing.
+
+Cohost: "May" is doing honest work there. They didn't directly test what people prefer. And it doesn't clear algorithms of all responsibility. They could still amplify the tilt on some platforms. It just means that switching to a chronological feed probably won't make the problem disappear.
+
+Host: There's another wrinkle. The pattern seems to be driven less by low-quality sites doing brilliantly, and more by popular high-quality outlets doing poorly. They point to the New York Times, the Wall Street Journal, the Washington Post, USA Today, and Reuters.
+
+Cohost: My first thought is paywalls. Nobody likes a link they can't open.
+
+Host: They checked. The relationship holds after controlling for whether a site is paywalled.
+
+Cohost: Then that changes the question. We usually ask, "Why is misinformation so engaging?" This suggests we should also ask, "Why is reliable news from big outlets so un-engaging?"
+
+Host: And that's a question for newsrooms as well as platforms. The study doesn't tell us the answer, but the authors flag it for future work.
+
+Cohost: It also helps settle an old argument. One camp says falsehood travels farther than truth. Another says low-quality news is a small slice of what people share. They sound contradictory.
+
+Host: But Mosleh and his colleagues show that both can be true. High-quality news wins on volume and on total engagement. Low-quality news wins on average engagement per post.
+
+Cohost: Think of a big restaurant chain and a tiny food truck. The chain serves far more people overall, but the truck may have a longer line per location.
+
+Host: I like that. So what are the limits here?
+
+Cohost: It's one month, January 2024, and platforms change quickly. Facebook and Instagram aren't included, because the data access available didn't allow a comparable analysis. That's a big gap, given how much news is shared on Facebook. And as we said, quality is measured by outlet, not by story. Also, a like isn't the same as belief. Engagement tells us what people react to, not what they're persuaded by.
+
+Host: So let's leave listeners with some takeaways. First, be suspicious of any sentence that starts with "social media does this." Ask which platform.
+
+Cohost: Second, there's no universal right-wing advantage for news links in this data. What gets rewarded tends to match the politics of the platform you're on.
+
+Host: Third, lower-quality news gets a modest but consistent engagement boost per post, on every one of the seven platforms, even though higher-quality news is far more common.
+
+Cohost: And fourth, don't pin it all on the algorithm. Some of this may be about us, and what we choose to tap on. So the next time you see a solid piece of reporting, maybe give it a like. It could apparently use the help.
+
+Host: A small act of public service! That's our show. If you want to read the full paper, you'll find the complete reference in the episode description. And if you enjoyed this conversation, please subscribe to Eff-Gee's Research Radio on Spotify and Apple Podcasts. I'm Kore.
+
+Cohost: And I'm Charon. Thanks for listening, and we'll see you next time.

@@ -1,0 +1,111 @@
+Host: Welcome to Eff-Gee's Research Radio, the show where we dig into recent research on social media, misinformation and AI. I'm Kore.
+
+Cohost: And I'm Charon. Today we're hunting for the people behind state-sponsored influence campaigns.
+
+Host: Quite literally hunting. The paper is called "IOHunter: Graph foundation model to uncover online information operations." It's by Marco Minici, Luca Luceri, Francesco Fabbri and Emilio Ferrara, a team spanning Italy's National Research Council, the University of Pisa, the University of Southern California, and Spotify.
+
+Cohost: "IO" stands for information operation, meaning a coordinated effort, often state-backed, to manipulate public opinion. And the paper is after what it calls "IO drivers", the accounts actually orchestrating these campaigns.
+
+Host: Right. So the model asks one question about each account: is this an IO driver, or a legitimate user?
+
+Cohost: Which sounds simple, until you remember that these accounts are designed to look like legitimate users.
+
+Host: Exactly. Researchers have tended to attack this in one of two ways. You can look at what accounts say, or you can look at how they behave together. Do they share the same links? Do they retweet the same posts within seconds?
+
+Cohost: And each has a weakness. Content changes with the language and the topic. Behavior changes with the coordination playbook. So a detector tuned to one campaign can stumble on the next.
+
+Host: That's the gap Minici and colleagues want to close. They combine both signals in one model, then test whether what it learns in some countries transfers to another.
+
+Cohost: Let's open it up. Where does the network come from?
+
+Host: From behavioral traces. The researchers build five similarity networks. Two users can be connected because they share the same links, the same hashtags, similar text, or the same retweets. The fifth is fast retweets, which only counts retweets made within ten seconds of the original.
+
+Cohost: Ten seconds is barely enough time to read the thing.
+
+Host: Which is why it's a useful hint of automation. Then they fuse all five. If two users are linked in any of those networks, they're linked in the combined one.
+
+Cohost: This has an echo of a paper we covered in our December 2025 episode, "Detecting coordinated activities through temporal, multiplex, and collaborative analysis." Iannucci and colleagues, 2025, also found that integrating several signals beats relying on one. But they combine temporal patterns with multiple coordination modalities to find groups, whereas IO Hunter is classifying individual accounts.
+
+Host: And to classify an individual, it also reads what that person posts. Each user's posts go through a multilingual sentence transformer, a language model that turns text into numerical representations of meaning. Those get averaged into one profile per user.
+
+Cohost: And that language model is frozen, right? They don't retrain it.
+
+Host: Correct. The training effort goes into the parts that combine the signals and make the decision. The key part is something called cross-attention.
+
+Cohost: Here's how I think about it. Imagine two detectives on one case. One has read all the suspect's letters, the other has mapped their contacts. You could staple their reports together. Or you could let each one tell the other which parts of their file matter.
+
+Host: That's a nice way to put it. Cross-attention is the second option. Each signal helps weight the other, so irrelevant information can be filtered out. The blended profile then goes into a graph neural network, which lets each account's representation be informed by its neighbors in the similarity network.
+
+Cohost: So you're judged by what you post, how connected you are, and the company you keep. How well does it work?
+
+Host: They test it on six Twitter datasets, covering operations tied to the UAE, Cuba, Russia, Venezuela, Iran and China. The score is Macro F1, which gives equal weight to both classes. That matters because in the Cuba data only about two percent of accounts are IO drivers.
+
+Cohost: So a lazy model could call everyone innocent and be right almost all the time.
+
+Host: Precisely. IO Hunter averages about 96 on that measure, out of 100. The previous leading method, which uses network structure alone, averages about 88. That's an average relative gain of roughly nine percent, from just under two percent on the UAE data to twenty percent on Iran.
+
+Cohost: The number that jumped out at me was China. When the researchers used the same ingredients but simply stapled the two signals together, the score was around 66, and it swung wildly depending on the random starting point. With cross-attention, it's about 93 and far more stable.
+
+Host: So how you combine the signals matters as much as having them.
+
+Cohost: And they back that up by removing pieces one at a time. Without text, the average drops to about 88 and a half. Without the graph, about 87. And simple stapling lands at almost the same level as using the graph alone.
+
+Host: Meaning the extra information was practically wasted until the model had a good way to use it.
+
+Cohost: It does make me wonder which signals aren't in the mix at all. In our December 2026 episode, "The Face of the Fake: Why Troll Farms Look the Way They Do," we discussed Bastos, 2025, who found that profile images outperform the textual and numeric metrics typically used to detect trolls and sockpuppets. IO Hunter never looks at a picture, so it may be leaving out a potentially strong signal.
+
+Host: The authors do leave that door open. Their problem definition allows for images as user content, and they name additional data modalities as future work. But in these experiments, it's text and network structure.
+
+Cohost: Okay, let's get to the part I find most relevant to the real world. In practice, nobody hands you thousands of neatly labeled troll accounts.
+
+Host: So they starve the model. They cut the training data down in steps, all the way to a tenth of one percent. IO Hunter beats the previous method at every level, in all six datasets. And for the UAE, Cuba and Venezuela, it still scores around 80 or better with that tiny sliver.
+
+Cohost: To give listeners a sense of scale, the UAE dataset has about nine thousand accounts, and sixty percent are used for training. By my arithmetic, a tenth of a percent of that is five or six accounts.
+
+Host: That's astonishingly few.
+
+Cohost: It is, and it's also why I'd be careful. The authors themselves note that results vary much more between runs at that level. With so few examples, a lot depends on which ones you happen to draw.
+
+Host: Which brings us to the "foundation model" idea in the title. A foundation model is trained broadly, then adapted to new tasks with little extra data. So the team trains on five countries and tests on the sixth, which the model has never seen.
+
+Cohost: That simulates a brand new operation appearing from somewhere unexpected.
+
+Host: And with no training on the target country at all, the pretrained model beats a model trained on that tiny local sliver in four of the six cases. Add the sliver on top as fine-tuning, and the average gain over the sliver alone is about ten percent.
+
+Cohost: But averages hide things. Look at Venezuela. The model trained only on the local sliver scored about 94. With pretraining and fine-tuning, it scored about 92. So the pretraining didn't help there.
+
+Host: And China?
+
+Cohost: China improved, from about 54 to about 65. But compare that with 93 when the model gets the full training data. Transfer helps, yet there's still a big gap for some operations.
+
+Host: So it's a head start, and sometimes a very good one, but it doesn't replace local knowledge.
+
+Cohost: I'd also question how far "foundation" stretches. This is six datasets from one platform. The paper's conclusion talks about detecting operations "across various social media platforms", but the evidence is all Twitter.
+
+Host: And that's a real concern, given our January 2027 episode, "TikTok's Invisible Networks: Detecting Coordination Without the Graph." Luceri and colleagues, 2025, showed that detecting coordination on TikTok takes methodological adaptations, because the platform lacks explicit interaction graphs and relies on video and audio rather than text.
+
+Cohost: Those are IO Hunter's two inputs, both weakened. So crossing from one country to another on Twitter doesn't tell us it can cross from Twitter to a video-first platform.
+
+Host: To be fair to the authors, they describe this work as a step toward graph foundation models for this task. And they've released their code and datasets, so others can test those limits.
+
+Cohost: I appreciate that. There's one more practical point I'd raise. The output is a score for an individual person's account. Even a strong model will sometimes flag someone who's just a passionate activist sharing the same hashtags as their friends.
+
+Host: Coordination isn't inherently malicious.
+
+Cohost: Right. So I'd see this as a tool for telling investigators where to look first, with human review before anyone gets suspended. That's my view, not a claim from the paper.
+
+Host: It's a sensible one. So let's leave listeners with some takeaways. First, what accounts say and how they behave together are more powerful in combination than either is alone.
+
+Cohost: Second, the combination has to be done well. Stapling signals together barely beat using the network by itself. Letting each signal inform the other made the difference.
+
+Host: Third, experience with past operations can help detect new ones, even with very few labeled examples.
+
+Cohost: And fourth, that help is uneven. It varied by country, and it's untested beyond Twitter. So when you hear that a detector generalizes, ask: generalizes to what?
+
+Host: A great question to end on. If you'd like to read the full paper, you can find the complete reference in the episode description. And if you enjoyed the conversation, please subscribe on Spotify and Apple Podcasts.
+
+Cohost: Thanks for listening, everyone. And maybe take more than ten seconds before you hit retweet.
+
+Host: This has been Eff-Gee's Research Radio. I'm Kore.
+
+Cohost: And I'm Charon. See you next time.

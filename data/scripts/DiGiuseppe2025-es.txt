@@ -1,0 +1,117 @@
+Host: Welcome to Eff-Gee's Research Radio, the show where we take a deep dive into new research on computational social science, social media and AI. I'm Kore.
+
+Cohost: And I'm Charon. Kore, quick test. In a few sentences, and without looking it up, can you explain how interest rates go up or down in the US economy?
+
+Host: Oh no. Something something, the Federal Reserve, something inflation?
+
+Cohost: On a scale of zero to ten, how knowledgeable was that?
+
+Host: I'd like to say four. But I have no idea what a four means.
+
+Cohost: And that's the problem at the heart of today's paper. It's called "Scaling open-ended survey responses using LLM-paired comparisons," by Matthew DiGiuseppe of Leiden University and Michael Flynn of Kansas State University, and it's forthcoming at Public Opinion Quarterly.
+
+Host: So let's set the scene. Survey researchers love closed-ended questions, the multiple choice kind, because they're cheap to collect and easy to analyze. But they limit what people can tell you. Open-ended questions give you richer answers, and then somebody has to read and code all of them.
+
+Cohost: Which is slow and expensive. So the tempting move now is to hand the pile to a large language model and say, "Score each of these from zero to ten."
+
+Host: And DiGiuseppe and Flynn see several problems with that. The scores are unanchored, so nobody knows exactly what separates a six from a seven. The models are black boxes that may carry hidden biases. And you get a bare number, with no indication of how uncertain it is.
+
+Cohost: Their alternative is beautifully simple. Don't ask for a score. Show the model two answers and ask which one is more knowledgeable.
+
+Host: It's like an eye exam. "Better one, or better two?" Nobody asks you to rate the blurriness out of a hundred.
+
+Cohost: Right, and there's a nice argument for why that helps with bias. Say a model has a soft spot for flawless grammar. On a zero to ten scale, that could bump up every polished answer. In a head-to-head, the bias only matters if it's strong enough to flip the winner. Otherwise it washes out.
+
+Host: The authors build on earlier work here. Carlson and Montgomery made this case for human coders back in 2017. The catch was always cost, because you need so many comparisons.
+
+Cohost: So how many are we talking about?
+
+Host: They had about fourteen hundred responses from a survey on the Prolific platform, collected in August 2024. The question was the one you just ambushed me with. According to the authors, comparing every response with every other would take almost two million comparisons.
+
+Cohost: That's a lot of eye exams.
+
+Host: So instead, they paired each response with twenty others at random. That comes to roughly twenty-eight thousand comparisons. Then they gave those to six different models, from big ones like GPT-4o and the 405-billion-parameter Llama 3.1, down to small ones that ran on a laptop.
+
+Cohost: And then you have a giant pile of wins and losses. How does that become a score?
+
+Host: With something called a Bradley-Terry model. Think of a sports league where not every team plays every other team. You can still work out who's strong from who beat whom. Beating a strong opponent tells you more than beating a weak one.
+
+Cohost: And the Bayesian version they use is comfortable with that patchy schedule. It gives each respondent an estimated knowledge level, plus a range showing how sure we should be. They also show you can fit it with standard statistical software in R, rather than a specialized package that somebody has to keep maintaining.
+
+Host: Okay, so does it work? First check: are the models even coherent? If answer A beats B, and B beats C, then A should beat C.
+
+Cohost: And mostly it does. The consistency scores ran from about 96 to 99 out of 100, even for the small models. There were relatively few ties, too.
+
+Host: But coherent isn't the same as correct. You could be very consistently wrong.
+
+Cohost: I know people like that. So they brought in human judges. They took the twenty top-scoring respondents, checked that their answers really were expert-level, and invited them back to compare pairs themselves. That produced three hundred human-rated pairs.
+
+Host: And the measure of agreement was the F-one score, which balances precision and recall. One would be perfect. The large models, and the mid-sized Gemma 3 with 27 billion parameters, all came in above 0.8. The smaller models showed modest agreement, but clearly lagged.
+
+Cohost: That's an interesting wrinkle for a debate we've had here before. In our February 2026 episode, "LLMs: Are We Sacrificing Rigor for AI Magic?", we covered Balluff and colleagues, 2026, who argue that smaller models often match LLMs on text analysis at much lower cost. Here, going small did hurt.
+
+Host: Though we should be fair about the comparison. The small models in this study are still LLMs. Balluff and colleagues were talking about encoder-only transformers and support vector machines, which are different tools. So it hints at a limit to their argument, but it doesn't settle it.
+
+Cohost: And the mid-sized model is a nice middle ground. The authors ran it locally, on a higher-end laptop.
+
+Host: One thing I'd flag on that human benchmark, though. The judges were first picked using the LLM ratings. The authors did verify their answers, but you could worry that you're choosing referees the model already likes.
+
+Cohost: That's a fair concern. I'd love to see it repeated with independently recruited economists. But the authors do have another check. The same people also answered regular closed-ended questions about the Federal Reserve.
+
+Host: Right, and it lines up. People who said they had a fairly accurate idea of what the Fed does scored higher. People who couldn't identify who sets interest rates, who appoints the Fed chair, or who the chair is, scored significantly lower.
+
+Cohost: So now the main event. Pairwise comparisons versus just asking for a number.
+
+Host: They ran both. With pairwise comparisons, every pair of models correlated above 0.87. For GPT-4o and the big Llama, it was about 0.95. With zero to ten ratings, that same pair dropped to about 0.85.
+
+Cohost: And the weakest agreement among the ratings was down around 0.72, between GPT-4o and the smallest Llama. Under pairwise comparison, those two were at about 0.88.
+
+Host: Which complicates something we discussed in our January 2027 episode, "Ask an LLM, Average the Answers: Why Simple Beats Complex." That was Mens and colleagues, 2025, who report that you can position political texts accurately by asking LLMs for scores and averaging the responses.
+
+Cohost: So one paper says asking for a number works, and this one says the number shifts more depending on which model you ask. I don't think those flatly contradict each other. Accuracy after averaging and consistency between individual models are different tests. But it does make "just ask for a score" a harder default to defend.
+
+Host: There's also a quirk in how the models used the scale. Several of them only used a fraction of the available numbers, and the pattern didn't follow any obvious logic.
+
+Cohost: So you think you have an eleven-point scale, and really you have a model with a few favorite numbers.
+
+Host: Now, does any of this matter for the conclusions researchers draw? They tested that by using the knowledge scores to predict support for central bank independence, controlling for income and education.
+
+Cohost: And it does matter. The pairwise estimates produced effects about 75 percent the size of the ones from ratings, with noticeably wider confidence intervals.
+
+Host: Which sounds like bad news for their method. Smaller effect, less certainty.
+
+Cohost: It sounds that way, but the wider interval is the honest part. The uncertainty in measuring knowledge gets carried into the final analysis. A bare rating pretends that a six is exactly a six. The authors note this can be the difference between a significant and an insignificant result.
+
+Host: Although we don't know the true effect, so we can't say the smaller number is the right one. What we can say is that the choice of method changes the answer.
+
+Cohost: Okay, we have to talk about Alan Greenspan.
+
+Host: Yes! My favorite part. The authors suspected some respondents were using AI to write their answers. So when they recontacted those top twenty people, they asked the interest rate question again, and hid an extra instruction in the web page, in tiny transparent text. It said to mention Alan Greenspan.
+
+Cohost: A human wouldn't normally see it. But if you copy the question into a chatbot, the instruction goes along for the ride, and suddenly your answer features a former Fed chair.
+
+Host: Five of the twenty got caught. Those people were removed, leaving fifteen judges.
+
+Cohost: Now, that's a quarter of the top scorers, not a quarter of everyone. You'd expect AI-written answers to float to the top of a knowledge ranking. So please don't quote it as the rate for surveys in general.
+
+Host: Still, it brings to mind Hillygus and colleagues, 2026, from our December 2026 episode, "AI Won't Kill Surveys, But Transparency Might Save Them." They argue that generative AI touches every stage of the survey process. Here you see two of those sides in a single study: LLMs scaling the answers, while some respondents use AI to write them.
+
+Cohost: AI grading AI's homework. And if you're measuring what people know, that's a real threat to the thing you're trying to measure.
+
+Host: The authors are upfront about other limits, too. This is mostly one topic, and one where the models have solid background knowledge. They also tried a fuzzier concept, how uncertain people sounded about the debt ceiling, and the models agreed with each other less.
+
+Cohost: Though pairwise still beat the numerical ratings on consistency there. Their advice is that this works best when you're after one clear, easily inferred dimension, and that you should validate against good human benchmarks and check more than one model.
+
+Host: They also point to ways to stretch it. You could pull several dimensions from the same text, or cut costs by focusing comparisons on answers that are close together, where the ranking is hardest to call.
+
+Cohost: So, takeaways. For me, the first is that how you ask a model matters as much as which model you ask. "Which of these two is better?" is a more stable question than "What score is this?"
+
+Host: My second is to keep the uncertainty. If a measurement is fuzzy, your analysis should know that. And a third: if you run online surveys with open-ended questions, plan for AI-written answers from the start.
+
+Cohost: And a fourth, never ask your co-host about monetary policy live on air.
+
+Host: I would still win against at least one of those fourteen hundred people. Pairwise.
+
+Cohost: We'd need about twenty comparisons to be sure.
+
+Host: That's all for this episode of Eff-Gee's Research Radio. If you want to read the full paper by Matthew DiGiuseppe and Michael Flynn, you'll find the complete reference in the episode description. And if you enjoyed the show, please subscribe on Spotify and Apple Podcasts. Thanks for listening, and we'll see you next time.

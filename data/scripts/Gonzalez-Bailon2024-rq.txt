@@ -1,0 +1,117 @@
+Host: Welcome to Eff-Gee's Research Radio, the show where we take a deep dive into research on social media, misinformation, and the platforms that shape what we see. I'm Kore.
+
+Cohost: And I'm Charon. Today we're going back to Facebook in the second half of 2020: a pandemic, a bitter presidential election, and a lot of anxiety about what was spreading online.
+
+Host: The paper is "The Diffusion and Reach of (Mis)Information on Facebook During the U.S. 2020 Election." It was published in Sociological Science in December 2024 by Sandra González-Bailón, David Lazer, Pablo Barberá, and a large team of colleagues.
+
+Cohost: Some of those colleagues work at Meta, which is worth saying up front. This came out of a collaboration between the company and outside academics. That's how they got the data, and it's also context listeners should have.
+
+Host: And the data is remarkable. The researchers looked at every post by U.S.-based adult accounts that was re-shared at least once between July 1st, 2020 and February 1st, 2021. That's about one billion posts, including text, links, images, and videos.
+
+Cohost: What really sets it apart for me is that they could see views. Most people on social media are lurkers. They scroll, they look, and they never hit share. If you only count shares, you miss most of the audience.
+
+Host: Right. So let's explain the central idea, the diffusion tree. Picture an original post as the root. Every time someone clicks re-share, a new branch grows.
+
+Cohost: And the shape tells you how something spread. If a celebrity posts and thousands of followers share it directly, you get a wide, shallow tree. That's broadcasting. If I share something, then a friend shares it from me, then their friend shares it from them, you get a narrow, deep tree.
+
+Host: More like a rumor passing down a line of people.
+
+Cohost: Exactly. And Facebook's design matters here. A Page can have unlimited followers, but a user is capped at five thousand friends. In this data, the average Page had almost eighteen thousand followers, while the average U.S. adult user had just under five hundred friends.
+
+Host: One limitation to flag. For privacy reasons, the team only had detailed tree data for posts shared at least a hundred times. That's 12.1 million posts, only 1.2 percent of the total.
+
+Cohost: But that sliver collected more than half of all the views, 54.5 percent. And they ran aggregated checks on the smaller trees, where the main patterns held up.
+
+Host: So, what did they find? First, going viral is rare. Even among those large trees, most activated a relatively small number of people close to the original source.
+
+Cohost: Which is a nice corrective. We talk about virality as though it's the normal state of the internet. It's the exception.
+
+Host: Then there's misinformation, which they defined as content rated false by Meta's third-party fact-checkers. That gave them around 114,000 large trees. And users started 89 percent of them.
+
+Cohost: Not Pages, not Groups. Individual people posting.
+
+Host: And those trees had a distinct shape. When the researchers compared trees of exactly the same size, the misinformation trees were deeper on average, and they grew more slowly.
+
+Cohost: That's going to surprise people. There's a very famous 2018 study of Twitter by Vosoughi, Roy, and Aral that is often summed up as "falsehood travels faster than the truth." On Facebook in 2020, this team finds the reverse on speed.
+
+Host: How do you reconcile the two?
+
+Cohost: The authors' argument is that there's nothing intrinsic to misinformation that makes it spread in one particular way. It can only move through the channels a platform provides. Different platform, different rules, different pattern. They also point out that the earlier Twitter work had to infer the structure of the trees, while here they could follow actual clicks on the re-share button.
+
+Host: That person-to-person route echoes something we've heard before. In our December 2026 episode, "The Unlikely Targets: How Foreign Influence Actually Spreads on Twitter," we covered Kokavka and colleagues, 2026. They found that voters received foreign influence content primarily through peers, not through politicians, media, or journalists.
+
+Cohost: So that's a parallel pattern, on a different platform and with a different kind of content. What today's paper adds is the structure of those chains, plus a possible explanation for why peers mattered so much.
+
+Host: Which is the enforcement gap. Walk us through it.
+
+Cohost: Facebook had a "repeat offender" policy. If a Page got two misinformation strikes in ninety days, or a Group got three, its later posts were shown to fewer people. That makes sense if you're worried about the big megaphones.
+
+Host: But the megaphones weren't where most of the false posts were starting.
+
+Cohost: Right. The researchers built their own approximation of that approach, labeling sources as untrustworthy if they'd repeatedly posted false content. Of those 114,000 false trees, only about 16,000 also carried the untrustworthy label. So if you only watch the known repeat offenders, a lot goes straight past you.
+
+Host: It's like putting cameras on the highway while everyone takes the side streets.
+
+Cohost: And to be fair, there's a more generous reading too. The authors suggest that user dominance may reflect a deterrent effect. Maybe Pages and Groups were posting less misinformation because the policy was working on them.
+
+Host: So the policy could have succeeded at its target and still left a gap. That's a useful nuance. And what about the people doing the sharing?
+
+Cohost: It's very concentrated. Using a separate panel of recruited participants, they estimate that about one percent of users account for most misinformation re-shares. And larger misinformation trees were associated with older users, who also tended to be more conservative.
+
+Host: But a tiny group of sharers doesn't mean a tiny audience. Millions of other people were exposed through those chains.
+
+Cohost: And that amplification theme connects to our April 2026 episode, "Deceptive Networks: Millions Reached, Who's Amplifying?" That was on Appel and colleagues, 2026, who looked at deceptive online networks around this same election. They found that accounts unaffiliated with the networks were critical in extending reach by resharing the content.
+
+Host: So in both cases, looking only at the obvious organized sources would miss a central part of the story. Ordinary re-sharing matters.
+
+Cohost: We shouldn't let Pages off the hook, though. Per post, they still had far more reach. For misinformation specifically, 10.6 percent of large Page posts hit a hundred thousand views, compared with 2.7 percent of user posts.
+
+Host: So users supplied most of the false posts, but when a Page did post one, it tended to travel to more eyeballs.
+
+Cohost: Exactly. Volume on one side, reach per post on the other.
+
+Host: Now for the part that reads almost like a thriller: the timeline. Around the election, Facebook rolled out emergency interventions known as "break the glass" measures. One was even called the "virality circuit breaker."
+
+Cohost: Great name. The researchers used public sources to reconstruct when these were switched on and off, because the academic authors asked Meta for more detail and didn't receive it.
+
+Host: That's quite a thing to read in a paper with Meta co-authors.
+
+Cohost: It really is, and I'm glad they put it in print.
+
+Host: So here's what they saw. From July to the start of December, the number of large trees overall fell by about 30 percent. For political content, about 70 percent. For misinformation, about 90 percent.
+
+Cohost: And views of large misinformation trees went from around fifty million a day at the start of the period to almost nothing just before Election Day. That's in the middle of one of the most hotly contested elections in U.S. history, when you'd expect interest in politics to be climbing.
+
+Host: Then the day after the election, views spike. They fall again through late November, and then they rise once more as the emergency measures are rolled back.
+
+Cohost: It's a striking pattern, but I want to be careful. This is descriptive, not an experiment. The decline started well before the first high-intensity period, which they date from October 9th. The authors say the data hint at other, undocumented changes at Facebook.
+
+Host: They have a wonderfully dark analogy for this. Would Mr. Smith be alive today if he hadn't been pushed off the skyscraper? You can't randomly push a hundred people off skyscrapers to find out, but you can still reason about what probably happened.
+
+Cohost: "Luckily," as they add. And their reasoning is that supply and demand for political content should have been rising, so a collapse points toward the platform's own actions. That's plausible, but it isn't proof.
+
+Host: Let's say moderation did cause much of that drop. Is that a clear win?
+
+Cohost: It's a win on exposure. Whether it changes minds is a separate question. In our August 2026 episode, "The Misinformation Paradox: Rare Exposure, Zero Impact," we discussed Bergeron-Boutin and colleagues, 2026. They studied Facebook and Instagram in 2020, and an intervention that cut feed exposure to untrustworthy sources by about 70 percent had no measurable effect on attitudes or beliefs.
+
+Host: So that complicates things. Platforms may be able to turn the volume down dramatically, but a drop in reach isn't automatically a change in what people believe.
+
+Cohost: And today's paper doesn't claim otherwise. It measures spread and views, not persuasion.
+
+Host: Any other cautions?
+
+Cohost: The fact-checking label is a big one. Around 12 million of the large trees were never rated at all, so misinformation is probably undercounted. Also, politicians' own claims on their own Pages weren't eligible for fact-checking under Meta's policies. And re-shares only count if someone clicked the button. Copy and paste is invisible.
+
+Host: Good points. Let's leave everyone with some takeaways. First, how misinformation spreads isn't a law of nature. It depends on a platform's design and its rules.
+
+Cohost: Second, enforcement creates its own geography. Focus on Pages and Groups, and the user-to-user pathways can stay open.
+
+Host: Third, a very small, committed minority can have an outsized influence, reaching millions through long chains of sharing.
+
+Cohost: And fourth, platforms seem to have real power over information flows. When they use it, we need enough transparency to tell what they did and whether it worked. Even researchers inside this partnership couldn't get the full picture.
+
+Host: That's a question that reaches well beyond 2020. Charon, thank you, as always.
+
+Cohost: Always a pleasure, Kore.
+
+Host: And thank you all for listening to Eff-Gee's Research Radio. If you'd like to read the full paper, you'll find the complete reference in the episode description. And if you enjoyed the show, please subscribe on Spotify and Apple Podcasts so you never miss an episode. Until next time, stay curious.

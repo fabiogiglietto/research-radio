@@ -1,0 +1,119 @@
+Host: Welcome to Eff-Gee's Research Radio, the show where we take a deep dive into new research on platforms, politics and digital life. I'm Kore.
+
+Cohost: And I'm Charon. Today we start with a thought experiment. Take one news article. Someone posts the link on Facebook, and someone else posts the same link on Telegram. Same headline, same facts, same page. How different are the words people wrap around it?
+
+Host: That's the puzzle behind today's paper, "Platform Polarization: Do Alternative Platforms Drive Discursive Polarization?" It's by Jakob Bæk Kristensen of Roskilde University in Denmark, and it was published in 2025 in the journal Comunicazione Politica.
+
+Cohost: And "discursive polarization" is the key term. This isn't a survey of what people privately believe. It's about how they talk.
+
+Host: Right. Kristensen borrows the concept from Brüggemann and Meyer. The idea is that groups can frame an issue so differently that they end up talking past each other. He looks at three versions. Ideological polarization is about political beliefs, policy and partisanship. Affective polarization is "us versus them," where you favor your own group and denigrate the other.
+
+Cohost: And the third is factual belief polarization, where people contest whether the facts are valid at all. That often comes with conspiratorial thinking, or a rejection of institutions as sources of knowledge.
+
+Host: So why expect platforms to matter? Kristensen's argument is that alternative platforms tend to combine high anonymity with low content moderation. That may attract people whose views are filtered out or marginalized on mainstream sites.
+
+Cohost: Which platforms are we talking about?
+
+Host: On the alternative side, Telegram, Gab, Vkontakte and 4chan. On the mainstream side, Facebook, Twitter, now X, and Reddit. The setting is Germany, from 2019 to 2022, so we get a window before the pandemic and a long stretch during it.
+
+Cohost: What I like is the use of the link as an anchor. If you just compare Telegram with Facebook, you might only learn that people discuss different topics. Hold the link constant, and you get much closer to comparing the framing itself.
+
+Host: It also picks up a thread from an earlier episode, "When Right-Wing Media Pick Their Platforms," from October 2026. There we covered Lukito and colleagues, 2026, who showed right-leaning outlets adapting their content to different platforms.
+
+Cohost: So that was outlets tailoring the packaging. Here, the comparison moves to the posts surrounding a shared link, and the same URL can be discussed in polarized ways depending on where it lands.
+
+Host: Now, the scale. Kristensen identified about 138,000 public accounts that had shared German alternative news at least once, then collected their posts. That came to roughly 50 million.
+
+Cohost: Worth flagging that this isn't a sample of ordinary Germans. These are accounts with at least some connection to alternative news.
+
+Host: Good point. From there, he sampled 20,000 links that had appeared on at least three platforms, which gave him around 1.3 million posts. Then a language model, a fine-tuned version of GPT-4o-mini, was shown two posts sharing the same link and asked whether one was significantly more polarizing than the other, and if so, in which way.
+
+Cohost: So it never has to score a post on some abstract scale from one to ten. It just compares A with B.
+
+Host: Exactly. The inspiration is work by Daniel Kahneman and colleagues, suggesting that people's direct comparisons are less biased than numerical ratings or categories. Kristensen applies that logic to a language model, across about 2.5 million pairs.
+
+Cohost: Though he admits that approach hasn't been explored much with language models. So how well did it hold up?
+
+Host: Repeated machine runs agreed strongly, with a Krippendorff's alpha of 0.91. That's a standard measure of agreement, where one is perfect. Between the machine and a human annotator, it was 0.80.
+
+Cohost: Respectable, but that human check covered only 400 pairs, and the author himself says it casts some doubt on how far the classification generalizes. There's also a deeper question. In February 2026 we did an episode called "LLMs: Are We Sacrificing Rigor for AI Magic?", on Balluff and colleagues, 2026.
+
+Host: They warned that these models are corporate products, subject to opaque updates and guardrails, and that this undermines reproducibility.
+
+Cohost: And this paper's measurements rest on exactly that kind of tool. So a high agreement score tells us the model was consistent when it was tested. It doesn't tell us whether someone could rerun the study later and get the same picture. That's a specific reason to ask how stable these numbers are.
+
+Host: Let's keep that in mind as we get to the results. And the first one may surprise people. The most common outcome, on every platform, was no significant polarization.
+
+Cohost: That deserves a pause. Even on the alternative platforms, most comparisons didn't turn up a meaningful difference.
+
+Host: But when differences did appear, there was a pattern. Affective and factual belief polarization were mostly driven by alternative platforms. The alternative post was more often the polarizing one.
+
+Cohost: And ideological polarization?
+
+Host: That broke the pattern. It was slightly more prevalent on mainstream platforms. Kristensen suggests this might be because people there refer more to established political institutions and policies.
+
+Cohost: That makes intuitive sense. Arguing about a tax policy is ideological. Arguing about whether the government is secretly lying about everything is another kind of divide.
+
+Host: The alternative platforms weren't interchangeable, either. Gab and Vkontakte leaned toward affective polarization, while Telegram and Vkontakte were more associated with factual belief polarization.
+
+Cohost: And 4chan, which has quite a reputation, drove less polarization than the other alternatives.
+
+Host: Probably because it isn't commonly used for sharing news and links. So that's partly about what this method can see.
+
+Cohost: Right, "less polarizing in link-sharing posts" is not the same as "a calm and measured place."
+
+Host: Definitely not! Now, the timeline. In April 2020, as Germany went into lockdown, factual belief polarization driven by alternative platforms spiked sharply.
+
+Cohost: And did it come back down?
+
+Host: No, the paper reports no subsequent decrease within the study period. Comparisons among mainstream posts showed only a slight rise. Kristensen reads this as a sign that polarizing discourse can become entrenched after a major event and start to influence a platform's general norms.
+
+Cohost: While the other two types stayed fairly stable?
+
+Host: Relatively, yes, apart from a spike in ideological polarization around Russia's full-scale invasion of Ukraine.
+
+Cohost: Then there's the finding I found most interesting, about sources. I'd have guessed the main engine was people on Telegram posting a mainstream article and saying, "Look at these lies."
+
+Host: Kristensen expected the type of source to make little difference. But that hypothesis was rejected. When the link went to problematic content, meaning things like hyper-partisan or disinformation sites, the alternative post was the more polarizing one on factual beliefs about 18.5 percent of the time. For mainstream news, it was about 7 percent.
+
+Cohost: So a factual divide is less about debunking the mainstream, and more about embracing a source that already tells your story.
+
+Host: Alignment rather than dismissal. The link works as supporting evidence.
+
+Cohost: With a wrinkle, though. For affective polarization, the pattern flips. Mainstream and alternative news links were more likely to produce it than problematic content. So mainstream articles can still set off the "us versus them" talk.
+
+Host: Now to engagement. If polarizing posts were what drew people to these platforms, you'd expect them to rack up likes, comments and shares.
+
+Cohost: The classic "outrage sells" theory.
+
+Host: And the support is thin. Factual belief polarization driven by alternative platforms did predict higher engagement, but only weakly. Affective polarization within mainstream platforms had an equally strong effect. And the strongest single predictor was linking to mainstream media.
+
+Cohost: I love that. Among accounts chosen because they shared alternative news, the mainstream link is still the best predictor of engagement.
+
+Host: So what does it all add up to? Kristensen connects the findings to destructive polarization, the kind that could lead to a breakdown in communication. He says the results reinforce concerns that alternative platforms may fuel it, but whether it becomes excessive remains an open question.
+
+Cohost: I'd push on that "breakdown" idea. In our January 2027 episode, "Beyond the Noise: Why Real Polarization Lives in Connections, Not Posts," we discussed Esau, 2025, who argues the field should move from the quality of individual communication acts to the quality of connections, especially reciprocal exchanges between two people.
+
+Host: And this study compares posts that share a link. The two authors may never have interacted.
+
+Cohost: Exactly. So it can show that the framing diverges. Whether people have stopped listening to each other is a separate question, and that complicates the leap to destructive polarization.
+
+Host: The author adds cautions of his own. Telegram dominates the data, although Vkontakte, and to some degree Gab, showed similar dynamics. And he's explicit that this isn't a causal claim. Platform features and more extreme user bases are tangled up together.
+
+Cohost: So we can't say Telegram turns people into conspiracy theorists. We can say that when the same information circulates in both places, certain kinds of polarizing talk show up more often on the alternative side.
+
+Host: Let's leave listeners with some takeaways. First, the type of polarization matters. Alternative platforms stood out for hostility between groups and disputes over facts, but not for ideological division.
+
+Cohost: Second, crises can leave a mark. The jump in factual belief polarization at the start of the pandemic didn't simply fade. If you work in public communication, the early weeks of a crisis deserve serious attention.
+
+Host: Third, look at what people embrace, as well as what they reject. Alignment with problematic sources was a stronger driver of factual division than attacks on mainstream news.
+
+Cohost: And fourth, keep it in proportion. Most comparisons showed no significant polarization, and polarization did little to explain what became popular.
+
+Host: So next time you see a link you recognize, look at the words around it. The article may be the same, but the conversation might not be.
+
+Cohost: And maybe ask yourself how it's being introduced somewhere else.
+
+Host: That's it for this episode of Eff-Gee's Research Radio. If you want to read the full paper, you'll find the complete reference in the episode description. And if you enjoyed the show, please subscribe on Spotify and Apple Podcasts. I'm Kore.
+
+Cohost: And I'm Charon. Thanks for listening, and see you next time.

@@ -1,0 +1,111 @@
+Host: Welcome to Eff-Gee's Research Radio, the show where we dig into recent research on social media, politics, misinformation and AI. I'm Kore.
+
+Cohost: And I'm Charon. Today we're looking at two words that have done an enormous amount of political work over the past decade: "fake news."
+
+Host: The paper is called "Fake news as a rhetorical weapon: Strategic delegitimization and selective amplification in Italian newspapers." It's by Lorenzo Mosca at the University of Parma and Fred Paxton at the University of Glasgow, published in 2026 in the European Journal of Communication.
+
+Cohost: And they aren't asking whether particular stories are true or false. They're asking who accuses whom of spreading fake news, and which of those accusations end up in the newspaper.
+
+Host: Right. Mosca and Paxton see the accusation itself as a political move. In an ordinary argument, I say you're wrong. When I call something you said fake news, I'm saying you lie.
+
+Cohost: Which is a much bigger claim. If you're wrong, we can debate it. If you're a liar, why should anyone listen to you at all?
+
+Host: The authors call that epistemic delegitimization. In plain terms, it's attacking someone's standing as a credible participant in public debate. They connect it to research on negative campaigning, where politicians gain by attacking opponents rather than promoting their own ideas.
+
+Cohost: Then they add the media. Their framework is the Strategic Delegitimization and Selective Amplification model, and it's a triangle. You have an accuser, a target, and a news outlet that decides whether the accusation gets coverage.
+
+Host: Regular listeners may hear an echo there. In our March 2026 episode, "Weaponizing Fake News: Truth Lost in Partisan Warfare," we covered Yoo and colleagues, 2026. They found that both left- and right-leaning alternative outlets in the U.S. use the term mainly as a label to delegitimize opponents, rather than to describe factual falsehood.
+
+Cohost: So this paper takes that idea to Italian newspapers, and makes the outlet one corner of a three-way interaction.
+
+Host: And why Italy? Its newspapers have a long history of ties to parties and ideological traditions, which scholars call political parallelism. But the old party press has disappeared, and trust in institutions has fallen. So the puzzle is whether those alignments still shape coverage when the formal ties are gone.
+
+Cohost: Plus, Italy has several major populist parties, so you can compare them with their rivals.
+
+Host: Let's talk about how they did it. They chose five daily papers: La Repubblica on the centre-left, the more centrist Corriere della Sera, il Giornale on the centre-right, il Fatto Quotidiano, which they describe as left-populist, and il Manifesto on the far left.
+
+Cohost: The period runs from January 2020 to December 2024, so it covers the pandemic, the Russian invasion of Ukraine, and renewed fights over migration.
+
+Host: They searched for the English phrase "fake news" and the Italian "notizia falsa," alongside major parties or leaders. That gave them 2,778 articles. Then they used GPT-4 to identify who was accusing and who was being accused.
+
+Cohost: With no labelled training examples, which is what "zero-shot" means. And they checked it. The authors hand-coded a five percent sample, and the model agreed with them 75 percent of the time.
+
+Host: How do you feel about that number?
+
+Cohost: Mixed. They cite benchmarks that treat it as acceptable, and they assigned party affiliations by hand. But it still means one in four of the checked cases didn't match. I'd trust the big patterns more than the small differences.
+
+Host: That's a sensible way to listen to the rest of this. After dropping generic mentions of fake news, they were left with 1,082 coded observations.
+
+Cohost: So, the first big question. Do populists throw this accusation around more than everyone else?
+
+Host: That was the authors' first hypothesis, and it wasn't supported. Populist parties made 50.9 percent of the accusations, which is statistically indistinguishable from an even split.
+
+Cohost: That surprised me. The stereotype is the populist leader shouting "fake news" at every critic. In this dataset, non-populists are reported doing it just about as often.
+
+Host: The difference shows up on the receiving end. Populist parties were 69.9 percent of the accused. That's a strong, statistically significant result.
+
+Cohost: But "populist" is covering a lot of ground here. The paper counts four parties as populist: the Lega, Fratelli d'Italia, Forza Italia and the Five Star Movement. The lopsided pattern comes from the first two, especially the Lega. Five Star and Forza Italia don't show the same imbalance.
+
+Host: The authors give an example from La Repubblica in June 2023. Angelo Bonelli, of the left-green alliance, accuses the right led by Giorgia Meloni and Matteo Salvini of using fake news to create disinformation about the ecological transition. He calls them "entrepreneurs of fear."
+
+Cohost: Great line. Also a perfect example of an attack on credibility. But I want to be careful, because it's tempting to hear "70 percent of the accused" and conclude that populists are the ones spreading the falsehoods.
+
+Host: And the study can't tell us that. It never checks whether the accusations are accurate.
+
+Cohost: There's a useful complication from our June 2026 episode, "Who's Really Spreading Misinformation? It's Not Who You Think." That was Törnberg and colleagues, 2026, who found that populism alone does not explain the spread of misinformation by political elites. So being accused isn't evidence of being the source.
+
+Host: Mosca and Paxton leave that open too. They say future work should look at context, to separate accusations that brand someone as illegitimate from those that simply respond to demonstrably false claims.
+
+Cohost: Which matters a lot. Sometimes "that's false" is a smear, and sometimes it's just a correction.
+
+Host: Next question: does ideological distance matter? Do parties aim this at their furthest opponents?
+
+Cohost: Descriptively, yes. More than 80 percent of the accuser and target pairings cross the left-right divide.
+
+Host: Then they ran a more formal test, using expert ratings of where each party sits from left to right. For each extra point of distance between two parties, the expected number of accusations rose by about ten percent.
+
+Cohost: But that result wasn't statistically significant. The p-value was 0.11, and there were only 41 distinct party pairs to work with. The authors call the evidence suggestive, not conclusive, and I think that's the right word.
+
+Host: Now for the part I found most interesting, the newspapers. The authors expected two kinds of bias. Papers would give more space to accusations made by parties they're close to, and more space to accusations against parties they're distant from.
+
+Cohost: And only the second one really holds up.
+
+Host: Take il Manifesto, on the far left. Its closest party, the left-green alliance, made just 10 percent of the accusations it reported. But parties distant from the paper were 77.8 percent of the accused.
+
+Cohost: At La Repubblica, the closest party, the Democratic Party, made 27.9 percent of the accusations. The parties it was expected to be tough on were 84.4 percent of the targets.
+
+Host: Corriere della Sera was milder, at 56.2 percent, and il Fatto Quotidiano came in at 59.4. So in four of the five papers, most of the accused were parties the paper was expected to be distant from.
+
+Cohost: It pairs nicely with something from the audience side. In June 2026 we did an episode called "Why Both Sides Think Misinformation Is Out to Get Them," on Erkel and colleagues, 2026. They found that citizens systematically see their preferred party as more targeted by misinformation than the party they dislike.
+
+Host: So there, partisanship colours how citizens judge who's being targeted. Here, there's a parallel selectivity on the supply side, in which accusations newspapers emphasize.
+
+Cohost: I do have one reservation about those percentages, though. The list of "distant" parties is different for each paper. For La Repubblica, it's the same four populist parties that make up about 70 percent of the accused overall. So 84 percent is above the baseline, but you shouldn't compare it to zero, or even to fifty.
+
+Host: That's a good point. The authors do compare papers with a pooled baseline in their supplementary material, so that's the place to look if you want to judge how far each outlet really departs from the pack.
+
+Cohost: And then there's the odd one out, il Giornale.
+
+Host: The right-leaning paper. You might expect it to go hard on the left, but its expected targets were only 40 percent of the accused, and its expected allies were 41.3 percent of the accusers. It's fairly balanced on both sides.
+
+Cohost: The authors suggest that, as an outlet whose own credibility is often contested, it may have little incentive to make credibility the main battleground. They offer that as a plausible explanation, not something they tested.
+
+Host: So what does it all add up to? Their argument is that media partisanship now works less by championing friends and more by marking opponents as unreliable. They call it negative epistemic gatekeeping.
+
+Cohost: And it doesn't require an editor plotting in a back room. They discuss an Italian term, "dichiarazia," for journalism driven by politicians' statements. If you print every punchy quote with minimal filtering, you can spread the accusation without ever endorsing it.
+
+Host: That one should give any journalist pause. "We only reported what they said" can still shape who looks trustworthy.
+
+Cohost: There are limits to keep in mind. This is five newspapers in one country, and it captures accusations that were reported, not every accusation made. The search also left out related words like "disinformazione" and "bufala," meaning hoax.
+
+Host: And the authors note they didn't examine whether a party was in government or opposition, which could well matter. They'd also like to see the model tested in election campaigns and in countries where media and parties are less closely aligned.
+
+Cohost: So, takeaways. First, when you hear "fake news," ask what the phrase is doing. Is someone correcting a specific claim, or trying to disqualify a person?
+
+Host: Second, being accused often isn't the same as being guilty. In this study, populist parties were the most frequent targets, but they weren't significantly more likely to be the accusers, and the paper doesn't judge who was telling the truth.
+
+Cohost: And third, look for bias in who gets put in the dock. A newspaper may not cheer for its own side at all. The slant can be in whose credibility keeps getting questioned.
+
+Host: That's a good habit for reading any news. If you'd like to read the full paper by Lorenzo Mosca and Fred Paxton, you'll find the complete reference in the episode description. And if you enjoyed the conversation, please subscribe on Spotify and Apple Podcasts. I'm Kore.
+
+Cohost: And I'm Charon. Thanks for listening to Eff-Gee's Research Radio. See you next time.
