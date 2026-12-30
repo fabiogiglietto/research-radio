@@ -4916,6 +4916,22 @@
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
       "apple_url": "",
       "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Gillespie2026-bw",
+      "title": "FG's Research Radio: Who Is \"We\" in an AI Society?",
+      "description": "AI-generated podcast discussion.\n\nReference:\nGillespie, T. (2026). This is not an AI society. https://doi.org/10.1177/29768640261516920",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Gillespie2026-bw.mp3",
+      "audio_size": 9754747,
+      "duration": 713,
+      "pub_date": "2027-01-29T08:16:59.853831+00:00",
+      "authors": [
+        "Tarleton Gillespie"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
     }
   ]
 }

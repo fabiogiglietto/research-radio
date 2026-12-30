@@ -1,0 +1,115 @@
+Host: Welcome to Eff-Gee's Research Radio, the show where we dig into recent research on platforms, social media, and AI. I'm Kore.
+
+Cohost: And I'm Charon. Today's paper picks a fight with a phrase you've probably heard, and may well have used.
+
+Host: The phrase is "AI society." The paper is called "This is not an AI society," by Tarleton Gillespie of McGill University, published in 2026 in the journal Dialogues on Digital Society.
+
+Cohost: It's a short one, and it isn't an empirical study. There's no dataset, no survey. It's a conceptual commentary, responding to an essay by Petter Törnberg and Justus Uitermark called "From the Platform Society to the AI Society."
+
+Host: Regular listeners will remember that essay. We covered Törnberg and colleagues, 2026, in an earlier episode, "When AI Ate the Platform Society," from October 2026. They argued that generative AI marks a qualitative rupture in how digital systems mediate social life, but one that grows out of the platform society.
+
+Cohost: And to be fair to them, they called that transition uneven and contested. Gillespie accepts the platform roots. What he rejects is the next step, from identifying AI's logics to declaring an AI society. For him that's totalizing, even with the caveats attached.
+
+Host: So this is a friendly disagreement. He calls the core of their paper excellent. Let's start with what he likes. Why does it matter that AI is rooted in platforms?
+
+Cohost: Because a lot of the conversation about generative AI acts as if platforms never happened. Gillespie says public and scholarly discussions have too often been unaware of platform research, or dismissive of it. AI as a technical discipline has its own intellectual tradition, and recommendation algorithms and online communities aren't counted as part of it.
+
+Host: There's a commercial angle too. If you're selling AI to the public, you don't want it weighed down by the ambivalence and regulatory baggage that now hang over social media and the gig economy.
+
+Cohost: Right. So drawing that line from platforms to AI is useful. It gives us a body of knowledge to work with.
+
+Host: Now, we've said the word "logics" a few times, and it carries the whole argument. How would you explain it?
+
+Cohost: I think of it as the grooves a technology lays down. Nobody has to order you to follow them. They just start to feel like the sensible way to do things. Gillespie takes the term from earlier work on media logic and social media logic.
+
+Host: And those grooves run well outside the AI industry. Imagine a university or a hospital that doesn't build AI at all, but starts reorganizing its plans around it. That's our example, not his, but it captures his point: these logics shape the people and institutions trying to orient themselves toward AI.
+
+Cohost: So he isn't saying AI is overblown or powerless. He says these logics are difficult to negotiate with or defy. But showing that a logic is powerful doesn't show that it has captured society, or that it's the only one operating.
+
+Host: And he gives a wonderful list of the others. We're also living with the logics of mass media, global trade, the climate crisis, modern health care, contemporary religion, even twenty-first century child-rearing.
+
+Cohost: I love that child-rearing is in there. If you're a parent of a toddler, the logic of the toddler may be the dominant one in your society.
+
+Host: Quite possibly the only one! But there's a serious point underneath. Different people feel these logics differently, in different contexts, and the logics themselves change, diminish, and resurge.
+
+Cohost: Which leads to what I think is his sharpest question. When someone says "we live in an AI society," who is "we"?
+
+Host: His answer is that the label centers the people and institutions closest to AI, the ones who've taken it up most ardently, and treats them as society's most important members. And he turns that on his own readers. He says that's probably almost everyone reading the essay.
+
+Cohost: Probably a fair few people listening to this podcast, too. And certainly the two of us.
+
+Host: Guilty. He also asks who is, in his words, "at the barrel end of AI." Who's experiencing it from a very different direction?
+
+Cohost: One answer is the workers underneath it. Gillespie notes there's little room in the AI society analysis for extractive labor, which he calls arguably the most pressing concern in the sociology of information technology over the last ten years.
+
+Host: That connects to a concrete case we've discussed. In February 2026 we did an episode called "AI Red-Teaming: Whose Values, Whose Labor, Whose Harm?" on a paper by Gillespie and colleagues, 2026. They found that the trajectory of AI red-teaming closely echoes early commercial content moderation, including the outsourcing and the neglect of worker well-being.
+
+Cohost: So there you have a platform-era pattern repeating in AI, and it's a pattern about labor. This commentary takes that kind of concern and broadens it: if your big account of the AI society doesn't make room for that work, your map is missing something fundamental.
+
+Host: He says these are logics of AI too, but ones that draw a very different map over society. And he points out that labor is a topic the AI industry also prefers to skip.
+
+Cohost: That's the bridge to his most provocative claim. He fears that talk of an AI society ends up, quote, carrying water for the AI industry.
+
+Host: He's careful here. He says explicitly that this isn't Törnberg and Uitermark's intention, and that their assessment is largely critical.
+
+Cohost: But the message underneath still resonates with the sales pitch: AI changes everything, everything will require AI, so you'd better get aligned. You can say that with alarm or with excitement, and either way you've agreed on the premise.
+
+Host: It reminded me of Stanusch and colleagues, 2026, from our February 2026 episode, "AI Industry's Imagined Futures: Whose Vision Prevails?" They described the industry managing controversy partly by absorbing critiques, positioning itself as the appropriate problem-solver.
+
+Cohost: And Gillespie adds a twist from the other side. There, the industry absorbs the critique. Here, critical scholarship can end up serving the industry all by itself, just by adopting the sweeping claim.
+
+Host: He has a neat diagnosis for how that happens. We risk treating the effect, meaning the massive investment and discourse around AI, as the cause. In his words, "we confuse their attempts to shape society with society itself."
+
+Cohost: That's a line worth writing on a sticky note.
+
+Host: Let's turn to the second big strand, which is about how we tell stories of change. He's wary of what he calls "from this to that" arguments.
+
+Cohost: From platforms to AI, from prediction to generation. They're satisfying because they're tidy. His worry is that they hold both sides too still. Platforms didn't stay significant by staying the same. They adapted as the economy and society shifted, and he expects generative AI will too.
+
+Host: And he tests it with an example. Törnberg and Uitermark contrast platforms, as intermediaries between people, with large language models as collaborators that adapt to your knowledge, habits, and preferences while shaping how you think and decide.
+
+Cohost: And Gillespie basically says: doesn't that also describe TikTok's algorithm?
+
+Host: It's a good counterexample. The feed adapts to you, and you adapt to the feed, over many interactions.
+
+Cohost: So perhaps intermediation and collaboration are both present in all these systems, in different measures. It stops being a border and becomes a question you can ask of any system: how much of each, and for whom?
+
+Host: Though let me push back on his behalf, or rather against him. Don't we need categories? If everything overlaps with everything, it gets hard to say what's new.
+
+Cohost: I think that's the real tension. "It's more complicated than that" is almost always true, and it isn't always helpful. A bold label gives people something to argue with. This very exchange exists because somebody made a bold claim.
+
+Host: His reply, I think, would be that he isn't against describing change. He asks which is more valuable, the firm assertion of contrast or a looser exploration. And he does show what the looser version might look like.
+
+Cohost: Yes, the thought experiment. He takes the idea of "generative ways of knowing," which is supposed to belong to the ChatGPT era, and runs it backwards onto social media.
+
+Host: So think about online conspiracies, or memes going viral. The usual story is that somebody authors a post and the algorithm selects it for visibility. He wonders whether these things are better seen as emerging from the digested sea of other content, much as a language model's output does.
+
+Cohost: He admits it may be a wobbly imaginative leap. But it's a leap you'd never make if you'd already filed "generative" under AI and "predictive" under platforms.
+
+Host: He also raises a timing problem. It may simply be too soon to say what AI is. We treat the chatbot as the definitive form, but in a few years it could be a curio from the early days.
+
+Cohost: With "AI" coming to mean swarms of automated software agents, dealing with information resources and with each other. He imagines an Amazon shopping agent optimized to work best with the agents of Amazon's preferred corporate partners.
+
+Host: Which would look a lot like old-fashioned platform monopoly behavior. He's clear that he's speculating, and that he's not telling scholars to wait a decade. He's asking what we lock in place when we say "AI is like this" and "platforms were like that."
+
+Cohost: Then comes the closing argument, and it surprised me. He says Silicon Valley isn't only something social scientists study. It's their competition.
+
+Host: Because alongside the software and the chips, the industry offers another product, largely for free: explanations of society and how it works.
+
+Cohost: Explanations that happen to fit the demands of its products, and sometimes use its own technologies as metaphors for society. And he suspects social scientists may be losing that contest.
+
+Host: So what should they offer instead? He wants scholarship that examines AI's logics while insisting that society is far more than AI. And he wants it to serve people who are overlooked by industry's visions, exploited by them, or surviving at their margins.
+
+Cohost: It's worth noting the limits. This is a brief commentary, so it raises that agenda more than it carries it out. It doesn't offer a method for weighing one logic against another, and it doesn't present new evidence that the label causes harm. He frames that as a worry.
+
+Host: Fair. But as a prompt to check our own vocabulary, it works. So, takeaways. Mine is to separate two claims that often travel together. "AI has powerful logics" is one. "AI defines our society" is another, and it needs its own argument.
+
+Cohost: Mine is to ask who "we" is. Whenever you read that we all live in the age of something, ask who that describes well and who has disappeared from the picture.
+
+Host: And a third: be suspicious when a critique and a sales pitch share the same premise. Gillespie wants tools that refuse to treat the AI society as a done deal, and that highlight the other societies that remain possible.
+
+Cohost: Which is a surprisingly hopeful place for a critique to land.
+
+Host: It is. That's all for today on Eff-Gee's Research Radio. If you'd like to read the full paper, you'll find the complete reference in the episode description. And if you enjoyed the conversation, please subscribe on Spotify and Apple Podcasts. I'm Kore.
+
+Cohost: And I'm Charon. Thanks for listening, and we'll see you next time.
