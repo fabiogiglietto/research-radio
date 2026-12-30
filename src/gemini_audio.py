@@ -87,7 +87,7 @@ class GeminiAudioGenerator:
     TTS_TIMEOUT_MS = 3 * 60 * 1000
 
     # Ceiling on all attempts for one episode, so a wedged endpoint costs one
-    # paper rather than starving every paper behind it in the 25m the workflow
+    # paper rather than starving every paper behind it in the time the workflow
     # allows the whole generator.
     #
     # A new attempt only starts if the budget can still absorb it in full
@@ -97,7 +97,7 @@ class GeminiAudioGenerator:
 
     # Gemini's Flex tier: the same request at half price, answered when there
     # is spare capacity (Google's target is 1-15 min) or refused with a 503.
-    # Off by default; scripts/regenerate_episode.py turns it on. A request that
+    # Off by default; src/main.py and scripts/regenerate_episode.py turn it on. A request that
     # Flex does not answer is made at the standard tier, and after
     # FLEX_MAX_FAILURES of them the rest of the run stays there.
     use_flex = False

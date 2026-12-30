@@ -69,7 +69,7 @@ topics, podcast metadata). Never put the show's identity in code or workflows;
 ## Key Behaviors
 
 - Each run works through the whole queue, but starts no new paper once
-  `RUN_BUDGET_SECONDS` (25 min) could no longer absorb a worst-case one; the
+  `RUN_BUDGET_SECONDS` (90 min) could no longer absorb a worst-case one; the
   rest are deferred to the next run (`generation_cutoff` in `main.py`).
   Publication is paced instead — each episode is scheduled into the next free
   RSS slot (`next_publish_slot`), `MIN_HOURS_BETWEEN_EPISODES` apart.
@@ -94,6 +94,10 @@ topics, podcast metadata). Never put the show's identity in code or workflows;
   exactly as it was sent to the voices (`src/script_archive.py`). A re-created
   episode overwrites its file. Episodes last rendered before the archive existed
   have none; never put a transcript of the audio there.
+- Generation runs on half-price capacity (`use_half_price` in `main.py`): TTS on
+  Gemini's Flex tier, connections and script as Claude batches awaited in the
+  run. Each falls back to an ordinary call; `HALF_PRICE_ENABLED=false` turns
+  it off.
 - `regenerate_episode.yml` replaces the episodes in `data/rerender_queue.json`
   daily, in place (`scripts/regenerate_episode.py --next`), at half price: TTS
   on Gemini's Flex tier, Claude calls as batches when the run has one episode.
