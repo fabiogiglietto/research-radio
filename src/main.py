@@ -31,6 +31,7 @@ from config import (
     TTS_COHOST_VOICE,
     ZETTELKASTEN_SUMMARY_BASE,
     ZETTELKASTEN_TARBALL_URL,
+    HALF_PRICE_ENABLED,
     RELATED_WORK_ENABLED,
     RELATED_WORK_MAX,
     CLAUDE_CONNECTIONS_MODEL,
@@ -67,7 +68,7 @@ from src.script_archive import save_script
 MIN_HOURS_BETWEEN_EPISODES = 24
 
 # Wall-clock ceiling for one run, mirroring the workflow step:
-#   timeout --signal=SIGABRT --kill-after=1m 25m python -u src/main.py
+#   timeout --signal=SIGABRT --kill-after=1m 90m python -u src/main.py
 # Override with RUN_BUDGET_SECONDS if that ever changes. It must stay larger
 # than one paper's worst case plus TEARDOWN_RESERVE_SECONDS (see
 # generation_cutoff), or no paper is ever started.
@@ -86,7 +87,7 @@ MIN_HOURS_BETWEEN_EPISODES = 24
 # Generating fewer papers per run costs nothing that listeners can see:
 # next_publish_slot paces the feed at one episode per MIN_HOURS_BETWEEN_EPISODES,
 # so anything generated beyond that rate only queues further into the future.
-RUN_BUDGET_SECONDS = int(os.environ.get("RUN_BUDGET_SECONDS", 25 * 60))
+RUN_BUDGET_SECONDS = int(os.environ.get("RUN_BUDGET_SECONDS", 90 * 60))
 
 # Teardown that must still run after the last paper: Spotify/Apple link
 # enrichment and feed regeneration.
@@ -97,6 +98,15 @@ TEARDOWN_RESERVE_SECONDS = 120
 # upload. In run 47290292325 these totalled well under a minute per paper
 # (script ~55s being the bulk); 2 min leaves room.
 PAPER_OVERHEAD_SECONDS = 120
+
+# Half-price generation (HALF_PRICE_ENABLED): voices on Gemini's Flex tier, and
+# the connections and script calls as Claude batches awaited inside the run.
+# Both usually take no longer than ordinary calls; these are the ceilings.
+# TTS needs more than its usual 15 min, or no Flex request would be started
+# (see GeminiAudioGenerator._generate_flex).
+HALF_PRICE_TTS_BUDGET_SECONDS = 30 * 60
+BATCH_WAIT_SECONDS = 15 * 60
+BATCHES_PER_PAPER = 2
 
 # Written when a run produces no episodes *and* hit real errors, so the
 # workflow can fail the job from a step that runs after the commit and the
@@ -112,19 +122,29 @@ def sanitize_filename(paper_id: str) -> str:
     return name[:100]  # Limit length
 
 
+def use_half_price(audio_generator: GeminiAudioGenerator) -> None:
+    """Switch a generator to half-price capacity, with room to wait for it."""
+    audio_generator.use_flex = True
+    audio_generator.TTS_TOTAL_BUDGET_SECONDS = HALF_PRICE_TTS_BUDGET_SECONDS
+    audio_generator.script_generator.batch_wait_seconds = BATCH_WAIT_SECONDS
+
+
 def generation_cutoff(audio_generator: GeminiAudioGenerator) -> float:
     """Elapsed seconds after which this run must not start another paper.
 
     A paper is only started while the run can still absorb the worst case the
     audio layer allows for it — GeminiAudioGenerator.TTS_TOTAL_BUDGET_SECONDS
     is the ceiling on every TTS attempt for one episode, the
-    re-renders included, and PAPER_OVERHEAD_SECONDS covers the rest — *and* the
+    re-renders included, its batches may each wait their full time, and
+    PAPER_OVERHEAD_SECONDS covers the rest — *and* the
     teardown that follows the loop. Papers past the mark are left for the next
     run, which is the entire point: being killed mid-paper skips the commit
     step and so discards every episode the run had already finished.
     """
     worst_case_paper = (
-        audio_generator.TTS_TOTAL_BUDGET_SECONDS + PAPER_OVERHEAD_SECONDS
+        audio_generator.TTS_TOTAL_BUDGET_SECONDS
+        + BATCHES_PER_PAPER * audio_generator.script_generator.batch_wait_seconds
+        + PAPER_OVERHEAD_SECONDS
     )
     return RUN_BUDGET_SECONDS - worst_case_paper - TEARDOWN_RESERVE_SECONDS
 
@@ -392,6 +412,8 @@ def main():
         folder_id=GOOGLE_DRIVE_FOLDER_ID
     )
     audio_generator = GeminiAudioGenerator(api_key=GEMINI_API_KEY)
+    if HALF_PRICE_ENABLED:
+        use_half_price(audio_generator)
 
     # Source 1 — the toread reading list (needs a recent Paperpile Drive PDF).
     print(f"\nFetching toread feed from: {FEED_URL}")
@@ -524,6 +546,8 @@ def main():
     print(f"  Failed: {failed}")
     print(f"  Skipped (no PDF): {skipped}")
     print(f"  Deferred (run budget): {deferred}")
+    print(f"  Voice parts at half price: {audio_generator.flex_renders} "
+          f"(refused: {audio_generator.flex_failures})")
     print("="*60)
 
     # The workflow's `if: failure()` alert can only see the job's status, and

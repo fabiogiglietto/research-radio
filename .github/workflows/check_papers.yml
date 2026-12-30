@@ -38,7 +38,8 @@ jobs:
     # it both ends the burn early and actually pages someone.
     # Calibrated over the last 100 successful runs (measured 2026-08-20):
     # median 1.1min, p95 12.7min, slowest 17.4min end to end.
-    timeout-minutes: 45
+    # The generator itself may take 90 min when half-price capacity is slow.
+    timeout-minutes: 115
 
     permissions:
       contents: write  # For GitHub Releases
@@ -112,8 +113,8 @@ jobs:
 
       - name: Run podcast generator
         # The step that has hung every time: TTS, the Drive download loop and
-        # ffmpeg all live under it. ~1.7x the slowest generator run observed.
-        timeout-minutes: 30
+        # ffmpeg all live under it. Must stay above RUN_BUDGET_SECONDS in main.py.
+        timeout-minutes: 95
         env:
           # Python block-buffers stdout when it is a pipe, so a killed run
           # loses everything it printed — a successful run flushes 82 lines
@@ -139,6 +140,8 @@ jobs:
           GOOGLE_APPLICATION_CREDENTIALS: credentials/service-account.json
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPO: ${{ github.repository }}
+          # Set the repository variable to "false" to pay full price instead.
+          HALF_PRICE_ENABLED: ${{ vars.HALF_PRICE_ENABLED || 'true' }}
           # The show's public settings are in instance.env; these two are not.
           PODCAST_EMAIL: ${{ secrets.PODCAST_EMAIL }}
           GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
@@ -146,14 +149,14 @@ jobs:
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
           SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
-        # 25m sits under the 30m timeout-minutes ceiling on purpose: GitHub's
+        # 90m sits under the 95m timeout-minutes ceiling on purpose: GitHub's
         # own kill produces no traceback, so we have to get there first.
         run: |
           # Mint immediately before the process starts: the refresher above
           # rewrites the file every 120s, but this guarantees the generator's
           # first exchange uses a token that has definitely never been used.
           bash .github/scripts/mint-oidc-token.sh
-          timeout --signal=SIGABRT --kill-after=1m 25m python -u src/main.py
+          timeout --signal=SIGABRT --kill-after=1m 90m python -u src/main.py
 
       - name: Validate sync before commit
         env:

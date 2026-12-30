@@ -84,7 +84,8 @@ class ClaudeScriptGenerator:
 
     # Send calls through the Message Batches API, at half price, and wait this
     # long for each before making the ordinary call instead. 0 means never.
-    # Only for work nobody is waiting on (scripts/regenerate_episode.py).
+    # A batch that times out turns batching off for the rest of the run, so a
+    # slow day costs one wait. Set by src/main.py and regenerate_episode.py.
     batch_wait_seconds = 0
     BATCH_POLL_SECONDS = 30
 
@@ -123,6 +124,7 @@ class ClaudeScriptGenerator:
             while batch.processing_status != "ended":
                 if time.monotonic() > deadline:
                     print(f"  Batch not done after {self.batch_wait_seconds}s")
+                    self.batch_wait_seconds = 0
                     batches.cancel(batch.id)
                     return None
                 time.sleep(self.BATCH_POLL_SECONDS)

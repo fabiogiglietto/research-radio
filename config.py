@@ -77,6 +77,13 @@ CLAUDE_TITLE_MODEL = os.getenv("CLAUDE_TITLE_MODEL", "claude-haiku-5-5")
 # research-radio runs, so a cached fetch would miss it).
 ZETTELKASTEN_SUMMARY_BASE = os.getenv("ZETTELKASTEN_SUMMARY_BASE", "")
 
+# Generate on half-price capacity: Gemini Flex for the voices, Claude batches
+# for the connections and the script. Falls back to ordinary calls by itself;
+# this is the off switch.
+HALF_PRICE_ENABLED = os.getenv("HALF_PRICE_ENABLED", "true").lower() not in (
+    "0", "false", "no", "off"
+)
+
 # Related-work connections — weave links to papers the show already covered
 # into the dialogue. The candidate pool is our own docs/episodes.json; the
 # substance comes from the fg-zettelkasten vault, fetched once per run as a
