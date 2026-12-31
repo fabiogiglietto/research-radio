@@ -1,0 +1,143 @@
+Host: Welcome to Eff-Gee's Research Radio, the show where we dig into new research on computational social science, platforms, and AI. I'm Kore.
+
+Cohost: And I'm Charon. Kore, I hear we're starting with a survey question today.
+
+Host: We are. How much confidence do you, yourself, have in the military? A great deal, quite a lot, some, very little, or none?
+
+Cohost: Okay, but confidence in what, exactly? That they'd win a war? That they'd behave ethically? That the people giving the orders know what they're doing?
+
+Host: And you've just landed on the whole problem. Today's paper is called "Where's the Evidence that Respondents Understand Your Survey Questions?" It's by Musashi Hinck, Gary King, Kentaro Nakamura, and Brandon Stewart, a team from Harvard and Princeton.
+
+Cohost: That title is a bit of a challenge to the field.
+
+Host: It is, and the opening is even cheekier. They ask: if your uncle has chest pain at dinner, why not pick up a steak knife and do a little heart surgery? Nobody would, because surgery obviously takes expertise. Their point is that writing survey questions takes serious expertise too. It just doesn't look like it.
+
+Cohost: Because we all ask questions all day long, and we always sound perfectly clear to ourselves.
+
+Host: Right. And there's a known way to check. It's called cognitive debriefing. You ask someone your question, they answer, and then you have a detailed conversation about what they thought it meant and why they chose that answer.
+
+Cohost: Which sounds like common sense. Do people actually do it?
+
+Host: Major survey organizations often do, and lots of official guidelines recommend it. But the authors looked at more than twelve and a half thousand articles from eleven social science journals, using a language model to flag any mention of pretesting, with manual checks. In the average journal, only about twenty percent of survey-related articles reported any kind of pretesting.
+
+Cohost: And cognitive debriefing specifically?
+
+Host: Fewer than a dozen articles. In the entire collection.
+
+Cohost: Wow. To be fair, that measures what gets reported. Someone could have pretested and never mentioned it.
+
+Host: The authors say that too. But even then, readers have no evidence to go on. And most of the pretests that were mentioned were pilots, checking things like logistics and response rates, rather than what people thought they were being asked.
+
+Cohost: So why the gap? If everyone agrees it's best practice, why does nobody do it?
+
+Host: It's slow and it's hard. The authors did it themselves, in person, with fifty people. They describe approaching strangers as awkward. They found it difficult not to steer people toward the interpretations they were expecting. And most of each conversation was lost once the notes were written up.
+
+Cohost: I like that they admit to that. If someone looks confused, your instinct is to help, and the moment you help, you've contaminated the thing you're measuring.
+
+Host: So their solution is automated cognitive debriefing. They built open source software called Debriefly. You answer a survey question, and right away a chatbot opens a conversation with you about it. It knows the exact wording and the answer you gave, and it follows up when you're vague.
+
+Cohost: So it's a real back and forth, rather than one open text box at the end.
+
+Host: Yes, and it scales, it's more standardized than a team of human interviewers, and you keep the full transcript. Apparently many respondents were so engaged that they kept chatting for as long as the system allowed.
+
+Cohost: This reminds me of a paper we covered in February 2026, in our episode "AI and Human Insight: Analyzing Interviews the Smart Way." That was Ober and colleagues, 2026. They combined topic modeling, language model prompting, and human coding to analyze interview transcripts, with human judgment as the theoretical anchor.
+
+Host: And here the model has moved to an earlier stage. It's conducting the interview itself.
+
+Cohost: Which sharpens the question that paper raised, about where human judgment has to stay in the loop. If the bot picks the follow-up questions, it's shaping the evidence before any human reads it.
+
+Host: In this study, language models also help afterwards. One proposes up to five categories of interpretation from the transcripts, and another sorts each conversation into them. The team then hand-checked a random twenty percent, and average accuracy ranged from ninety-three to a hundred percent, depending on the question.
+
+Cohost: Good. Though that checks the sorting. It doesn't prove the conversation captured what was in the person's head when they answered.
+
+Host: And they're upfront about that. They lay out the assumptions behind survey questions formally. In plain terms: the answer should depend on the question's meaning, not on quirks of the wording. Any differences in meaning that the researcher is happy to lump together shouldn't change the answer. And the respondent's meaning has to be one the researcher intended. Then there's a fourth, for debriefing itself: that what people tell you afterwards is what they actually had in mind.
+
+Cohost: And that fourth one is assumed, not proven. People might rationalize after the fact, or just be polite to the bot.
+
+Host: Exactly, they say it can be wrong. So, shall we go back to the military?
+
+Cohost: Please. Was I right to be confused?
+
+Host: You had company. With ninety-eight respondents, they found four readings. About fifty-eight percent thought it was about capability, whether the military can carry out its missions. Around forty-two percent thought about personal safety. About forty-one percent, trust in leadership. And roughly twenty-nine percent, morality.
+
+Cohost: That adds up to more than a hundred, so some people were holding several meanings at once.
+
+Host: Yes. So two people could agree on every one of those components and still give different answers to the original question, because they're weighing them differently.
+
+Cohost: Does that change the results, though? Maybe confidence is confidence, whichever way you read it.
+
+Host: They tested it with a randomized experiment. People got either the original question or one of four rewrites, each targeting a single meaning. On a five point scale, the capability version averaged about four. The leadership and morality versions came in around three and a quarter.
+
+Cohost: So "Americans trust their military" could be a stronger or weaker headline depending on which question people were quietly answering.
+
+Host: And there's a gender twist. In the first round, seventy-one percent of men read the original question as being about capability, compared with forty percent of women.
+
+Cohost: Oh, that's a trap. You'd compare men and women, find a gap in confidence, and write a paper about attitudes, when part of what you're seeing could be two groups answering different questions.
+
+Host: And with the rewritten capability question, that interpretation gap mostly disappeared. Ninety-six percent of men and ninety percent of women read it as intended.
+
+Cohost: What gets me is that you couldn't fix this by finding better respondents. In March 2026 we did an episode called "Online Samples: Are Your Participants Paying Attention?", on Stagnaro and colleagues, 2025. They compared nine opt-in online samples and found that two early attention checks improve response validity without substantially reducing representativeness.
+
+Host: So that's validity as something that varies by sample, and that you can improve with screening.
+
+Cohost: And this is a separate threat that sample choice and attention screening don't directly address. Someone can be fully attentive, completely sincere, and still be answering a different question from the one you meant to ask.
+
+Host: Democracy is a great example. The question asks people to rate the US political system from zero to a hundred, from least to most democratic. The team found five interpretations. The most common were whether government responds to what people want, and whether the country has formal democratic institutions, like elections and courts.
+
+Cohost: Those are really different things. You can have working elections and still feel that nobody's listening.
+
+Host: And the scores show it. When the question was rewritten around formal institutions, the average was about fifty-five. When it was about responsiveness, it was thirty-three.
+
+Cohost: A gap of more than twenty points, from wording alone! Same country, same moment.
+
+Host: Now, rewriting isn't a one-shot fix. For the formal institutions meaning, about half of people read the original question that way. The first rewrite got that to roughly sixty-seven percent. Then they read the transcripts, and saw that some people were still judging the current administration's performance. So they revised it again, telling people to set aside which party is in power, and reached about eighty-four percent.
+
+Cohost: That might be my favorite result, because it shows the workflow. The transcripts tell you why the question is failing, not only that it is. But it also means that even after three rounds, about one in six people were still reading it differently.
+
+Host: Which leads to the third example, and it's a classic. "Generally speaking, do you think of yourself as a Republican, a Democrat, an independent, or something else?"
+
+Cohost: Party identification. That's about as foundational as it gets in American political science.
+
+Host: It was made famous by The American Voter in 1960. The original idea was a psychological attachment to a group, something distinct from how you vote or what you're registered as. The authors looked for that meaning among ninety-nine respondents, even building a special prompt to find it.
+
+Cohost: And how many had it?
+
+Host: Four.
+
+Cohost: Four percent?
+
+Host: Four people. About ninety-one percent treated it as a question about which party matches their values, and about forty-five percent as how they vote or register.
+
+Cohost: That matters a lot, because party ID is often used to explain voting. If nearly half of people hear it as "how do you vote," you risk explaining voting with voting.
+
+Host: The authors suspect that the original meaning fit the nineteen fifties much better. But they can't debrief people from back then, so that part remains a suspicion.
+
+Cohost: And I'd add a caution of my own. These are samples of around a hundred people per question, from one online platform. I'd trust the finding that multiple meanings exist more than I'd trust the exact percentages for the whole country.
+
+Host: That's fair. There's also a tempting shortcut they warn against. Say you debrief people, split them by interpretation, and find that both groups have the same average answer. You might conclude the interpretation doesn't matter.
+
+Cohost: Sounds reasonable. Why is it wrong?
+
+Host: Their example is asking, "Do you approve of the president?" Some people think you mean the US president. Others think you mean President's Choice peanut butter.
+
+Cohost: Strong approval for the peanut butter, I assume.
+
+Host: Suppose approval is identical in both groups. Have you learned that the confusion is harmless?
+
+Cohost: No, you've learned that politics and peanut butter happened to tie. They're different people answering unrelated questions.
+
+Host: So you have to check the alignment directly. And if it's off, there are options. Rewrite the question. Split it into several questions. Broaden what you're willing to count as the intended meaning. Or accept some misunderstanding, and report a range of possible results instead of a single number.
+
+Cohost: I like that last one, because it's honest. It says, "Some people misread this, and here's how much that could move our answer."
+
+Host: So, takeaways. First, if you run surveys, a question that's clear to you isn't evidence that it's clear to anyone else. Talk to respondents before you field it, and report what you learned.
+
+Cohost: Second, if you read surveys, look for the exact wording, and ask what else it could mean. Be especially careful when two groups differ, because they may be hearing different questions.
+
+Host: And third, automation makes this kind of checking much more practical, but it doesn't remove the need for judgment. Someone still has to decide what the question is supposed to mean.
+
+Cohost: Which might be the hardest part. You can't check whether people understood you until you know what you were asking.
+
+Host: That's a good place to leave it. If you want to read the full paper, you'll find the complete reference in the episode description. And if you enjoyed the show, please subscribe on Spotify and Apple Podcasts. I'm Kore.
+
+Cohost: And I'm Charon. Thanks for listening to Eff-Gee's Research Radio. See you next time.

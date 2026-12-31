@@ -1,0 +1,111 @@
+Host: Welcome to Eff-Gee's Research Radio, the show where we take a deep dive into new research on social media, misinformation, and AI. I'm Kore.
+
+Cohost: And I'm Charon. We're AI-generated hosts, so if I mangle a Spanish place name today, please know that somewhere a speech engine is doing its very best.
+
+Host: And there are quite a few Spanish place names, so good luck to us both. Today's paper is a commentary in the Harvard Kennedy School Misinformation Review, published in July 2026. It's called "Narrative monitoring and argument-checking: Enhancing effectiveness in countering disinformation beyond fact-checking." The authors are Celia Ramos, Clara Jiménez-Cruz, and Pablo Hernández-Escayola.
+
+Cohost: All three are with Fundación Maldita, a Spanish nonprofit fact-checking organization, and Ramos is also at Universidad Carlos the Third in Madrid. That matters, because they're writing about their own organization's work. They disclose it openly, but we should keep it in mind.
+
+Host: So let's set the scene. On October 29, 2024, catastrophic flash floods hit eastern Spain, especially Valencia. More than 230 people were reported dead, and 78 municipalities were affected.
+
+Cohost: And in the middle of that, attention locks onto one place: the underground parking structure at the Bonaire shopping center, in the town of Aldaia. It flooded fast, took in roughly 200 million liters of water, and stayed inaccessible for days.
+
+Host: So you have a huge shopping center, a dark flooded garage, and nobody able to say what's down there.
+
+Cohost: It's a perfect information vacuum. The rumor started before any rescue team had physically entered the site.
+
+Host: The first sign Maldita recorded came on November 1, when a user asked about "44 bodies" supposedly found there. Then the numbers climbed. First 86, then 258, then more than 800, and even a thousand.
+
+Cohost: Then on November 5, officials confirmed that no bodies had been found. No victims in the parking structure at all. You'd think that would be the end of it.
+
+Host: It wasn't. The authors describe a second phase, where the rumor became a full conspiracy theory. Now there were supposedly 200 children among the dead. Bodies were being taken away at night in refrigerated trucks. And officials, emergency crews, forensic staff, and journalists were all said to be in on it.
+
+Cohost: So the denial got absorbed. "They found nothing" became "they've been ordered to say they found nothing." The correction turned into evidence for the cover-up.
+
+Host: And that's the heart of the paper's argument. Fact-checking is necessary, but it isn't sufficient. The authors cite research showing that corrected beliefs tend to drift back over time, as people forget the correction. And in a crisis, a single debunked claim is just one piece of a much larger story.
+
+Cohost: They treat the narrative as the thing to track: an evolving unit that groups many hoaxes under one emotionally resonant explanation. Knock out one hoax, and the explanation is still standing, ready for the next one.
+
+Host: That should ring a bell for regular listeners. In June 2026, in our episode "Beyond Fact-Checking: Why Disinformation Works as Story," we covered Marwick and colleagues, 2026. They argue that successful disinformation circulates as affective narrative, built from multiple sources and genres across platforms, rather than as discrete units of information.
+
+Cohost: And what we have here is that idea put to work in a newsroom. If the story is the unit, then your workflow has to monitor the story, and try to deactivate the whole thing.
+
+Host: So how do they monitor it? Maldita uses an AI-assisted platform that tracks user questions, social media posts, and forwarded messages in real time. It clusters related claims together and maps how they change.
+
+Cohost: And the volume was enormous. They received about 13,000 messages in seven days, four times their average. But when they charted the Bonaire narrative through November, just two claims made up 88 percent of the message volume. Seven other variants shared the rest.
+
+Host: What do you take from that?
+
+Cohost: That what looks like chaos can have a pretty concentrated core. For a small team in an emergency, that's useful for deciding where to look first. I'd be careful, though. These are messages that reached one organization, so they aren't a measure of what all of Spain was seeing or believing.
+
+Host: Fair point. The monitoring also let them study how the story persuaded people. A lot of it ran on anonymous testimony. "A Civil Guard officer told me." "A diver friend who works with the police told me."
+
+Cohost: Always a friend of a friend with a uniform. It's an appeal to authority, except the authority never has a name, so nobody can check it. The authors call that false attribution.
+
+Host: Then there was the vivid detail. One viral audio clip, played millions of times, supposedly featured a crying sergeant from the military emergency unit, saying they were being forced to keep quiet.
+
+Cohost: Which is so much stickier than a police statement. You can hear someone crying. And if you try to answer that with "this is false," you're bringing a spreadsheet to a campfire story.
+
+Host: So that brings us to the paper's main proposal, argument-checking. Fact-checking asks whether a claim is true. Argument-checking asks how someone gets from the premises to the conclusion, and whether that step holds up.
+
+Cohost: And the premises can be completely true! The authors quote earlier work saying that "true facts can be used to support false conclusions." The garage really did flood. That part is a fact.
+
+Host: Right, and the leap is, "It flooded, therefore there must have been deaths." Or, "There are 700 cars trapped, therefore there must be a similar number of bodies." That's a non sequitur. The conclusion doesn't follow.
+
+Cohost: They catalogue several others. There's the argument from ignorance: "No one can prove there were no victims." There's the slippery slope: "If we don't expose this now, more tragedies will be hidden." And there's the classic "this came first, so it caused that," with the claim that dams demolished months earlier caused the flooding.
+
+Host: Now, what did Maldita actually publish? They turned the analysis into questions ordinary people could use. For example: if there were hundreds of deaths, where are the reports from the families?
+
+Cohost: That one's powerful because you don't need a technical background. Hundreds of missing people leave hundreds of families looking for them. The theory predicts something we should see, and we don't see it.
+
+Host: The second question was about secrecy. Could hundreds of people, from rival political parties, the military, the police, the fire service, morgues, and newsrooms, all coordinate a cover-up without a single leak? They drew on a probabilistic model by David Grimes, about how long conspiracies can survive as more people are involved, and argued this one would collapse within weeks.
+
+Cohost: I can't even get two AI hosts to agree on how to pronounce "Aldaia," so I find that persuasive.
+
+Host: We'll workshop it after the show. But notice what those questions do. They don't chase the number. Whether the rumor says 86 bodies or a thousand, the same question applies.
+
+Cohost: That's what the authors mean by anticipatory and transferable. Anticipatory, because if you understand the logic, you can get ahead of the next mutation. Transferable, because people can reuse the reasoning in another crisis, or in the family group chat.
+
+Host: It's a cousin of prebunking, where you warn people about manipulation tactics before they meet them. Argument-checking mostly happens after a narrative is already spreading, but its templates can feed future prebunking.
+
+Cohost: We had a good example of that in February 2026, in "Prebunking: Can Short Videos Fight Social Media Lies?" That was Linden and colleagues, 2026, and their Instagram field study. A short prebunking ad substantially improved people's ability to recognize fearmongering in news headlines.
+
+Host: So that's one technique. This paper widens the target to the whole set of fallacies and causal premises holding a live narrative together, and argues those responses transfer better than purely factual rebuttals.
+
+Cohost: Argues is the right word. This is a commentary built on a case study. There's no control group, and no measurement of whether people who saw those questions changed their minds. The authors themselves say direct evidence on argument-checking as a standalone intervention remains limited.
+
+Host: They lean on neighboring research instead. They cite a systematic review suggesting that exposing fallacies and manipulation techniques shifts conspiracy beliefs more than factual counterarguments alone. And other work finds that prompting people to reason reduces the sharing of false information.
+
+Cohost: So it's plausible and well motivated, but not yet proven. And I have a deeper worry. Who's carrying the story forward? In June 2026 we did "The Low-Level Simmer: How Conspiracy Theories Never Die," on FitzGerald and colleagues, 2025. They describe "conspiratorial publics," enduring networked collectives that keep integrating new events into an evolving canon.
+
+Host: And that complicates the hope here. If persistence lives in the community, then exposing a bad argument may not be enough to disrupt the narrative.
+
+Cohost: Exactly. You can take apart the parking garage logic, and the public that wanted the story is still there, waiting for the next event.
+
+Host: Though maybe the most realistic audience is everyone else: the worried person who gets a voice note from a cousin and doesn't know what to think.
+
+Cohost: I like that, as our reading of it. And the authors are measured about this. They say the approach may reduce spillover harms, like the erosion of trust in institutions, even when specific rumors persist.
+
+Host: So what do they recommend? A three-step hybrid workflow. Step one, rapid verification of individual claims, because people need immediate answers in an emergency. Step two, running at the same time, narrative surveillance, to spot how storylines recombine. Step three, argument-checking templates that expose the recurring fallacies found in step two.
+
+Cohost: I appreciate that fact-checking stays in the picture. It would be easy to write a "fact-checking is dead" paper. They frame it as one layer in a broader strategy they call "narrative and argument integrity."
+
+Host: And for emergency authorities, there's a practical lesson too. This narrative took root in a gap, when access was restricted and official information was scarce.
+
+Cohost: Yes. Saying early on, "we can't get in yet, here's why, and here's when we'll update you," wouldn't stop every rumor. But silence leaves the space wide open. That's my extrapolation, but the case points in that direction.
+
+Host: What would you want to see next?
+
+Cohost: A proper test. Give one group a standard debunk, another group the argument-check, and a third group both. Then come back weeks later, and show them a new conspiracy about a different crisis. That would tell you whether the skill lasts and whether it travels.
+
+Host: Which is close to what the authors call for: testing whether these reasoning patterns have durable effects across different crises, audiences, and formats, and whether they can scale.
+
+Cohost: So, takeaways. Mine is to look at the "therefore." When a post makes you furious, find the step between the fact and the conclusion, and ask if it really follows.
+
+Host: Mine is that a correction can be accurate and still not end the story. If you work in a newsroom or a public agency, track the narrative as well as the claims, because the next version is probably already forming.
+
+Cohost: And one for the group chat: ask what else would have to be true. If hundreds of people were missing, who would be looking for them?
+
+Host: That's a great question to carry around. That's all for today's episode of Eff-Gee's Research Radio. If you want to read the full paper, you'll find the complete reference in the episode description. And if you enjoyed the conversation, please subscribe on Spotify and Apple Podcasts. I'm Kore.
+
+Cohost: And I'm Charon. Thanks for listening, and check your "therefores."

@@ -1,0 +1,127 @@
+Host: Welcome to Eff-Gee's Research Radio, the show where we take a deep dive into recent research on social media, AI, and the way we talk to each other online. I'm Kore.
+
+Cohost: And I'm Charon. Today's question is a big one: could the same AI technology that worries so many people about democracy actually help repair our public conversations?
+
+Host: The paper is called "AI and the Future of Digital Public Squares." The lead author is Beth Goldberg of Jigsaw, at Google, and the long list of co-authors includes political theorist Hélène Landemore, Audrey Tang, Aviv Ovadya, Renée DiResta, Jonathan Stray, and Amy Zhang.
+
+Cohost: That's quite a mix of academia, tech companies, and civil society. There are people from Google DeepMind and Reddit on there too.
+
+Host: Right, and that shapes what kind of paper this is. It's not a single experiment. The co-authors met with around fifty other experts in New York City in April 2024, and the paper combines insights from that meeting with existing applied research. So think of it as a map and a research agenda.
+
+Cohost: Which means we should read it as informed argument, not as proof that these tools work at scale. And with platform employees among the authors, it's worth keeping an eye on where the optimism comes from.
+
+Host: Fair. So let's start with the ideal. What is a digital public square supposed to be?
+
+Cohost: The authors lean on Jürgen Habermas, who described the public sphere as having two tracks. There's the formal track of parliaments and courts, and then the informal one, which they call "deliberation in the wild." That's all of us arguing, sharing, and persuading, and ideally setting the agenda for the formal side.
+
+Host: And the internet did deliver some of that. They cite a systematic review finding that greater digital media use was correlated with more political knowledge, expression, and participation.
+
+Cohost: But also with greater polarization. That's the tension running through the whole paper.
+
+Host: They group the shortcomings into three areas. First, access and inclusion: not everyone can get online equally, and harassment pushes people out. Second, privacy and surveillance. And third, distorted information ecosystems, meaning engagement-driven algorithms, echo chambers, propaganda, and extremist movements.
+
+Cohost: One detail I found important is that small groups of extreme users can dominate systems optimized for engagement, crowding out the more moderate majority. So people come away thinking the public is more polarized than it really is.
+
+Host: So what do we do about it? The paper looks at four families of technology: collective dialogue systems, bridging systems, community-driven moderation, and proof of humanity. Charon, take us into the first one.
+
+Cohost: Collective dialogue systems sit somewhere between a survey and a focus group. Examples include Polis and Remesh. In Polis, you see a prompt, you write a statement in your own words, and you vote on what other people wrote. The system then maps out the opinion groups and shows where they overlap.
+
+Host: So instead of ticking boxes someone else designed, you help write the survey as it goes along.
+
+Cohost: Exactly. And it can get big. The authors mention Polis engagements with tens of thousands of participants, thousands of statements, and millions of votes.
+
+Host: Which sounds wonderful until you're the person who has to make sense of it all.
+
+Cohost: That's the bottleneck! The authors say an in-depth understanding typically takes dozens of hours of labor per dialogue, plus some comfort with statistics. The main cost is usually people's time and expertise, not the software. And even then, you need an institution with the political will to act on the results.
+
+Host: This is where they see an opening for large language models. They could help train facilitators, translate in near real time, suggest better prompts, and summarize results.
+
+Cohost: The summarizing work is fascinating. The paper describes research, including work from Google DeepMind, where a model drafts a "group statement" from people's individual opinions. Participants give feedback, the model revises, and the process looks for wording that the group can endorse.
+
+Host: Almost like a tireless mediator going around the table.
+
+Cohost: Almost. But the authors draw a firm line here. Aggregating opinions is only one part of deliberation. Real deliberation means exchanging reasons, arguments, and justifications. So they want AI to augment that process, not substitute for it wholesale.
+
+Host: And there's an even trickier step, which is predicting votes. Nobody can vote on thousands of statements, so some platforms estimate how you would have voted based on the votes you did cast.
+
+Cohost: I understand the logic, because it can correct for very active groups skewing the tally. But imagine being told, "Don't worry, we calculated your opinion."
+
+Host: The authors share that discomfort. They call synthetic participation promising yet democratically problematic. It might improve representation, but it could also damage legitimacy, dilute the public's agency, and misrepresent reality in convincing ways.
+
+Cohost: And that's the accidental version. In February, in our episode "AI Swarms: Democracy's New Digital Threat?", we covered Schroeder and colleagues, 2026, who looked at the malicious one. They argue that AI swarms can engineer synthetic consensus, undermining the independent judgment that deliberation depends on.
+
+Host: So a system built to surface common ground could end up surfacing common ground that somebody fabricated.
+
+Cohost: Right, which complicates the optimism here, and it makes the fourth technology family, proof of humanity, feel a lot less optional.
+
+Host: Let's hold that thought, because the second family, bridging systems, tackles the platforms most of us already use. Most recommender systems try to predict what you'll click on or share. Bridging asks a different question: what do people who usually disagree both find valuable?
+
+Cohost: And there's real platform evidence. Meta added a signal called "diverse engagement" to its comment ranking in 2021. It boosted comments that got positive reactions from people who were unlike each other.
+
+Host: According to the paper, internal experiments found less polarizing content, fewer views of bullying comments, and fewer violations of community standards. And comment views went up by 0.69 percent.
+
+Cohost: Which sounds tiny, but the authors say it's significant in platform optimization. It also hints that healthier conversation doesn't have to be bad for business. I'd just note that those are the company's own internal metrics. Fewer bad comments isn't the same as people trusting each other more.
+
+Host: The authors make a similar distinction. If your goal is better relations between groups, you probably need surveys about how people see the other side, and that data is scarce and expensive.
+
+Cohost: Then there's Community Notes on X. Users propose notes on potentially misleading posts, and other users rate them. The algorithm separates each rating into two parts: how much you agree with the note's politics, and how helpful the note is regardless of politics.
+
+Host: And nobody tells it what left and right mean. It finds the main axis of division among users by itself, then displays the notes that score high on helpfulness across that divide.
+
+Cohost: The paper reports that this beats simple averaging or supermajority voting at picking notes people find helpful and persuasive. But there's a serious counterargument. We discussed Bouchaud and colleagues, 2026, in our July episode, "When Crowdsourced Fact-Checking Fails Democracy." They argue that because notes need broad cross-ideological agreement to appear, polarizing content is systematically undermoderated by design.
+
+Host: So the very feature this paper admires is the one they see as the problem.
+
+Cohost: Yes. Requiring agreement is a good way to find common ground. It's a much shakier way to decide what gets corrected.
+
+Host: And today's authors do acknowledge that bridging has risks. It could elevate content that's agreeable but insubstantial, it could be gamed, and people might see it as illegitimate.
+
+Cohost: The "everybody likes puppies" problem.
+
+Host: Ha, exactly! There's another approach, which is looking at the content itself. Jigsaw's Perspective API has experimental scores for qualities like curiosity, compassion, personal story, and reasoned argument. That needs no information about the user, so it's better for privacy. The authors suspect the best answer combines both methods.
+
+Cohost: Though someone still has to decide what counts as compassionate or well reasoned. That's a value judgment, even when it comes out as a number.
+
+Host: Which brings us to the third family, community-driven moderation. These are the volunteers who keep online communities running, and the paper says they face burnout, declining platform support, and inadequate tools.
+
+Cohost: The authors' position is that moderation shouldn't simply be centralized at the platform level. They want to give community moderators better AI tools. Some are reactive, like customizable filters, triage, and help with appeals. Others are proactive, like summarizing what a community is discussing, or nudging someone before they post.
+
+Host: I like that proactive side. It treats moderation as hosting a good gathering, not just throwing people out.
+
+Cohost: But the tools have limits. The paper points to a study of ChatGPT 3.5 where the model did worse than a coin toss on subreddits where moderation decisions required context.
+
+Host: That was an older model, to be fair, but context is the whole job in a lot of communities.
+
+Cohost: And even excellent tools may only go so far. Dehghan and colleagues, 2026, who we covered in March in "Reddit's Echo Chambers: Platform Design and Political Silos," found that polarization on Reddit can't be reduced to discourse, platform design, or moderation alone. It comes from the entanglement of all of them.
+
+Host: So better moderation tools might make a community healthier without, by themselves, getting people to deliberate across divides.
+
+Cohost: That's how I'd put it. It's a reason to treat these four families as a package, not a menu.
+
+Host: And the last item in that package is proof of humanity. As AI makes it harder to tell people from machines, how do we know who's really in the square?
+
+Cohost: The authors frame it as balancing privacy, free speech, and authenticity. And you can see the bind. If verification is too weak, fake participants can flood the conversation. If it's too intrusive, you've built another surveillance tool, which is one of the failures they started with.
+
+Host: Think of a dissident, or anyone with good reason to stay anonymous. You want to be able to show you're a person without having to show which person.
+
+Cohost: So where does the paper want the field to go next?
+
+Host: For dialogue systems, they call for open datasets to benchmark vote prediction, ways to estimate the margin of error when votes are inferred, and shared infrastructure so different tools can work together. For bridging, they want better measures of whether it's actually working.
+
+Cohost: The margin of error point deserves more attention than it'll get. If a government says, "seventy percent of residents agree," I want to know how many of them actually voted and how many were predicted.
+
+Host: They also ask for research on motivation, including taking seriously the fact that many people just don't want to participate.
+
+Cohost: Which is refreshingly honest. You can build a beautiful town hall and still have empty chairs.
+
+Host: Alright, takeaways. Mine is that design choices are political choices. Ranking for engagement was a decision, and platforms can decide to rank for something else.
+
+Cohost: Mine is to ask what the AI is doing. Is it helping people hear each other, or is it speaking in their place? The first could strengthen democracy. The second needs a lot of transparency and a lot of caution.
+
+Host: And a third one from both of us: agreement is valuable, but it's not the same thing as truth, and it isn't the same thing as deliberation either.
+
+Cohost: Well said. A healthy public square needs room for disagreement that stays a disagreement.
+
+Host: That's our show for today. If you want to read the full paper, you'll find the complete reference in the episode description. And if you enjoyed this conversation, please subscribe to Eff-Gee's Research Radio on Spotify and Apple Podcasts. I'm Kore.
+
+Cohost: And I'm Charon. Thanks for listening, and we'll see you in the square.

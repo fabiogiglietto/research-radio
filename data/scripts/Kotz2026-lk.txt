@@ -1,0 +1,127 @@
+Host: Welcome to Eff-Gee's Research Radio, the show where we take a deep dive into new research on social media, AI, and society. I'm Kore.
+
+Cohost: And I'm Charon. Today we begin with a question: could a ten-minute chat with an AI change your mind about a carbon tax?
+
+Host: Or mandatory school vaccinations, or the estate tax? The paper is called "Conversational AI shifts beliefs and policy support among skeptics across contested societal issues." It's by Johannes Kotz, Kevin Tiede, Jelena Meyer, Maj-Britt Sterba, Christian Breunig, and Wolfgang Gaissmaier, a team based mostly at the University of Konstanz in Germany.
+
+Cohost: The key word in that title is "skeptics." Plenty of messages work on people who already half agree. Reaching those who don't is the hard part.
+
+Host: And that's the gap Kotz and colleagues want to address. Earlier studies showed that conversations with large language models can shift beliefs, even among people who endorse conspiracy theories. But most looked at a single domain. This team wanted to know whether the approach travels.
+
+Cohost: So they picked three issues that differ in important ways. Climate change has a strong scientific consensus, but it's politically contested. Vaccination has strong consensus and high public support. And economic inequality runs into deeply held beliefs about merit and fairness.
+
+Host: Let's get into the design. It's a preregistered experiment with 6,558 American participants. The average age was about 59, and they deliberately recruited more Republicans than Democrats, roughly 58 to 42 percent, to get enough variation in starting attitudes.
+
+Cohost: Everyone first rated their beliefs and policy support on sliders from zero to 100. Then they were randomly assigned to one of ten conditions. Nine involved a conversation with GPT-5 about one of the three topics, targeting a belief, a policy, or both.
+
+Host: And the tenth was the control group, who discussed whether cats or dogs make better pets.
+
+Cohost: Arguably the most contested societal issue of all.
+
+Host: No peer-reviewed consensus there! But it's a useful control, because those people also chatted with an AI, just not about anything relevant.
+
+Cohost: What did the persuasive conversations look like?
+
+Host: Three rounds. GPT-5 opened with a summary of the evidence and invited questions or disagreement. The participant replied, the AI responded to those specific points, and then they did it once more. The median duration was ten minutes. And participants were told up front that the AI wasn't neutral, and that they were free to disagree.
+
+Cohost: I like that transparency. So, did it work?
+
+Host: On average, yes, though the shifts were modest. For climate, the conversations targeting belief raised it by about three and a half points compared with the control group. Support for a carbon tax rose by 3.7 points when the AI argued for the policy, and 4.8 when it addressed both belief and policy.
+
+Cohost: And vaccination?
+
+Host: Smaller. Confidence in vaccines went up by around three points. Support for mandatory school-entry vaccination edged upward, but that didn't hold up as statistically significant after correcting for multiple tests.
+
+Cohost: Which makes some sense, because support for that policy started at almost 79 out of 100. There isn't much room to climb.
+
+Host: Then inequality had the biggest movement. People were asked whether being rich has more to do with hard work or with having advantages. The belief-focused conversation shifted answers by over six points toward advantages. And support for the estate tax rose by about nine points when the AI targeted it directly.
+
+Cohost: Nine points from a ten-minute chat is striking, especially on a tax. But let's keep it in perspective. That's nine points on a 100-point slider, measured right after the conversation. It's not nine percent of voters switching sides.
+
+Host: An important distinction. Now, here's what I found most useful for communicators. You might assume that if you convince someone a problem is real, support for the solution will follow.
+
+Cohost: That's the classic model. Fix the facts, and the policy takes care of itself.
+
+Host: The authors found that's not reliable. Belief-focused conversations did spill over somewhat. The climate belief chat raised carbon tax support by about two points, and the inequality chat raised estate tax support by nearly five. But directly discussing the policy worked better.
+
+Cohost: Because you can fully accept that climate change is human-caused and still dislike a carbon tax. Maybe you worry about costs, or fairness, or the role of government. Those are partly questions of values.
+
+Host: That's close to how the authors interpret it: policy preferences aren't only downstream of factual beliefs. And combining belief and policy in one conversation generally didn't beat focusing on the outcome you cared about.
+
+Cohost: So the practical lesson is, if you want to talk about the policy, talk about the policy. Now, back to the skeptics. Who actually moved?
+
+Host: People with lower starting attitudes generally moved the most. Among those already supportive, the effects were negligible.
+
+Cohost: My inner statistician is raising a hand. If you start at the bottom of a scale, there's more room to go up. And extreme scores tend to drift toward the middle when you measure again. That's regression to the mean.
+
+Host: And that's where the cats and dogs earn their keep. The control group shows how much drift you'd get without the persuasive content. The authors argue that the pattern in the treatment groups goes beyond that. Though not every individual comparison survived the strict statistical corrections.
+
+Cohost: So a strong overall pattern, with some fuzziness in the details. What about party? I'd have guessed Republicans and Democrats would respond differently.
+
+Host: Republicans started with lower beliefs and policy support overall. But once the researchers accounted for those starting points, there was no significant difference in how much the two groups responded.
+
+Cohost: That echoes something we covered in our January 2026 episode, "A registered report megastudy on the persuasiveness of the most-cited climate messages." Voelkel and colleagues, 2026, found that those messages shift attitudes modestly, and that the common belief that Democrats and Republicans need different messaging is largely unsupported by the data.
+
+Host: And here the same lack of a partisan difference shows up with interactive dialogues, and extends beyond climate to vaccination and inequality.
+
+Cohost: I'd add one caution, though. In March 2026 we did an episode called "LLMs: Can Political Bias Kill Persuasion?" DiGiuseppe and colleagues, 2026, showed that AI persuasion on economic misconceptions weakens when people are told the model is biased against their party.
+
+Host: So the cross-party result here may depend on the AI not being seen as partisan.
+
+Cohost: Right. "Works for both parties" might come with an asterisk: as long as neither party thinks the bot is playing for the other team.
+
+Host: That leads us to trust, and there's a surprise here. The factor that most consistently boosted the effects wasn't trust in AI. It was trust in science.
+
+Cohost: How big a boost?
+
+Host: For most of the targeted conversations, effects nearly doubled among people whose trust in science was one standard deviation above average. Trust in AI showed a similar but weaker pattern, and trust in government was inconsistent.
+
+Cohost: So the messenger matters less than the institution behind the message. The AI is borrowing credibility from science. And if that credibility erodes, the chatbot may lose much of its power too.
+
+Host: The authors make a similar point: building trust in science may be as important as building better AI tools. Another surprise was open-minded thinking, the willingness to consider evidence against your own views. The team predicted it would matter, but it didn't reliably change the effects once starting attitudes were taken into account.
+
+Cohost: I appreciate that they reported a prediction that failed. That's preregistration doing its job. But do we know what the AI was actually doing in these chats?
+
+Host: They explored that by having GPT-5 rate the conversations for eleven persuasive strategies. The most common were collaborative back-and-forth and what they call person-centered alignment: reflecting people's concerns with empathy and affirming their autonomy.
+
+Cohost: Less lecture, more good listener.
+
+Host: And it adapted. With skeptics, it did more myth correction and more steelmanning, which means presenting the strongest version of the opposing argument before answering it. With supporters, it leaned more toward commitments and action, especially on climate and vaccination.
+
+Cohost: That's fascinating, but it's correlational. We can't say steelmanning caused the change. And GPT-5 was grading GPT-5's homework.
+
+Host: Fair. They did a repeat check on 100 conversations, and about 88 percent of the ratings were identical. But that shows consistency, not necessarily accuracy.
+
+Cohost: Accuracy is my bigger worry, actually. The authors conclude that brief AI dialogues may be a scalable tool for evidence-based public communication. But in our March 2026 episode, "AI Persuasion: Facts, Lies, and Political Influence," we discussed Hackenburg and colleagues, 2025, who found a systematic trade-off: the same techniques that make AI more persuasive also make it less accurate.
+
+Host: Which complicates the optimism. The AI here was instructed to use scientific evidence, but persuasive success alone doesn't show that the information was reliable.
+
+Cohost: Exactly. A changed mind isn't proof of a well-informed mind.
+
+Host: The authors raise ethical concerns of their own. They note that ideologically biased models can also shift attitudes, and they call for transparency, grounding in scientific consensus, and safeguards against misuse.
+
+Cohost: Especially since these policies involve real value disagreements. Science can tell you a lot about what an estate tax does. It can't settle, by itself, what a fair society looks like.
+
+Host: What other limitations should listeners keep in mind?
+
+Cohost: The big one is time. Everything was measured immediately afterward, so we don't know whether the shifts last or change behavior. It's also one model, and all self-reported, so some people may have given the answer they thought was expected.
+
+Host: And the control group didn't get any high-quality information on the topic. So we can't tell how much the interaction itself adds compared with, say, a really well-written article.
+
+Cohost: That's the follow-up study I want to see: chatbot versus excellent pamphlet.
+
+Host: Let's wrap up with some takeaways. First, short, evidence-based AI conversations produced modest shifts across three very different issues, and the effects were generally strongest among skeptics.
+
+Cohost: Second, changing beliefs doesn't automatically change policy support. If the policy is the point, address it directly, including the concerns people have about it.
+
+Host: Third, trust in science was the most consistent amplifier, so the technology can't replace the slow work of earning public trust.
+
+Cohost: And finally, a tool that can persuade at scale needs scrutiny at scale. Ask who's running it, what it was told to argue, and whether its claims check out.
+
+Host: And maybe borrow a trick for your next family dinner: listen first, then take on the strongest version of the other side's argument.
+
+Cohost: Unless it's cats versus dogs. Then all bets are off.
+
+Host: If you want to read the full paper, you'll find the complete reference in the episode description. And if you enjoyed this conversation, please subscribe on Spotify and Apple Podcasts so you don't miss the next one. I'm Kore.
+
+Cohost: And I'm Charon. Thanks for listening to Eff-Gee's Research Radio. Stay curious, and stay just a little skeptical.

@@ -1,0 +1,111 @@
+Host: Welcome to Eff-Gee's Research Radio, the show where we dig into new research on social media, platforms, and the systems shaping public life. I'm Kore.
+
+Cohost: And I'm Charon. Kore, I want to start with a quiz. Say you upload a video to YouTube and it gets a hundred and fifty views. How did you do?
+
+Host: Honestly? It sounds like a flop.
+
+Cohost: It actually beats roughly two thirds of the platform. A hundred and fifty views puts you at the sixty-eighth percentile of all videos on YouTube.
+
+Host: Which tells you how warped our picture of YouTube is. That number comes from the tool at the heart of today's paper, "TubeStats and TokStats: Research Tools for Random Samples of YouTube and TikTok," published in July 2026 in Media and Communication. The authors are Kevin Zheng at the University of Michigan, with Reagan Keeney, Ryan McGrady, Vikramaditya Jaisingh and Ethan Zuckerman at the University of Massachusetts Amherst.
+
+Cohost: And the problem they're tackling sounds almost too basic. We don't really know what's on these platforms.
+
+Host: Right. Most studies start with a keyword search, or a list of known channels. That's useful, but the authors argue it systematically oversamples popular, algorithmically amplified content. You can't generalize from it to the whole platform.
+
+Cohost: Zuckerman has a nice phrase for what's missing: denominator problems. Suppose you find thousands of posts mentioning anti-vaccine advocates, with billions of views. Is that a lot? You can't say, unless you know how much content there is overall.
+
+Host: And the companion is the distribution problem. If your sample has a median of five thousand views, is that typical? According to their data, videos between one thousand and ten thousand views are in the top ten percent of YouTube. So a researcher who thinks they've collected ordinary videos may be looking at the hits.
+
+Cohost: Now, the obvious question. Both platforms have official interfaces for researchers. Why not just use those?
+
+Host: The authors say they're restrictive, opaque, and impossible to verify. They cite an audit by Corso and colleagues of TikTok's research interface, which has a supposedly random option. Over fifty-five percent of the videos it returned had been posted on a Saturday.
+
+Cohost: Unless the whole world only makes TikToks on Saturday, something's off there.
+
+Host: And there are contractual strings, too, like submitting your work to the platform before publication. This is familiar territory for us. Back in September 2024 we did an episode called "The post-API age of social media data access: Past, present, and future," on the paper by Freelon and colleagues, 2024. They describe a world where platforms can cut off access at any time, and unofficial methods sit alongside the official ones.
+
+Cohost: So this team is picking up that problem and building something for it. They call it unpermissioned research: you don't ask the company, you sample the platform directly. How does that work in practice?
+
+Host: It starts with a simple fact. Every video needs a unique address. So if you generate random addresses and check which ones exist, you get a random sample.
+
+Cohost: Like dialing random phone numbers to run a survey.
+
+Host: Exactly, and they call their first YouTube method "dialing for videos." The catch is scale. There are quintillions of possible IDs, so nearly every number you dial is disconnected.
+
+Cohost: So you need a shortcut.
+
+Host: And YouTube's search engine has a handy quirk. If a video's ID contains a hyphen, the part before the hyphen is searchable by itself. So you can search for a random prefix, which is far more efficient. That trick comes from Zhou and colleagues in 2011.
+
+Cohost: But I'd worry there. Are videos with hyphens in their IDs different from other videos?
+
+Host: That's the doubt people had about the method. So the team checked it against their slow, truly random sample, and found the results were sufficiently similar. Now they recommend the shortcut, and a YouTube sample takes just a few hours.
+
+Cohost: And TikTok?
+
+Host: TikTok is a different puzzle. Its video IDs are nineteen digits long, but if you convert one to binary, the first half encodes the second the video was posted. So they pick a random second in TikTok's history, generate tens of thousands of possible endings, and test each one with an automated browser.
+
+Cohost: That's clever, but it sounds painfully slow.
+
+Host: It is. Even running in parallel, a TikTok sample takes on the order of months.
+
+Cohost: So what do people actually get at the end of all this?
+
+Host: Two dashboards. TubeStats is live now, and TokStats is planned for release by September 2026. TubeStats shows estimated uploads per year, languages, categories, and the spread of views, likes, comments and subscribers. You can type in a number and see its percentile, and you can compare samples over time.
+
+Cohost: And the code is public, which matters. In June 2026 we did an episode called "Why One Platform Isn't Enough to Understand Elections," about Schulte and colleagues, 2026. Their argument was that platform observability should be treated as reusable research infrastructure. This is a working example of that idea: maintained dashboards and shared code that other scholars are using as a baseline.
+
+Host: And they really are using it. Edelson, Haugen and McCoy compared attention on X, formerly Twitter, with this YouTube data, and found X was significantly more imbalanced.
+
+Cohost: My favorite is Tonneau and colleagues. They combined these samples with the moderator numbers that European law now requires platforms to disclose. So you can ask how much video each moderator would be responsible for in English, compared with Spanish or Hungarian.
+
+Host: That's the denominator doing real work. And then there's the Supreme Court. Justice Alito asked how much YouTube would weigh if it were a newspaper, and Philip Bump at The Washington Post used the team's work to answer: about three hundred and fifty thousand pounds a day.
+
+Cohost: I would not want that paper route. What did the team learn about the platforms themselves?
+
+Host: One striking result is about language. They compared English, Hindi, Russian and Spanish YouTube, and Hindi stood apart. The videos were much newer, much shorter, and more often categorized as education or entertainment.
+
+Cohost: Do they know why?
+
+Host: Not fully. A qualitative follow-up is under way. Preliminary findings point to more content meant for friends, family or small audiences, likely tied to India's particular history with short-form video.
+
+Cohost: That's a good caution against assuming one country's habits are everybody's. And TikTok has a similar lesson, doesn't it?
+
+Host: It does. So much of the debate is about the United States, but most TikTok videos are uploaded from elsewhere. The authors say it's most popular today in Asian countries, not in the US or Europe.
+
+Cohost: What stays with me is the human side. When you sample randomly, you meet all the people who aren't trying to be influencers. A BBC journalist who explored the sample described "shaky camera work and voices meant for no one in particular."
+
+Host: Which raises an ethical question. Those videos are technically public, but the people who made them probably never imagined being in a research dataset.
+
+Cohost: And the authors take that seriously. The dashboards only show aggregates. For the data itself, they plan two versions. Vetted researchers can apply for the full sample under strict privacy terms, and the public version has anything that could identify a video or uploader removed.
+
+Host: They also delete the audio straight after using it to detect the language.
+
+Cohost: Let me push on one thing, though. It's tempting to hear all this and conclude that researchers should just stop asking for permission. In June 2026 we covered Lukito and colleagues, 2026, in "Who Gets to Study Elections? The Hidden Barriers to Platform Data." They warned that permission-based access is an unreliable foundation for cumulative research.
+
+Host: And this paper complicates the obvious alternative, because going without permission is fragile too. YouTube has been throttling and blocking automated queries more aggressively. The authors attribute that at least partly to companies scraping videos to train commercial AI.
+
+Cohost: So public interest researchers get caught in the crossfire.
+
+Host: They do. YouTube also moved to a new, less transparent way of streaming video, which disrupted a key download tool. The authors describe a game of cat and mouse, and they say these changes are currently getting in the way of their regular sampling.
+
+Cohost: And somebody has to pay for the cat. They point out that grants tend to favor new projects over keeping existing tools running.
+
+Host: There are limits to the method as well. The more finely you slice a sample, the more uncertainty grows. And metadata can tell you a video is short and has twelve views, but not what it means to the person who posted it.
+
+Cohost: Which is why they're partnering with qualitative researchers. The numbers show you where to look, and then somebody has to actually watch.
+
+Host: So, takeaways. First, whenever you see a big number about social media, ask for the denominator. Billions of views, out of what?
+
+Cohost: Second, search results aren't the platform. They're what the platform chose to show you. If you're a researcher, check your sample against a baseline before you call it typical.
+
+Host: And third, independent tools like these are valuable, but they need ongoing care, funding and collaborators to survive.
+
+Cohost: Plus a personal one: if your video got a hundred and fifty views, congratulations. You're above average.
+
+Host: Well, above the median, at least.
+
+Cohost: See, this is why we need the distribution!
+
+Host: If you'd like to read the full paper, you'll find the complete reference in the episode description. And if you enjoyed the show, please subscribe on Spotify and Apple Podcasts. I'm Kore.
+
+Cohost: And I'm Charon. Thanks for listening to Eff-Gee's Research Radio. See you next time!

@@ -1,0 +1,123 @@
+Host: Welcome to Eff-Gee's Research Radio, the show where we dig into recent research on media, platforms, and politics. I'm Kore.
+
+Cohost: And I'm Charon. Today we have a paper that might make you a little suspicious of every headline you've read about partisan media.
+
+Host: Suspicious in a productive way, I hope. It's called "Does the Method Affect the Outcome?", and it's by Christian Schemer and Klara Langmann at the University of Mainz, with Ariel Hasell and Brian Weeks at the University of Michigan. It came out in July 2026 in the journal Political Communication.
+
+Cohost: And the question in the title is real. Researchers have argued for years about whether partisan media goes hand in hand with polarization, and how worried we should be. Some studies find strong links, others find very little. Schemer and his colleagues ask whether part of that disagreement comes from how people measure things.
+
+Host: Let's start with an example, because the problem is surprisingly concrete. Take the Wall Street Journal. Is it conservative, centrist, or liberal?
+
+Cohost: I'd have guessed conservative, maybe centrist.
+
+Host: The authors point to published studies that support each answer. One labels it conservative, another centrist, another liberal. Same newspaper.
+
+Cohost: So if I read the Journal every morning, I'm a different kind of news consumer depending on whose spreadsheet you use.
+
+Host: Exactly. Those spreadsheets are what the paper calls media partisanship scores, and there are three broad ways to build them. The first is analytic content analysis. You look for specific signals in the text, like whether an outlet cites the same think tanks as Republicans or Democrats in Congress.
+
+Cohost: The second is holistic. Experts or ordinary people read the news and give an overall judgment about its slant. Ratings from groups like AllSides fall in there.
+
+Host: And the third doesn't look at content at all. It looks at the audience. If mostly conservatives read or share an outlet, the outlet gets a conservative score.
+
+Cohost: Which is clever, but it's a proxy. It tells you who's in the room, not what's being said on stage.
+
+Host: Hold onto that, because it matters later. So what did the team do? They used a survey run through YouGov during the 2020 presidential election. The first wave had 1,800 people, matched to the U.S. adult population on key demographics, and about 1,400 were interviewed again a few weeks later.
+
+Cohost: Respondents saw a list of 63 news outlets, picked the ones they'd used in the past two weeks, and said how often they'd used each one.
+
+Host: Then the researchers took 17 published scoring systems and applied every one of them to those same news diets. Some versions were weighted by how often people used an outlet, some weren't, and some sorted outlets into categories. That gave them 42 ways to measure a person's news diet.
+
+Cohost: And on the other side, 12 ways to measure polarization. There were feeling thermometers, where you rate Trump, Biden, or their supporters from zero to a hundred. There was trust in each candidate. And there was belief in false or unsupported claims about each candidate, which they call belief polarization.
+
+Host: Forty-two times twelve is 504. They ran all 504 combinations, using a technique called specification curve analysis.
+
+Cohost: I like this method. Normally a paper shows you one path through the forest. This one walks every reasonable path and shows you where each comes out.
+
+Host: So where do they come out?
+
+Cohost: Mostly on the same side of the forest, which is important. Nearly all the relationships were positive, meaning more conservative news diets went along with warmer views of Trump, more trust in him, and more misperceptions that favored him. The direction didn't flip from one measure to another.
+
+Host: But the size varied a lot.
+
+Cohost: Enormously. On a standardized scale, the average coefficient was 0.33. The smallest significant one was 0.07, and the largest was 0.47. That's nearly a sevenfold difference, from the same people in the same survey.
+
+Host: So one team could write "modest association" and another could write "strong association," and both would be honestly reporting their results.
+
+Cohost: And the authors can say where the variation comes from. The choice of media partisanship score accounted for 56 percent of it, and the choice of polarization measure for 42 percent.
+
+Host: That reminds me of an episode we did in March 2026, "Online Samples: Are Your Participants Paying Attention?" It covered Stagnaro and colleagues, 2025, who compared nine opt-in online samples. They found the samples varied so much in validity and representativeness that they shouldn't be treated as one homogeneous category.
+
+Cohost: And this is the parallel argument for measurement. There, you couldn't just say "an online sample" as if they were all interchangeable. Here, you can't just say "a media slant score." Which one you pick substantially changes the size of the relationship you report.
+
+Host: So which scores gave the biggest numbers?
+
+Cohost: The audience-based ones, averaging 0.35. The holistic ratings were close behind at 0.33. The analytic content scores were lowest. The two in the study averaged 0.21 and 0.26.
+
+Host: And here's where your room and stage comparison comes back. The authors argue that audience-based scores tend to inflate the estimates. If an outlet counts as conservative because conservatives use it, then the score already has people's politics baked in.
+
+Cohost: Right. So when you find it's related to people's political feelings, some of that may reflect who chooses the outlet rather than what the outlet says. The authors are careful to call that part speculative, but they suggest audience scores fit questions about audience segmentation, while content-based scores are better for questions about content.
+
+Host: I do want to push on that, though. Does a smaller number automatically mean a truer number?
+
+Cohost: No, and I think that's a fair challenge. The paper says there's no gold standard for measuring slant. The older content scores also cover fewer outlets, so there's more missing data. The argument for content measures is mainly about matching the measure to the question, not that the smallest estimate wins.
+
+Host: The polarization side mattered too. Trust and misperceptions produced stronger links than the feeling thermometers did.
+
+Cohost: And Trump measures produced stronger links than Biden measures, 0.36 versus 0.29 on average. That's a clue to what I think is the most interesting part of the paper.
+
+Host: The asymmetry.
+
+Cohost: Yes. Most of these scores put everyone on one line from liberal to conservative. That quietly assumes the two ends are mirror images. So for four of the scoring systems, the researchers split news diets into liberal, centrist, and conservative parts and ran the analysis again.
+
+Host: And they weren't mirror images.
+
+Cohost: They weren't. Conservative diets had an average association of 0.24. Liberal diets came in at 0.19 in the opposite direction. Centrist diets barely registered, and most of those results weren't significant.
+
+Host: The candidates showed it as well. Conservative news diets were more strongly tied to views of Trump than to views of Biden. Liberal diets were tied about equally to both.
+
+Cohost: And if you only report a difference score, Trump minus Biden, you never see that.
+
+Host: Listeners may remember a similar move from our July 2026 episode, "When Coverage Completes the Mission: The Hidden Cost of Interference Narratives." That was Karlsson, 2026, on media narratives about digital election interference. Those results were separated by whether people's own side or the opposing side was said to benefit.
+
+Cohost: And an asymmetry appeared there too. People who saw the opposing party benefit reported heightened perceived division and more affective polarization against their ideological opponents. The topic is different, but the analytical habit is the same: separate the sides before you assume they behave alike.
+
+Host: Now, let's be careful about causation. Does any of this show that conservative media makes people more polarized?
+
+Cohost: No. The main analysis is a snapshot. People choose their news, and those choices may reflect views they already hold. The team did look at change over time, predicting attitudes in the second wave while accounting for attitudes in the first.
+
+Host: And those numbers shrank dramatically.
+
+Cohost: They ranged from about 0.03 to 0.06. Small, and much less spread out. Though the authors note that these are a different quantity from the snapshot correlations. They depend on how stable attitudes are and how much time passes, and here that was only a few weeks.
+
+Host: They also reran the main analysis without Independents, which is common practice in this field. The overall pattern held, but the average dropped from 0.33 to 0.26.
+
+Cohost: So even deciding who counts as part of your study moves the answer.
+
+Host: What about limitations? It's one country and one election.
+
+Cohost: And an unusual election at that. News use was also self-reported, so memory and social desirability could play a role. The authors suggest repeating this with web-tracking data. They also admit to an aggregation problem of their own: each outlet gets one score, even though stories within an outlet can vary a lot.
+
+Host: An opinion column and a weather report get the same label.
+
+Cohost: Exactly. They suggest large language models could help generate content-based scores for many more outlets. I'd only add that those would be another measurement choice to test, not an escape from the problem.
+
+Host: So what should researchers do differently?
+
+Cohost: The advice is refreshingly practical. Justify your measure based on your question. Check whether your results hold up with alternatives. And if you use a combined score, show the separate pieces too.
+
+Host: And for everyone else, the people reading about these studies in the news?
+
+Cohost: When you see "partisan media linked to polarization," ask how they decided what counts as partisan, and what they mean by polarized. Those two choices can turn a strong finding into a weak one.
+
+Host: Let's wrap up with our takeaways. First, across 504 ways of running the analysis, the direction of the relationship was consistent, but its strength varied almost sevenfold.
+
+Cohost: Second, scores based on who uses an outlet tend to give bigger estimates than scores based on what the outlet publishes. Those are different questions, so pick the tool that fits yours.
+
+Host: And third, left and right aren't mirror images in these data. Collapsing them into a single number can hide what's going on.
+
+Cohost: I'd add one more: a single study is one path through the forest. It's worth asking what the other paths look like.
+
+Host: A good place to leave it. If you'd like to read the full paper by Schemer, Langmann, Hasell, and Weeks, you'll find the complete reference in the episode description. And if you enjoyed this conversation, please subscribe on Spotify and Apple Podcasts so you don't miss the next one. I'm Kore.
+
+Cohost: And I'm Charon. Thanks for listening to Eff-Gee's Research Radio.
