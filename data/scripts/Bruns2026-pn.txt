@@ -1,0 +1,119 @@
+Host: Welcome to Eff-Gee's Research Radio, the show where we dig into recent research on social media, platforms, misinformation, and AI. I'm Kore.
+
+Cohost: And I'm Charon. Today we're heading somewhere that sounds spotless and turns out to be rather messy: the clean room.
+
+Host: Not the kind where people in white suits build microchips. These are locked-down digital environments where platforms let researchers look at their data, but not take it home. Our paper is called "The Challenges of Working with Platform Data from Clean Room Environments," by Axel Bruns and Laura Vodden, both at the Digital Media Research Centre at Queensland University of Technology. It appears in the Summer 2026 issue of the Political Communication Report.
+
+Cohost: And it's worth saying what kind of paper this is. It's short, critical, and descriptive. There's no survey or experiment here. Bruns is a longtime voice in debates about platform data, and Vodden is a data scientist with extensive experience in these exact systems. So think of it as a report from inside the room.
+
+Host: Let's set the scene. Once upon a time, researchers got social media data through APIs, application programming interfaces. They were mostly built for app developers, but very handy for scholars. Cornelius Puschmann called that era the "Wild West."
+
+Cohost: And then came the Cambridge Analytica scandal, and what Bruns memorably named the "APIcalypse." Platforms like Meta and Twitter shut down or severely cut back their APIs. Officially, that was to prevent abuse. The authors' view is that the scandal served as an excuse, and that the closures also frustrated independent, public-interest scrutiny.
+
+Host: We looked at what came after in our September 2024 episode, "The post-API age of social media data access: Past, present, and future." Freelon and colleagues, 2024, mapped that landscape, and one of the official access regimes they named was the academic walled garden.
+
+Cohost: Which makes this paper a natural next step. If that work put the walled garden on the map, Bruns and Vodden ask what working inside one actually does to your research.
+
+Host: So what's the logic of a clean room?
+
+Cohost: With a traditional API, once you've downloaded the data, the platform has no effective control over it. It has to rely on you to follow the ethical, privacy, and legal rules. A clean room flips that. The data stays put, and you log in to a platform-provided environment, cut off from the open web, and work with whatever tools you're given.
+
+Host: And the authors don't dismiss the concerns behind that. They say plainly that they're valid.
+
+Cohost: They do, but they also say platforms have overemphasised them. In their account, genuine harms from academics sharing data are exceptionally rare. Meanwhile, funders and publishers actively encourage data sharing, because that's how you get transparency and replication.
+
+Host: There's a lovely tension around deleted posts, too. If an ordinary person regrets a post and deletes it, research ethics say that person deserves protection. But what about a major political figure, or a foreign influence operation?
+
+Cohost: Right, their example is Donald Trump's "covfefe" tweet. Some of this material is part of the historical record. If it vanishes from the platform and researchers can't keep it, we lose evidence of what happened.
+
+Host: Let's get concrete. The main case is the Meta Content Library, which covers Facebook, Instagram, and Threads. It replaced CrowdTangle, a tool that offered large-scale downloads of posts from selected public pages, groups, and profiles.
+
+Cohost: And the timing is striking. CrowdTangle was decommissioned in August 2024. Approved applicants got full access to the new library in November 2024. So access was substantially limited during the final phase of the US presidential election.
+
+Host: The authors describe that as happening "coincidentally," and I'll let listeners decide how dry that was meant to be.
+
+Cohost: I have my suspicions!
+
+Host: Then there's the experience of using it. Charon, walk us through the original version, the Virtual Data Enclave.
+
+Cohost: Deep breath. You connect remotely to a virtual Windows machine. From there, you connect to a virtual Linux machine. Inside that, you start a Jupyter Notebook, which is a document for writing and running code. And then, finally, you write Python or R to query data on Amazon's servers.
+
+Host: It's a computer inside a computer, with a notebook at the bottom.
+
+Cohost: And the authors say it was exceptionally slow, especially from outside the United States. Remember, they're working from Australia.
+
+Host: To be fair to Meta, there's now a newer option, the Secure Research Environment. It runs through a secure browser plugin, and the authors call it a vast improvement in usability.
+
+Cohost: But there's a catch. On the first of every calendar month, all the data you've accessed is mandatorily deleted from your working directory. It's meant to deal with the problem of deleted posts.
+
+Host: So if you're tracking how a political conversation changes over a year, the floor gets swept every month.
+
+Cohost: Exactly, and the paper says that severely obstructs longitudinal studies. It's a privacy measure that ends up shaping which questions are practical to ask.
+
+Host: That brings us to the heart of the critique: who gets shut out. Everything runs through code. With older API data, you could open it in visual tools like Tableau or Power BI. Here, without coding skills or support staff, you're functionally excluded.
+
+Cohost: And that isn't a random group of people. The authors point out that much of the most critical platform research comes from media studies, communication, and political communication, where formal programming training has historically been far less common.
+
+Host: This connects to our June 2026 episode, "Who Gets to Study Elections? The Hidden Barriers to Platform Data." Lukito and colleagues, 2026, identified three barriers: price, proficiency, and permission.
+
+Cohost: And clean rooms show how those can pile up. You can win permission, get through the door, and still be stopped by proficiency, because the only thing in the room is a code notebook.
+
+Host: Suppose you can code, though. Are you home free?
+
+Cohost: Not quite. You can usually install standard packages, but specialised tools may need the provider's approval. And qualitative researchers have it worse. There's no NVivo, no MaxQDA, not even a basic spreadsheet editor.
+
+Host: Could you export a small sample, code it by hand, and bring it back in?
+
+Cohost: Usually not. And because there's no open web access, you can't call on commercial large language models to help with coding either. Some setups let you install open-source models, but you're limited by the storage and memory you've been allocated.
+
+Host: So the room has a built-in preference. It favours counting things over closely reading them.
+
+Cohost: Which matters, because the authors argue that mixed-methods approaches produce superior insights. Numbers might tell you a post spread widely. Understanding whether it was sincere, sarcastic, or a coded insult takes a closer look.
+
+Host: Then there's the cross-platform problem. People don't live on one platform, and neither do political campaigns or rumours.
+
+Cohost: But clean rooms exist in isolation. You can't carry data from one into another, and uploading data you collected elsewhere may breach that source's terms of service. The workaround is to run parallel analyses and combine only the final aggregates.
+
+Host: So it's more work for a blurrier picture.
+
+Cohost: Very high-level, abstract observations, as they put it. And that's at a moment when audiences have been scattering across more platforms, partly because of Twitter's decline.
+
+Host: I also liked that they look beyond social media. ProQuest, the news database company, has a service called TDM Studio that works on similar principles. There, the worry appears to be copyright rather than privacy.
+
+Cohost: Different justification, similar result: some users and some uses are favoured over others. It suggests the issue is the model itself, and not just one company's implementation.
+
+Host: Let's talk about global inequality, because the stakes get bigger here. Accreditation, training, access, analysis, getting results out: every step takes time and support.
+
+Cohost: A large interdisciplinary team at a wealthy university can absorb that. A lone researcher at a smaller institution may not. And the authors see the same gap between the Global North and the Majority World.
+
+Host: Which feeds into what gets studied. Attention keeps flowing to WEIRD countries, meaning Western, Educated, Industrialised, Rich, and Democratic, and to English-speaking ones, while developments elsewhere are addressed much more rarely.
+
+Cohost: So what about regulation? The European Union's Digital Services Act, under Article 40, requires major platforms to give researchers data access for studying systemic risks. Isn't that the fix?
+
+Host: It's part of one. In another June 2026 episode, "When Platforms Push Back: Why Data Access Friction Means Regulation Is Working," we covered De Vreese and colleagues, 2026. They read platform pushback, including controlled access infrastructures, as predictable, and as a sign that regulation is targeting the right imbalances of power.
+
+Cohost: That's a hopeful reading, and this paper complicates it. Bruns and Vodden accept that clean rooms answer some real privacy and legal concerns, so they're not simply resistance. But they also warn that mandated access can still fail researchers in practice.
+
+Host: So friction might tell you the law is aimed at the right place, without telling you the access is any good.
+
+Cohost: Nicely put. A regulator can tick the box marked "access provided" while a researcher is staring at an empty directory on the first of the month.
+
+Host: The authors do find it encouraging that the EU has begun proceedings against Meta and TikTok. But they want much more pressure, including in jurisdictions beyond Europe.
+
+Cohost: One caution from me. This is an experience-based critique, so it doesn't measure how many researchers are excluded or how many projects get abandoned. Those would be great questions for follow-up work. And these systems keep changing, so some details may date quickly.
+
+Host: That's fair. But the underlying question should last: who sets the conditions under which platforms can be studied?
+
+Cohost: And right now, as the authors stress, the platforms are the sole source of authoritative data about themselves. That's a powerful position.
+
+Host: So, let's leave listeners with some takeaways. First, clean rooms respond to legitimate concerns, and the authors aren't calling for them to be scrapped. But those concerns can also be used to justify limiting scrutiny.
+
+Cohost: Second, tools shape knowledge. If a room only supports code, we'll get more research that suits code, and less qualitative, long-term, and cross-platform work.
+
+Host: Third, access on paper isn't the same as access in practice. Legislators need to ask whether it actually meets researchers' needs.
+
+Cohost: And fourth, when you read a study about social media, ask what the researchers were able to see, and who never got the chance to look.
+
+Host: A great place to end. If you want to read the full paper by Axel Bruns and Laura Vodden, you'll find the complete reference in the episode description. And if you enjoyed the conversation, please subscribe to Eff-Gee's Research Radio on Spotify and Apple Podcasts. I'm Kore.
+
+Cohost: And I'm Charon. Thanks for listening, and we'll see you next time.
