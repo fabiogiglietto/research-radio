@@ -4344,7 +4344,7 @@
       ],
       "own": false,
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
-      "apple_url": "",
+      "apple_url": "https://podcasts.apple.com/us/podcast/fgs-research-radio-when-platforms-give-researchers/id1866587707?i=1000810442140",
       "audio_mismatch": false
     },
     {
@@ -4927,6 +4927,22 @@
       "pub_date": "2027-01-29T08:16:59.853831+00:00",
       "authors": [
         "Tarleton Gillespie"
+      ],
+      "own": false,
+      "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",
+      "apple_url": "",
+      "audio_mismatch": false
+    },
+    {
+      "id": "bibtex:Leerssen2024-dr",
+      "title": "FG's Research Radio: Nose Off the Glass: Why Seeing Around the Algorithm Matters",
+      "description": "AI-generated podcast discussion.\n\nReference:\nPaddy, L. (2024). Outside the Black Box. https://scholar.google.com/scholar?q=Outside%20the%20Black%20Box",
+      "audio_url": "https://github.com/fabiogiglietto/research-radio/releases/download/audio/Leerssen2024-dr.mp3",
+      "audio_size": 10069329,
+      "duration": 727,
+      "pub_date": "2027-01-30T08:16:59.853831+00:00",
+      "authors": [
+        "Leerssen, Paddy"
       ],
       "own": false,
       "spotify_url": "https://open.spotify.com/show/5V99ieB2ljNvcwPZ53EoPX",

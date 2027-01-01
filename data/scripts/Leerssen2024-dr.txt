@@ -1,0 +1,113 @@
+Host: Welcome to Eff-Gee's Research Radio, the show where we dig into recent research on platforms, misinformation, social media and AI. I'm Kore.
+
+Cohost: And I'm Charon. Today's question is: if a platform showed you its algorithm, would you actually learn anything?
+
+Host: That question runs right through our paper today. It's called "Outside the Black Box: From Algorithmic Transparency to Platform Observability in the Digital Services Act." The author is Paddy Leerssen of the University of Amsterdam, and it came out in May 2024 in the Weizenbaum Journal of the Digital Society.
+
+Cohost: The title is a little provocation. For years, the rallying cry in tech policy has been "open the black box." Leerssen is asking what we'd see if we looked around the box instead.
+
+Host: Let's start with why opening the box disappoints people. Transparency has been described as a "quasi-religious principle" of modern governance. But Leerssen reviews a growing body of critical work showing that disclosures are often incomplete, the audiences are often inattentive or powerless, and transparency can even become an excuse to avoid binding rules.
+
+Cohost: And algorithms add their own problem. Researchers in critical algorithm studies point out that there often isn't one thing you can call "the algorithm." There are many subsystems, constantly changing. Users feed them new inputs, the outputs shape what users do next, and company staff step in along the way.
+
+Host: So even the platform can't fully predict what its own system will do.
+
+Cohost: Right. Leerssen has a nice example. X, formerly Twitter, published code for its ranking algorithm. That seems to go further than European law demands. But it mostly confirmed that the company's methods were similar to the known state of the art. He quotes Arvind Narayanan, who said that "releasing the code isn't that revealing."
+
+Host: It's like getting the recipe when what you wanted to know was who's eating at the restaurant, and whether anyone got sick.
+
+Cohost: That's a good way in to the alternative. Leerssen builds on a concept from Bernhard Rieder and Jeanette Hofmann, called platform observability. Instead of asking the platform to explain its algorithm, you ask for ongoing, ideally real-time access to data about what the platform does.
+
+Host: They set out three principles. First, expand what we think transparency is for, so it supports society's ability to produce knowledge about itself. Second, observe platforms over time, and not through occasional snapshots. Third, build foundations for collaborative research, so different groups can pursue their own questions.
+
+Cohost: And Leerssen adds something of his own, about the metaphors. Transparency means seeing through something, so it always points inward. Observability is just seeing. You can look at the object, under it, or around it, including at the people around the box.
+
+Host: There's a lovely line in there: "If transparency keeps our nose pressed up against the glass, then observability permits us to take in our surroundings."
+
+Cohost: He also pushes back on Rieder and Hofmann a bit. They say observability highlights how disclosure is always mediated. Leerssen isn't convinced the word does that. Transparency, after all, literally involves looking through a material. Observability, as a word, suggests no mediation at all.
+
+Host: So that's the theory. The method is a conceptual review followed by legal analysis. He takes the EU's Digital Services Act, or DSA, which became fully applicable in February 2024, and examines its disclosure rules for three kinds of systems: content curation, ad targeting and content moderation.
+
+Cohost: And he sorts the main rules into two families. Some follow the older algorithmic transparency model, and some look more like observability.
+
+Host: Start with the older model. Platforms have to explain the "main parameters" of their recommender systems in plain language, in their terms and conditions.
+
+Cohost: Which we all read, cover to cover, every night.
+
+Host: Of course! But even for a devoted reader, Leerssen thinks these explanations are unlikely to be very meaningful. To make them work for a general audience, you have to simplify them past the point of really describing the system's logic.
+
+Cohost: Now compare that with advertising. Ads also come with a "main parameters" explanation. But Article 39 goes further, and requires very large platforms to keep public, searchable ad repositories. They show the ad's content, who it was presented for, who paid, statistics on the audience reached, and the main targeting parameters.
+
+Host: And crucially, that covers all ads sold by the service. Earlier archives were typically limited to political ads.
+
+Cohost: That "all ads" part matters. Back in February 2026, in our episode "Facebook Ads: Spotting Election Interference in Brazil," we covered work by Silva and colleagues, 2026. They argued that Meta's self-declaration system for political ads is insufficient, because dishonest advertisers can avoid scrutiny by simply not declaring.
+
+Host: So if the archive depends on advertisers raising their hands, you miss the ones who keep their hands down. Article 39 sidesteps that, at least in principle, because an ad doesn't have to be declared political to be included.
+
+Cohost: It also shows the shift Leerssen cares about. Nobody has to explain the whole targeting system to you. You get to see what went in and what came out.
+
+Host: Then there's Article 40, the general data access framework. It has three separate routes. Regulators can request data to check compliance. Vetted researchers can get access to data held by platforms. And a wider group of researchers can ask platforms directly for publicly available data.
+
+Cohost: That third route could include journalists and NGOs, because you don't need to be affiliated with a research organization. But it only covers public data. And Leerssen says questions remain about whether platforms must maintain dedicated access tools, or whether permitting scraping might be enough.
+
+Host: The vetted route goes deeper, but it has strings attached. The research has to contribute to understanding "systemic risks."
+
+Cohost: And that should make academics a little nervous. Normally, you choose your question because it's interesting or important, not because it fits a category in a statute.
+
+Host: Leerssen agrees there's a real tension with academic independence. But he also notes how broad the category is. It covers things like fundamental rights, civic discourse and public health. So in practice, he thinks that breadth eases the problem.
+
+Cohost: Not everyone is that relaxed about it. In our July 2026 episode, "Beyond the Black Box: Platforms, Power, and Democracy's New Infrastructure," we discussed Bechmann, 2026. She sees Article 40 access as necessary but insufficient for fully assessing platforms' influence on democracy, partly because of that systemic-risk limit, and partly because it depends on datasets the platforms provide.
+
+Host: So they're both looking at the same limit. Leerssen sees a fence with a lot of room inside it, and Bechmann is more concerned about what the fence leaves out.
+
+Cohost: And it connects to a bigger argument in the paper. Rieder and Hofmann describe observability as a companion to regulation. Leerssen wants that relationship to be looser. Independent research can help enforcement, but it shouldn't be reduced to compliance monitoring.
+
+Host: Because a platform can follow every rule and still be changing society in ways we'd want to understand.
+
+Cohost: Exactly. Some of the most important questions may be ones the law hasn't thought to ask yet.
+
+Host: Let's get to content moderation, because there's a striking number here. Under the DSA, when a platform moderates your content, it owes you a statement of reasons. Those statements also go to the European Commission, which publishes them in a public database. By early 2024, it held over four billion statements.
+
+Cohost: Four billion! That sounds like an observability dream.
+
+Host: And yet Leerssen says it falls short. The database tells you about the type of decision and the grounds for it. It doesn't show you the content itself, or even a URL.
+
+Cohost: So you can see that a platform labelled something hate speech, but you can't check whether it was hate speech.
+
+Host: It's four billion verdicts with the evidence missing. You're left with the platform's own account of its decisions.
+
+Cohost: To be fair, there's a serious reason for caution. Moderation records can expose victims, or stigmatize people. Nobody should want a public archive linking to non-consensual sexual imagery.
+
+Host: Leerssen takes that seriously. But he argues that the privacy stakes differ. Decisions about political speech, public figures or commercial actors have a stronger case for public scrutiny. The current database doesn't make those distinctions. It leans toward privacy every time.
+
+Cohost: And that points to a wider puzzle. On social media, "public" and "private" don't line up neatly with the technical settings. A technically private group can be enormous, while a technically public post might really be meant for a few friends.
+
+Host: So "anyone can access it" isn't a good enough definition of public. He mentions the CrowdTangle tool, which developed its own definitions of public pages and influential figures, as a possible starting point.
+
+Cohost: One more thing on moderation. Not every explanation has to serve researchers. If your post gets taken down, you need to know why, so you can appeal. Leerssen sees that as a distinct, justificatory kind of transparency, and it has its own value.
+
+Host: That's an important nuance. He isn't telling us to throw out transparency. A simplified, user-facing disclosure might even raise a question that a researcher then investigates using data access rights.
+
+Cohost: Then there's the format of disclosure. We're moving from reports, basically PDFs, to infrastructure: databases and APIs, which are interfaces that let software request data. Leerssen sees promise there, but also a trade-off. Standardized tools can scale up around key topics, while bespoke access can serve more diverse perspectives.
+
+Host: And we've seen how that can play out. In another July 2026 episode, "When Platforms Lock the Doors to Research," we covered Bruns and colleagues, 2026, on clean rooms, one kind of data access infrastructure. They found that clean rooms privilege quantitative, code-based analysis and obstruct qualitative, mixed-methods and cross-platform comparative research.
+
+Cohost: Which complicates the promise. An access system can open the door and still favour certain kinds of researchers. The design of the tool shapes which questions get asked.
+
+Host: So infrastructure is political too. Let's pull out some takeaways. Charon, what's yours?
+
+Cohost: Be a bit skeptical when a company or a lawmaker promises to "explain the algorithm." Ask what you'd be able to observe instead. Can outsiders see what's being shown, to whom, and how that changes over time? And can they check the platform's claims for themselves?
+
+Host: Mine is that the audience for transparency is changing. The DSA still speaks to individual users, but its most promising rules equip researchers, journalists and civil society to investigate on everyone's behalf. That only works if they have the access, the independence and the resources to do it.
+
+Cohost: And a caveat: this is a conceptual and legal analysis, written just as the DSA was coming into full effect. It tells us what the rules make possible, and where the tensions lie. It doesn't measure how well they work in practice.
+
+Host: Which makes it a very useful map for judging what comes next. Maybe the best way to understand the black box is to stop staring at it for a moment, and look at everything happening around it.
+
+Cohost: Nose off the glass, everybody.
+
+Host: Words to live by! That's it for this episode of Eff-Gee's Research Radio. If you want to read the full paper, you'll find the complete reference in the episode description. And if you enjoyed the conversation, please subscribe on Spotify and Apple Podcasts. I'm Kore.
+
+Cohost: And I'm Charon. Thanks for listening.
+
+Host: See you next time.
