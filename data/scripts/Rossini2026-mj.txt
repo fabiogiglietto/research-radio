@@ -1,0 +1,123 @@
+Host: Welcome to Eff-Gee's Research Radio, the show where we dig into new research on social media, misinformation, and the digital public sphere. I'm Kore.
+
+Cohost: And I'm Charon. Today we're asking why people trust an election result, or don't.
+
+Host: Our paper is "Disrupting democracy: how informational pathways and misinformation shape trust in election results." It's by Patrícia Rossini, Camila Mont'Alverne, and Antonis Kalogeropoulos, and it was published in July 2026 in the Journal of Elections, Public Opinion and Parties.
+
+Cohost: And the setting is Brazil, 2022. Jair Bolsonaro is the incumbent president, and he spends the campaign attacking the country's voting machines and spreading claims of fraud. He loses and refuses to concede. Then, on January 8, 2023, his supporters storm Congress, the Supreme Court, and the presidential residence.
+
+Host: And the authors are clear that there's no evidence of fraud in that election. So what shaped whether ordinary Brazilians believed the result? Was it the misinformation, the news they consumed, their WhatsApp groups, or simply who they voted for?
+
+Cohost: I like that they don't treat this as a story about random falsehoods floating around online. They argue that disinformation is a strategic practice by political elites, embedded in a changing media system.
+
+Host: That connects to a paper we covered in June 2026, in the episode "Who's Really Spreading Misinformation? It's Not Who You Think." Törnberg and colleagues, 2026, looked across 26 countries and argued that misinformation should be understood as a political phenomenon driven by elite party strategies, rather than a general decline in information quality.
+
+Cohost: So that was the wide-angle view, and this is a close-up. Rossini and her co-authors take one case, Bolsonaro's attacks on the voting system, and examine trust in the results among voters.
+
+Host: Let's talk about how they did it. They ran a three-wave panel survey, which means going back to the same people repeatedly. They started with 1,600 Brazilian internet users in October 2022, after the first round of voting. There were 1,328 in November, after the runoff, and 1,034 in December.
+
+Cohost: Why does going back to the same people matter so much?
+
+Host: Because it separates two questions. One is, do people who watch a lot of news trust elections more than people who don't? That's a comparison between people. The other is, when one person increases their news use, does that same person's trust go up too? That's change within a person.
+
+Cohost: And the second is more persuasive, because you're comparing someone to themselves. Stable things about them, like their upbringing or personality, can't explain the change.
+
+Host: Right. It still isn't an experiment, so other things could be shifting at the same time. But it's stronger than a single snapshot.
+
+Cohost: And how did they measure trust?
+
+Host: One question: how trustworthy do you think the results of the 2022 presidential election are? People answered on a four-point scale, adapted from the World Values Survey.
+
+Cohost: Okay, and misinformation beliefs?
+
+Host: They showed people twelve statements about the election. Eight were false, three were true, and one was a placebo. Each false statement you rated as definitely or probably true added a point, so scores ran from zero to eight. And 46 percent of respondents scored zero.
+
+Cohost: So nearly half didn't endorse a single false claim. That's worth holding on to, because it's easy to imagine everyone was swept up in this.
+
+Host: True, though that also means a little over half accepted at least one. And the authors acknowledge that this kind of measure may inflate how common misinformed beliefs are.
+
+Cohost: So what did they find?
+
+Host: First, people who believed more electoral misinformation had less trust in the results. The coefficient is about minus 0.16, and it's statistically significant, even with vote choice and ideology in the model.
+
+Cohost: This is where I thought of our March 2026 episode, "Misinformation: Fueling Intolerance in Brazil's Election." That was Rossini and colleagues, 2026, and it showed that belief in electoral misinformation in Brazil predicts rising political intolerance.
+
+Host: And now the same kind of belief also goes with lower trust in the results.
+
+Cohost: So put the two together, and you have damage on two fronts. One is democratic norms, like tolerance toward political groups you dislike. The other is the legitimacy of the election itself.
+
+Host: There's an important caveat here, though. Misinformation beliefs were measured only once, in the second wave. The team made that choice on ethical grounds, because they didn't want to mislead people by showing them false claims before the vote was over.
+
+Cohost: I respect that. But it means this particular finding is a comparison between people. We can't say from this study that as someone's false beliefs grew, their trust fell.
+
+Host: Exactly. And it could run the other way, too. Somebody who already distrusts the system may find fraud claims easier to believe.
+
+Cohost: What about the vote itself? I'm guessing that mattered.
+
+Host: Enormously. Voting for Bolsonaro was a powerful predictor of lower trust, with a coefficient of about minus 0.95. And right-wing ideology was linked to lower trust on top of that.
+
+Cohost: The authors point to a few overlapping mechanisms. There's motivated reasoning, where we go easier on information that fits what we already believe. There are elite cues, where supporters follow their leader's signals. And there's the winner-loser gap: people whose candidate loses tend to trust the process less.
+
+Host: So picture all three at once. Your candidate lost, he's telling you it was rigged, and you'd rather believe him than accept defeat.
+
+Cohost: Which sounds pretty bleak. Is there any good news?
+
+Host: There is, and it's literally the news. When people increased their use of mainstream news, meaning newspapers, local news, television, and traditional news online, their trust in the results also tended to increase. That's the within-person finding, and it held among Bolsonaro voters too.
+
+Cohost: That's the result that surprised me most. You might expect those voters to have tuned out journalists completely, given how often he attacked the press.
+
+Host: The authors call mainstream media a "stabilizing counterweight," even among electoral losers. The effect is modest, at around 0.07. It's not a magic cure.
+
+Cohost: Sure, but small and consistent still matters, especially in the group you'd expect to be hardest to reach. Now, what about social media? I assume that's the villain of the story.
+
+Host: Actually, no. The researchers expected social media news use to be linked with falling trust, and they found no significant effect, either in the full sample or among Bolsonaro voters.
+
+Cohost: Huh. How do they explain that?
+
+Host: They suggest that social media exposes people to a mix of sources, some chosen and some served up by algorithms, so the effects may not all push in one direction. It fits with earlier research finding mixed or null effects.
+
+Cohost: It's also a pretty broad measure. "I got news on social media" could mean following a newspaper or following a conspiracy influencer.
+
+Host: Good point. And then there's WhatsApp, where it gets more complicated. In the full sample, people who used messaging apps for news more often had lower trust than those who used them less. But when individuals changed how much they used them, their trust didn't significantly change.
+
+Cohost: So for the general population, it may say more about who uses messaging apps for news than about what the apps do to them.
+
+Host: That's one plausible reading. But among Bolsonaro voters, the over-time effect does show up. When they used messaging apps more for news, their trust in the results went down.
+
+Cohost: The authors raise the idea of a reinforcing spiral. You distrust the media, so you turn to WhatsApp for information, and that deepens the distrust, which sends you back to WhatsApp.
+
+Host: They're careful to present that as a possibility, and they call for longer studies to test it. But they also looked at who people were talking to in those group chats, and I think this is one of the most interesting parts.
+
+Cohost: Yes! They split it three ways. Strong ties are close friends and family. Weak ties are people like coworkers and neighbors. And no ties are people you don't know personally.
+
+Host: Talking about the election in groups with strangers was associated with lower trust, both overall and among Bolsonaro voters. Weak-tie talk had a small positive link in the full sample, but that one didn't survive the stricter statistical correction, so let's not lean on it.
+
+Cohost: And the family group chat?
+
+Host: No significant effect overall. But among Bolsonaro voters, talking with close friends and family was associated with higher trust.
+
+Cohost: That goes against the stereotype of the family WhatsApp group as misinformation central.
+
+Host: The authors' suggestion is that close relationships can make it safer to disagree. You might hear a different view from your sister and actually consider it. But the study didn't look at the messages themselves, so we don't know what was said.
+
+Cohost: It does make "WhatsApp is bad for democracy" sound far too simple. The same app can host a conversation with your mother and a political group full of strangers.
+
+Host: And there are other limits to keep in mind. It's one country and one election. Media use is self-reported. And the sample came from online panels, which tend to overrepresent urban areas.
+
+Cohost: Still, so much of this literature comes from the United States, with its two parties and strong partisan identities. Brazil has many parties, weaker partisanship, and compulsory voting. A runoff vote might just mean "I reject the other candidate more."
+
+Host: Which is why Bolsonaro voters aren't one uniform bloc. Even within that group, those further to the right trusted the results less.
+
+Cohost: So what should people do with this? For me, if disinformation is an elite strategy, then fact-checking individual claims can't be the whole answer. You also have to ask who benefits from the claim, and which channels carry it.
+
+Host: And for newsrooms, this is some encouraging evidence. Professional election coverage may help sustain trust, even among people whose side lost. The authors also warn that as political talk moves into private, encrypted apps, it becomes harder for the public and regulators to see what's circulating.
+
+Cohost: Okay, takeaways. Mine is this: pay attention to where your election information comes from, and who you're discussing it with. A group of strangers and a group of close friends may be very different environments.
+
+Host: Mine is that trust in elections isn't only about who won. Believing false claims about the vote goes along with lower trust, but mainstream news use goes along with rising trust over time, even for supporters of the losing candidate. Democratic resilience depends partly on the information environment around us.
+
+Cohost: And that's something societies can actually work on.
+
+Host: That's all for today. If you want to read the full paper, you'll find the complete reference in the episode description. And if you enjoyed the conversation, please subscribe on Spotify and Apple Podcasts so you don't miss the next one. I'm Kore.
+
+Cohost: And I'm Charon. Thanks for listening to Eff-Gee's Research Radio. See you next time!
